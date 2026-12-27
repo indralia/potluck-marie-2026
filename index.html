@@ -616,6 +616,39 @@
     .admin-cat-row.missing { border-color: #FCA5A5; background: #FEF2F2; }
     .admin-cat-row.ok { border-color: #86EFAC; background: #F0FDF4; }
 
+    /* ===== BANDEAU MÉMO DE MARIE-ÈVE EN HAUT ===== */
+    .marie-top-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      text-align: center;
+      background: linear-gradient(135deg, #FEF9C3 0%, #FFEDD5 100%);
+      border: 2.5px solid #F59E0B;
+      border-radius: 18px;
+      padding: 11px 18px;
+      margin: 0 0 14px;
+      box-shadow: 0 6px 16px rgba(180, 83, 9, 0.14);
+      color: #78350F;
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .marie-top-banner .banner-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #B45309;
+      color: #FFFBEB;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
     @media (max-width: 720px) {
       .fridge-freezer-door,
       .fridge-main-door {
@@ -2368,6 +2401,11 @@
   </header>
 
   <main class="fridge-wrap">
+    <div class="marie-top-banner" role="note">
+      <span class="banner-pill">🛏️ Petit mémo de Marie-Ève</span>
+      <span>Apportez vos couvertures et oreillers si vous avez à faire dodo! 🌙✨</span>
+    </div>
+
     <div class="real-fridge-appliance">
       <!-- ===== PORTE DU CONGÉLATEUR (HAUT) ===== -->
       <div class="fridge-freezer-door">
