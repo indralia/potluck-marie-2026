@@ -2893,11 +2893,11 @@
           // Visual: uploaded image vs preset vs emoji fallback
           const preset = Core.getPreset(dish.photo);
           let visualHtml = '';
-          if (dish.photo && !preset && (dish.photo.startsWith('data:') || dish.photo.startsWith('http') || dish.photo.startsWith('..'))) {
+          if (dish.photo && !preset && (dish.photo.startsWith('data:') || dish.photo.startsWith('http') || dish.photo.startsWith('..') || dish.photo.startsWith('./') || dish.photo.startsWith('assets/'))) {
             visualHtml = `
               <div class="dish-visual clickable" data-zoom-dish="${esc(dish.id)}" title="Cliquer pour agrandir la photo">
                 <span class="dish-cat-badge">${catMeta.emoji} ${esc(dish.category)}</span>
-                <img src="${esc(dish.photo)}" alt="${esc(dish.title)}" loading="lazy" />
+                <img src="${esc(dish.photo)}" alt="${esc(dish.title)}" />
               </div>
             `;
           } else if (preset) {
