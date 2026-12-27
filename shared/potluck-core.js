@@ -138,7 +138,7 @@
     'Pris en flagrant délit devant le buffet 😂🍽️',
     'Avant le chili d’Éric vs après le chili d’Éric 🔥🧯',
     'Bonne année 2027 (promis on reste pas en 2026!) 🥂🎉',
-    'Chef étoilé de Shannon en pleine action 👨‍🍳✨',
+    'Chef étoilé de Valcartier en pleine action 👨‍🍳✨',
     'Cette photo n’a jamais existé (sauf sur le Drive de la famille) 🤫📸',
     'Équipe dessert : mission accomplie 🍰🏆',
     'Les enfants tiennent le coup jusqu’à minuit! ⚡🎄',
@@ -178,7 +178,7 @@
   const DEFAULT_STATE = {
     eventInfo: {
       title: 'Soirée Potluck du 31 décembre 2026',
-      hosts: 'Chez Marie-Ève Bellavance & Jason Lavallée (Rue Cannon, Shannon)',
+      hosts: 'Chez Marie-Ève Bellavance & Jason Lavallée (169 rue Cannon, Saint-Gabriel-de-Valcartier, QC)',
       dateISO: '2026-12-31T23:59:59-05:00',
       subtitle: 'Pour fêter la fin de 2026 et le début de 2027 (promis Marie-Ève, on ne recommence pas 2026 😂!)',
       motto: '« Si vous oubliez ce n’est pas grave, c’est rare qu’il en manque 😂! » — Marie-Ève'
@@ -373,8 +373,8 @@
 
     if (counts['Dessert'] === 0) alerts.push('🚨 Zéro dessert inscrit! On va-tu mettre une chandelle dans le chili d’Éric?');
     if (counts['Entrée'] === 0) alerts.push('🧀 Aucune entrée pour grignoter avant souper — qui sauve l’apéro?');
-    if (counts['Breuvage'] === 0) alerts.push('🥂 Pas encore de breuvages inscrits (à moins qu’on boive la neige de Shannon!).');
-    if (counts['Dessert'] >= 3) alerts.push(`🎂 ${counts['Dessert']} desserts déjà! Officiellement le réveillon le plus sucré de Shannon!`);
+    if (counts['Breuvage'] === 0) alerts.push('🥂 Pas encore de breuvages inscrits (à moins qu’on boive la neige de Valcartier!).');
+    if (counts['Dessert'] >= 3) alerts.push(`🎂 ${counts['Dessert']} desserts déjà! Officiellement le réveillon le plus sucré de Saint-Gabriel-de-Valcartier!`);
     if (counts['Plat principal'] >= 3) alerts.push(`🍲 ${counts['Plat principal']} plats principaux! Apportez vos pantalons élastiques!`);
     if (counts['Plat principal'] >= 1 && counts['Dessert'] >= 1 && counts['Entrée'] >= 1) {
       alerts.push('🏆 Table de champions! Le buffet commence à ressembler à un vrai festin du 31!');
