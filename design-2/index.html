@@ -1,0 +1,3290 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gala Minuit 2026 → 2027 • Potluck chez Marie-Ève &amp; Jason</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-night: #090E21;
+      --bg-night-deep: #060916;
+      --surface: #131B36;
+      --surface-glass: rgba(255, 255, 255, 0.06);
+      --surface-glass-strong: rgba(19, 27, 54, 0.86);
+      --border-gold: rgba(245, 203, 92, 0.25);
+      --border-gold-strong: rgba(245, 203, 92, 0.55);
+      --border-subtle: rgba(255, 255, 255, 0.11);
+      --gold: #F5CB5C;
+      --gold-light: #FFE394;
+      --gold-dark: #C89B2B;
+      --coral: #FF5E7E;
+      --coral-deep: #E11D48;
+      --emerald: #34D399;
+      --emerald-soft: rgba(52, 211, 153, 0.14);
+      --amber-soft: rgba(245, 203, 92, 0.14);
+      --danger-soft: rgba(255, 94, 126, 0.16);
+      --text: #F8FAFC;
+      --text-muted: #CBD5E1;
+      --text-dim: #94A3B8;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-gala: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --shadow-gold: 0 8px 30px rgba(245, 203, 92, 0.18);
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--text);
+      background-color: var(--bg-night);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 15% 0%, rgba(245, 203, 92, 0.13), transparent 60%),
+        radial-gradient(ellipse 70% 50% at 88% 8%, rgba(255, 94, 126, 0.14), transparent 58%),
+        radial-gradient(ellipse 60% 45% at 50% 60%, rgba(52, 211, 153, 0.06), transparent 65%),
+        linear-gradient(180deg, #090E21 0%, #0D142E 48%, #070B1A 100%);
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle festive starfield overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.42;
+      background-image:
+        radial-gradient(1.5px 1.5px at 12% 18%, rgba(245, 203, 92, 0.9), transparent),
+        radial-gradient(1px 1px at 27% 42%, rgba(255, 255, 255, 0.7), transparent),
+        radial-gradient(2px 2px at 45% 12%, rgba(245, 203, 92, 0.75), transparent),
+        radial-gradient(1.5px 1.5px at 68% 26%, rgba(255, 94, 126, 0.7), transparent),
+        radial-gradient(1px 1px at 84% 16%, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(1.5px 1.5px at 91% 52%, rgba(245, 203, 92, 0.65), transparent),
+        radial-gradient(1px 1px at 18% 76%, rgba(255, 255, 255, 0.6), transparent),
+        radial-gradient(1.5px 1.5px at 62% 81%, rgba(245, 203, 92, 0.6), transparent);
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+    a:hover {
+      color: var(--gold-light);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ================= TOP BAR ================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 14, 33, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--border-gold-strong);
+      color: var(--text);
+      background: rgba(245, 203, 92, 0.1);
+    }
+
+    .nav-pill.active {
+      background: linear-gradient(135deg, rgba(245, 203, 92, 0.22), rgba(255, 94, 126, 0.16));
+      border-color: var(--gold);
+      color: var(--gold-light);
+      box-shadow: 0 0 18px rgba(245, 203, 92, 0.18);
+    }
+
+    .design-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .design-switcher a {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-dim);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .design-switcher a:hover {
+      color: var(--text);
+    }
+
+    .design-switcher a.current {
+      background: var(--gold);
+      color: #090E21;
+      font-weight: 800;
+    }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 8px 5px 10px;
+      border-radius: 999px;
+      background: rgba(245, 203, 92, 0.11);
+      border: 1px solid var(--border-gold);
+      color: var(--text);
+      font-size: 0.82rem;
+    }
+
+    .user-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--coral));
+      color: #090E21;
+      font-weight: 800;
+      font-size: 0.72rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .user-change-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: var(--gold-light);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .user-change-btn:hover {
+      background: rgba(245, 203, 92, 0.28);
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-dim);
+      display: inline-block;
+    }
+    .sync-dot.connected {
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    /* ================= BUTTONS ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      text-decoration: none;
+      min-height: 44px;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #F5CB5C 0%, #F0B429 100%);
+      color: #090E21;
+      box-shadow: 0 8px 24px rgba(245, 203, 92, 0.28);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(245, 203, 92, 0.42);
+      color: #090E21;
+    }
+
+    .btn-festive {
+      background: linear-gradient(135deg, #FF5E7E 0%, #E11D48 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 24px rgba(255, 94, 126, 0.3);
+    }
+
+    .btn-festive:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(255, 94, 126, 0.45);
+      color: #FFFFFF;
+    }
+
+    .btn-emerald {
+      background: rgba(52, 211, 153, 0.15);
+      border-color: rgba(52, 211, 153, 0.55);
+      color: #6EE7B7;
+    }
+
+    .btn-emerald:hover, .btn-emerald.active {
+      background: var(--emerald);
+      color: #052E16;
+      box-shadow: 0 0 24px rgba(52, 211, 153, 0.35);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--border-gold);
+      color: var(--text);
+    }
+
+    .btn-glass:hover {
+      background: rgba(245, 203, 92, 0.14);
+      border-color: var(--gold);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.83rem;
+      min-height: 36px;
+    }
+
+    .btn-danger-ghost {
+      background: rgba(255, 94, 126, 0.1);
+      border-color: rgba(255, 94, 126, 0.3);
+      color: #FDA4AF;
+    }
+
+    .btn-danger-ghost:hover {
+      background: rgba(225, 29, 72, 0.25);
+      border-color: var(--coral);
+      color: #FFF;
+    }
+
+    /* ================= HERO 2 COLUMNS ================= */
+    .hero {
+      padding: 40px 0 28px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(245, 203, 92, 0.12);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 5vw, 3.65rem);
+      line-height: 1.08;
+      margin: 0 0 14px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-title .gold-gradient {
+      background: linear-gradient(120deg, #FFF3C4 0%, #F5CB5C 48%, #FF5E7E 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-wink {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.18rem;
+      color: var(--gold-light);
+      margin: 0 0 12px;
+    }
+
+    .hero-motto {
+      margin: 0 0 24px;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      padding: 10px 14px;
+      border-left: 3px solid var(--coral);
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 0 12px 12px 0;
+    }
+
+    /* Countdown */
+    .countdown-wrap {
+      margin-bottom: 24px;
+      background: linear-gradient(145deg, rgba(19, 27, 54, 0.85), rgba(255, 255, 255, 0.04));
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-gold);
+    }
+
+    .countdown-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(60px, 1fr));
+      gap: 10px;
+    }
+
+    .cd-unit {
+      background: rgba(9, 14, 33, 0.72);
+      border: 1px solid rgba(245, 203, 92, 0.22);
+      border-radius: 14px;
+      padding: 12px 6px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cd-unit::after {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.65;
+    }
+
+    .cd-val {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3.2vw, 2.15rem);
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cd-name {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* Hero Collage */
+    .hero-collage {
+      position: relative;
+      min-height: 410px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .collage-glow {
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 203, 92, 0.26), rgba(255, 94, 126, 0.14), transparent 70%);
+      filter: blur(22px);
+      pointer-events: none;
+    }
+
+    .photo-frame {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid rgba(245, 203, 92, 0.45);
+      box-shadow: var(--shadow-gala);
+      background: var(--surface);
+      cursor: pointer;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .photo-frame:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px) scale(1.015);
+    }
+
+    .photo-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-main {
+      width: 76%;
+      aspect-ratio: 4 / 5;
+      transform: rotate(-2.5deg);
+      z-index: 2;
+      margin-right: auto;
+    }
+
+    .photo-secondary {
+      position: absolute;
+      right: 0;
+      bottom: 8px;
+      width: 56%;
+      aspect-ratio: 4 / 3;
+      transform: rotate(3.5deg);
+      z-index: 3;
+      border-color: rgba(255, 94, 126, 0.6);
+    }
+
+    .photo-caption-pill {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(9, 14, 33, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(245, 203, 92, 0.35);
+      border-radius: 12px;
+      padding: 7px 11px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--gold-light);
+    }
+
+    .floating-vip-tag {
+      position: absolute;
+      top: 12px;
+      right: 8px;
+      z-index: 4;
+      background: linear-gradient(135deg, rgba(19, 27, 54, 0.95), rgba(30, 41, 82, 0.92));
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      font-size: 0.8rem;
+      line-height: 1.3;
+    }
+
+    .floating-vip-tag strong {
+      display: block;
+      color: var(--gold);
+      font-size: 0.85rem;
+    }
+
+    /* ================= GLASS PANELS & SECTIONS ================= */
+    .section {
+      margin: 28px 0;
+    }
+
+    .glass-panel {
+      background: linear-gradient(155deg, rgba(19, 27, 54, 0.86) 0%, rgba(255, 255, 255, 0.04) 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-gala);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.8vw, 1.95rem);
+      margin: 0;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-sub {
+      margin: 4px 0 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* ================= BUFFET GAUGE & DIAGNOSIS ================= */
+    .buffet-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .gauge-list {
+      display: grid;
+      gap: 13px;
+    }
+
+    .gauge-row {
+      display: grid;
+      grid-template-columns: 165px 1fr 58px;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .gauge-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .gauge-track {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gauge-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      min-width: 0;
+    }
+
+    .gauge-count {
+      text-align: right;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .diagnosis-box {
+      background: linear-gradient(145deg, rgba(245, 203, 92, 0.11), rgba(255, 94, 126, 0.09));
+      border: 1px solid rgba(245, 203, 92, 0.32);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .diagnosis-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      margin: 0;
+    }
+
+    .diagnosis-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .diagnosis-list li {
+      background: rgba(9, 14, 33, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .buffet-totals {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .buffet-totals strong {
+      color: var(--gold);
+    }
+
+    /* ================= VIP GUEST RIBBON ================= */
+    .vip-ribbon {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 4px 2px 12px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(245, 203, 92, 0.4) rgba(255, 255, 255, 0.05);
+    }
+
+    .vip-card {
+      flex: 0 0 205px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 16px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+    }
+
+    .vip-card:hover {
+      border-color: var(--gold);
+      background: rgba(245, 203, 92, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .vip-card.is-me {
+      border-color: var(--gold);
+      background: linear-gradient(145deg, rgba(245, 203, 92, 0.18), rgba(255, 94, 126, 0.1));
+      box-shadow: 0 0 22px rgba(245, 203, 92, 0.18);
+    }
+
+    .vip-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .vip-name {
+      font-weight: 700;
+      font-size: 0.88rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .vip-status-dot {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .status-host { background: rgba(245, 203, 92, 0.22); color: var(--gold-light); }
+    .status-yes { background: rgba(52, 211, 153, 0.2); color: #6EE7B7; }
+    .status-maybe { background: rgba(251, 191, 36, 0.2); color: #FDE68A; }
+    .status-no { background: rgba(255, 94, 126, 0.2); color: #FDA4AF; }
+    .status-pending { background: rgba(148, 163, 184, 0.16); color: var(--text-dim); }
+
+    .vip-dish {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.35em;
+    }
+
+    .vip-hint {
+      font-size: 0.71rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* ================= SAFETY PANEL (JAMES & ALLERGIES) ================= */
+    .safety-panel {
+      background:
+        radial-gradient(circle at 0% 0%, rgba(52, 211, 153, 0.18), transparent 45%),
+        linear-gradient(155deg, rgba(13, 35, 42, 0.92), rgba(19, 27, 54, 0.92));
+      border: 1.5px solid rgba(52, 211, 153, 0.48);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42), 0 0 36px rgba(52, 211, 153, 0.12);
+    }
+
+    .shield-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      color: #6EE7B7;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+      animation: pulseEmerald 2.2s infinite;
+    }
+
+    @keyframes pulseEmerald {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    .allergy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .allergy-card {
+      background: rgba(9, 14, 33, 0.66);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .allergy-card.is-james {
+      border-color: var(--emerald);
+      background: linear-gradient(155deg, rgba(16, 52, 49, 0.65), rgba(9, 14, 33, 0.8));
+      box-shadow: 0 0 24px rgba(52, 211, 153, 0.14);
+    }
+
+    .allergy-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .allergy-person {
+      font-weight: 800;
+      font-size: 1.03rem;
+      color: var(--text);
+    }
+
+    .severity-pill {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      background: rgba(255, 94, 126, 0.18);
+      border: 1px solid rgba(255, 94, 126, 0.45);
+      color: #FDA4AF;
+    }
+
+    .allergen-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .allergen-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      background: rgba(255, 94, 126, 0.16);
+      border: 1px solid rgba(255, 94, 126, 0.42);
+      color: #FECDD3;
+    }
+
+    .allergen-tag.safe {
+      background: rgba(52, 211, 153, 0.15);
+      border-color: rgba(52, 211, 153, 0.4);
+      color: #A7F3D0;
+    }
+
+    .allergy-note {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* ================= DISHES TOOLBAR & GRID ================= */
+    .menu-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--gold);
+      color: var(--text);
+    }
+
+    .filter-chip.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #090E21;
+      font-weight: 800;
+    }
+
+    .search-input {
+      background: rgba(9, 14, 33, 0.72);
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      padding: 10px 16px;
+      color: var(--text);
+      min-width: 230px;
+      outline: none;
+      font-size: 0.9rem;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(245, 203, 92, 0.18);
+    }
+
+    .dishes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .dish-card {
+      background: linear-gradient(165deg, rgba(19, 27, 54, 0.92), rgba(11, 17, 38, 0.9));
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .dish-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-gold-strong);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5), 0 0 24px rgba(245, 203, 92, 0.12);
+    }
+
+    .dish-visual {
+      position: relative;
+      height: 178px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .dish-visual.has-photo {
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .dish-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .dish-visual.has-photo:hover img {
+      transform: scale(1.05);
+    }
+
+    .preset-emoji {
+      font-size: 2.85rem;
+      line-height: 1.1;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+      margin-bottom: 6px;
+    }
+
+    .preset-caption {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #FFF;
+      background: rgba(9, 14, 33, 0.48);
+      padding: 4px 12px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    .dish-badges-overlay {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .cat-pill {
+      background: rgba(9, 14, 33, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(245, 203, 92, 0.4);
+      color: var(--gold-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .rsvp-pill {
+      background: rgba(9, 14, 33, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      max-width: 54%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dish-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+
+    .safety-banner {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 11px;
+      border-radius: 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .safety-banner.safe {
+      background: rgba(52, 211, 153, 0.13);
+      border: 1px solid rgba(52, 211, 153, 0.38);
+      color: #6EE7B7;
+    }
+
+    .safety-banner.alert {
+      background: rgba(255, 94, 126, 0.18);
+      border: 1px solid rgba(255, 94, 126, 0.58);
+      color: #FECDD3;
+    }
+
+    .dish-title {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      line-height: 1.22;
+      margin: 0;
+      color: var(--text);
+    }
+
+    .dish-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .dish-author {
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .dish-note {
+      margin: 0;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.045);
+      border-left: 3px solid rgba(245, 203, 92, 0.55);
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .dish-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .reactions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .react-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .react-btn:hover {
+      background: rgba(245, 203, 92, 0.16);
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .react-btn.pop {
+      animation: popBounce 0.32s ease;
+      border-color: var(--coral);
+      background: rgba(255, 94, 126, 0.22);
+    }
+
+    @keyframes popBounce {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.22); }
+      100% { transform: scale(1); }
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-owner-tag {
+      font-size: 0.74rem;
+      color: var(--text-dim);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 46px 20px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed var(--border-gold);
+      border-radius: 20px;
+    }
+
+    /* ================= GALLERY ================= */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      cursor: pointer;
+      background: var(--surface);
+      padding: 0;
+      display: block;
+      width: 100%;
+      text-align: left;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.07);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 28px 12px 10px;
+      background: linear-gradient(180deg, transparent, rgba(9, 14, 33, 0.92));
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* ================= FOOTER ================= */
+    .footer {
+      margin: 44px 0 32px;
+      padding: 24px;
+      border-top: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      color: var(--text-dim);
+      font-size: 0.85rem;
+    }
+
+    .footer strong {
+      color: var(--gold-light);
+    }
+
+    /* ================= MODALS ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 18, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 600px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: linear-gradient(160deg, #151F3E 0%, #0C1229 100%);
+      border: 1.5px solid var(--border-gold-strong);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+      position: relative;
+      color: var(--text);
+    }
+
+    .modal-sm {
+      max-width: 460px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      margin: 0;
+      color: var(--gold-light);
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.15rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 94, 126, 0.24);
+      border-color: var(--coral);
+    }
+
+    .guest-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 9px;
+      max-height: 270px;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-bottom: 18px;
+    }
+
+    .guest-pick-btn {
+      padding: 11px 12px;
+      border-radius: 13px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.87rem;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .guest-pick-btn:hover, .guest-pick-btn.selected {
+      border-color: var(--gold);
+      background: rgba(245, 203, 92, 0.18);
+      color: var(--gold-light);
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .field input[type="text"],
+    .field input[type="url"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: rgba(9, 14, 33, 0.78);
+      border: 1px solid rgba(245, 203, 92, 0.28);
+      border-radius: 12px;
+      padding: 11px 13px;
+      color: var(--text);
+      outline: none;
+      font-size: 0.92rem;
+    }
+
+    .field select option {
+      background: #131B36;
+      color: #F8FAFC;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(245, 203, 92, 0.16);
+    }
+
+    .title-with-idea {
+      display: flex;
+      gap: 8px;
+    }
+
+    .allergen-check-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .alg-toggle {
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .alg-toggle.selected {
+      background: rgba(255, 94, 126, 0.24);
+      border-color: var(--coral);
+      color: #FFF;
+    }
+
+    .custom-alg-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .preset-picker {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .preset-option {
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      border: 2px solid transparent;
+      color: #FFF;
+      font-size: 0.75rem;
+      font-weight: 700;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .preset-option:hover {
+      transform: translateY(-2px);
+    }
+
+    .preset-option.selected {
+      border-color: #FFF;
+      box-shadow: 0 0 0 3px var(--gold);
+    }
+
+    .preset-option span {
+      display: block;
+      font-size: 1.45rem;
+      margin-bottom: 4px;
+    }
+
+    .photo-preview-box {
+      margin-top: 10px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      background: rgba(9, 14, 33, 0.7);
+      position: relative;
+    }
+
+    .photo-preview-box img {
+      width: 100%;
+      max-height: 190px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* ================= LIGHTBOX ================= */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 6, 16, 0.93);
+      backdrop-filter: blur(12px);
+      z-index: 1200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox-backdrop.open {
+      display: flex;
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 920px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 76vh;
+      border-radius: 18px;
+      border: 2px solid var(--border-gold-strong);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      object-fit: contain;
+    }
+
+    .lightbox-caption {
+      margin-top: 14px;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--gold-light);
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid var(--border-gold);
+      background: rgba(9, 14, 33, 0.8);
+      color: var(--gold-light);
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    .lightbox-prev { left: -12px; }
+    .lightbox-next { right: -12px; }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-gold);
+      background: rgba(19, 27, 54, 0.9);
+      color: var(--text);
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    /* ================= TOAST ================= */
+    .toast-stack {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1500;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: calc(100vw - 40px);
+    }
+
+    .toast {
+      background: rgba(19, 27, 54, 0.96);
+      border: 1px solid var(--gold);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      font-size: 0.88rem;
+      font-weight: 600;
+      animation: slideUp 0.25s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .hero-collage {
+        min-height: 340px;
+        max-width: 480px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .buffet-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 14px;
+      }
+      .topbar-inner {
+        padding: 8px 12px;
+      }
+      .glass-panel {
+        padding: 18px 15px;
+      }
+      .hero {
+        padding-top: 22px;
+      }
+      .gauge-row {
+        grid-template-columns: 132px 1fr 48px;
+        gap: 8px;
+      }
+      .gauge-name {
+        font-size: 0.8rem;
+      }
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+      .title-with-idea {
+        flex-direction: column;
+      }
+      .dishes-grid {
+        grid-template-columns: 1fr;
+      }
+      .search-input {
+        width: 100%;
+      }
+      .modal {
+        padding: 20px 16px;
+      }
+      .lightbox-prev { left: 4px; }
+      .lightbox-next { right: 4px; }
+      .hero-actions .btn {
+        width: 100%;
+      }
+      .floating-vip-tag {
+        top: 6px;
+        right: 4px;
+        padding: 7px 10px;
+        font-size: 0.74rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-group">
+        <a class="nav-pill" href="../index.html" title="Retour au portail des 3 designs">⬅ Portail</a>
+        <nav class="design-switcher" aria-label="Changer de design">
+          <a href="../design-1/index.html">1 · Chalet 🎄</a>
+          <a href="../design-2/index.html" class="current" aria-current="page">2 · Gala Minuit 🥂</a>
+          <a href="../design-3/index.html">3 · Le Frigo 🧲</a>
+        </nav>
+      </div>
+
+      <div class="topbar-group">
+        <div class="user-chip" id="userChip">
+          <span class="user-avatar" id="userAvatar">?</span>
+          <span id="userNameDisplay">Invité(e)</span>
+          <button type="button" class="user-change-btn" id="btnOpenWho">Changer</button>
+        </div>
+        <a class="nav-pill" id="btnOpenSheet" target="_blank" rel="noopener noreferrer">📊 Sheet</a>
+        <button type="button" class="nav-pill" id="btnExportCsv" title="Télécharger la liste en CSV">⬇️ CSV</button>
+        <button type="button" class="nav-pill" id="btnOpenSync" title="Synchronisation Google Sheets">
+          <span class="sync-dot" id="syncDot"></span> Sync
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">✨ 31 Décembre 2026 • Shannon • Chez Marie-Ève &amp; Jason</div>
+          <h1 class="hero-title">
+            Gala Minuit <span class="gold-gradient">2026 → 2027</span>
+          </h1>
+          <p class="hero-wink">« Promis Marie-Ève, cette fois on passe vraiment en 2027! 🥂 »</p>
+          <p class="hero-motto" id="heroMotto">« Si vous oubliez ce n’est pas grave, c’est rare qu’il en manque 😂! » — Marie-Ève</p>
+
+          <!-- LIVE COUNTDOWN -->
+          <div class="countdown-wrap" aria-live="polite">
+            <div class="countdown-label">
+              <span>⏳ Décompte officiel avant minuit</span>
+              <span id="countdownStatus">Direction 2027!</span>
+            </div>
+            <div class="countdown-grid">
+              <div class="cd-unit">
+                <div class="cd-val" id="cdDays">--</div>
+                <div class="cd-name">Jours</div>
+              </div>
+              <div class="cd-unit">
+                <div class="cd-val" id="cdHours">--</div>
+                <div class="cd-name">Heures</div>
+              </div>
+              <div class="cd-unit">
+                <div class="cd-val" id="cdMins">--</div>
+                <div class="cd-name">Minutes</div>
+              </div>
+              <div class="cd-unit">
+                <div class="cd-val" id="cdSecs">--</div>
+                <div class="cd-name">Secondes</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-gold" id="btnHeroAddDish">🍽️ Inscrire mon plat</button>
+            <button type="button" class="btn btn-festive" id="btnConfetti">🎉 Lancer des confettis!</button>
+            <a href="#zone-securite" class="btn btn-emerald">🛡️ Zone James &amp; Allergies</a>
+          </div>
+        </div>
+
+        <!-- CHIC COLLAGE -->
+        <div class="hero-collage">
+          <div class="collage-glow" aria-hidden="true"></div>
+          <div class="floating-vip-tag">
+            <strong>🥂 Hôtes du 31</strong>
+            Marie-Ève &amp; Jason • Shannon
+          </div>
+          <div class="photo-frame photo-main" data-lightbox-src="../assets/photos/cover.jpg" data-lightbox-caption="Nos hôtes vedettes : Marie-Ève & Jason 🥂💍" role="button" tabindex="0" aria-label="Agrandir la photo de Marie-Ève et Jason">
+            <img src="../assets/photos/cover.jpg" alt="Marie-Ève Bellavance et Jason Lavallée" loading="eager" />
+            <div class="photo-caption-pill">✨ Nos hôtes vedettes : Marie-Ève &amp; Jason</div>
+          </div>
+          <div class="photo-frame photo-secondary" data-lightbox-src="../assets/photos/noel5.jpg" data-lightbox-caption="Les sourires du temps des Fêtes — Noël 2026 ✨" role="button" tabindex="0" aria-label="Agrandir la photo de famille">
+            <img src="../assets/photos/noel5.jpg" alt="La belle gang de la famille au temps des Fêtes" loading="eager" />
+            <div class="photo-caption-pill">🎉 La belle gang réunie!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUFFET GAUGE & HUMOROUS DIAGNOSIS -->
+    <section class="section">
+      <div class="glass-panel">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">🥂 Baromètre du Buffet du 31</h2>
+            <p class="section-sub">Suivi en direct de l’équilibre gastronomique de la soirée</p>
+          </div>
+          <span class="nav-pill" id="totalDishesPill">0 plat inscrit</span>
+        </div>
+
+        <div class="buffet-layout">
+          <div class="gauge-list" id="buffetGauges"></div>
+
+          <div class="diagnosis-box">
+            <div>
+              <h3 class="diagnosis-title">🔮 Diagnostic officiel du comité festif</h3>
+              <ul class="diagnosis-list" id="diagnosisList"></ul>
+            </div>
+            <div class="buffet-totals" id="buffetTotals"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIP GUEST RIBBON -->
+    <section class="section">
+      <div class="glass-panel">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">🌟 Ruban VIP de la Gang</h2>
+            <p class="section-sub">Clique sur ton nom pour te connecter en 1 clic — qui vient et qui apporte quoi?</p>
+          </div>
+          <button type="button" class="btn btn-glass btn-sm" id="btnAddGuestFromRibbon">➕ Je ne suis pas là!</button>
+        </div>
+        <div class="vip-ribbon" id="vipRibbon" role="list"></div>
+      </div>
+    </section>
+
+    <!-- ZONE SECURITE JAMES & ALLERGIES -->
+    <section class="section" id="zone-securite">
+      <div class="glass-panel safety-panel">
+        <div class="section-head">
+          <div>
+            <div class="shield-badge"><span class="pulse-dot"></span> Priorité Famille • Sécurité Alimentaire</div>
+            <h2 class="section-title" style="margin-top: 8px;">🛡️ Zone Sécurité James &amp; Allergies</h2>
+            <p class="section-sub">Chaque plat inscrit est vérifié automatiquement selon les allergies de la gang (dont James, fils de Marie-Ève).</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-emerald" id="btnToggleJamesSafeTop">🛡️ Plats sûrs pour James</button>
+            <button type="button" class="btn btn-gold btn-sm" id="btnAddAllergy">+ Ajouter une allergie</button>
+          </div>
+        </div>
+
+        <div class="allergy-grid" id="allergyGrid"></div>
+      </div>
+    </section>
+
+    <!-- DISHES MENU SECTION -->
+    <section class="section" id="menu-gala">
+      <div class="glass-panel">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">🍽️ Le Menu du Gala</h2>
+            <p class="section-sub">Ajoute ton plat, réagis aux créations de la famille et vérifie les allergènes en un coup d’œil.</p>
+          </div>
+          <button type="button" class="btn btn-gold" id="btnAddDishMain">+ Ajouter un plat</button>
+        </div>
+
+        <div class="menu-toolbar">
+          <div class="toolbar-row">
+            <div class="filter-chips" id="categoryFilters"></div>
+          </div>
+          <div class="toolbar-row">
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <button type="button" class="btn btn-emerald btn-sm" id="btnToggleJamesSafe">🛡️ Plats sûrs pour James</button>
+              <span id="activeFilterSummary" style="font-size:0.84rem; color:var(--text-muted);"></span>
+            </div>
+            <input type="search" class="search-input" id="dishSearch" placeholder="🔍 Chercher un plat, un nom, une blague..." aria-label="Rechercher un plat" />
+          </div>
+        </div>
+
+        <div class="dishes-grid" id="dishesGrid"></div>
+      </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section class="section" id="souvenirs">
+      <div class="glass-panel">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">📸 Souvenirs en lumière</h2>
+            <p class="section-sub">Clique sur une photo pour l’admirer en grand écran</p>
+          </div>
+          <span class="nav-pill">✨ Noël 2026 • La famille</span>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>
+        <strong>Gala Minuit 2026 → 2027</strong> • Chez Marie-Ève Bellavance &amp; Jason Lavallée (Shannon)
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <a id="footerSheetLink" target="_blank" rel="noopener noreferrer">Ouvrir le Google Sheet ↗</a>
+        <span>•</span>
+        <button type="button" class="nav-pill" id="btnResetDemo" style="font-size:0.75rem; padding:5px 10px;">↺ Réinitialiser démo</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ================= MODAL 1: WHO ARE YOU? ================= -->
+  <div class="modal-backdrop" id="modalWho" role="dialog" aria-modal="true" aria-labelledby="whoTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="whoTitle">🥂 Allô! Qui es-tu?</h2>
+          <p class="section-sub">Zéro mot de passe! Clique sur ton nom pour participer au potluck du 31.</p>
+        </div>
+        <button type="button" class="modal-close" data-close="modalWho" aria-label="Fermer">&times;</button>
+      </div>
+
+      <div class="guest-picker-grid" id="whoGuestGrid"></div>
+
+      <form id="formNewGuest" style="border-top:1px solid rgba(255,255,255,0.1); padding-top:16px;">
+        <div class="field">
+          <label for="inputNewGuest">Tu n’es pas encore dans la liste? Ajoute-toi en 1 clic :</label>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="text" id="inputNewGuest" placeholder="Ton prénom et nom (ex: Sophie Tremblay)" style="flex:1; min-width:200px;" />
+            <button type="submit" class="btn btn-gold btn-sm">✨ C’est moi!</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 2: ADD / EDIT DISH ================= -->
+  <div class="modal-backdrop" id="modalDish" role="dialog" aria-modal="true" aria-labelledby="dishModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="dishModalTitle">🍽️ Inscrire un plat</h2>
+          <p class="section-sub">Fait maison, recette secrète ou acheté au IGA (on ne juge pas 🤫).</p>
+        </div>
+        <button type="button" class="modal-close" data-close="modalDish" aria-label="Fermer">&times;</button>
+      </div>
+
+      <form id="formDish" class="form-grid">
+        <input type="hidden" id="dishId" />
+
+        <div class="form-row-2">
+          <div class="field">
+            <label for="dishAuthor">Qui apporte ce plat? *</label>
+            <input type="text" id="dishAuthor" required placeholder="Ton nom" />
+          </div>
+          <div class="field">
+            <label for="dishRsvp">Présence (RSVP)</label>
+            <select id="dishRsvp"></select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="dishTitle">Nom du plat *</label>
+          <div class="title-with-idea">
+            <input type="text" id="dishTitle" required placeholder="Ex: Trempette chaude, Tourtière, Bûche..." style="flex:1;" />
+            <button type="button" class="btn btn-festive btn-sm" id="btnFunnyIdea" style="white-space:nowrap;">🎲 Idée comique</button>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="field">
+            <label for="dishCategory">Catégorie</label>
+            <select id="dishCategory"></select>
+          </div>
+          <div class="field">
+            <label for="dishServings">Portions estimées</label>
+            <input type="text" id="dishServings" placeholder="Ex: 8-10 personnes" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Allergènes présents dans ce plat (important pour James 🛡️)</label>
+          <div class="allergen-check-grid" id="dishAllergenChecks"></div>
+          <div class="custom-alg-row">
+            <input type="text" id="dishCustomAllergen" placeholder="Autre allergène (ex: Kiwi, Sulfites...)" />
+            <button type="button" class="btn btn-glass btn-sm" id="btnAddDishCustomAlg">+ Ajouter</button>
+          </div>
+          <div class="allergen-tags" id="dishCustomAlgList" style="margin-top:8px;"></div>
+        </div>
+
+        <div class="field">
+          <label for="dishNote">Note, ingrédient secret ou blague du 31</label>
+          <textarea id="dishNote" rows="2" placeholder="Ex: Lait froid recommandé! Ou: Transféré dans mon plus beau plat!"></textarea>
+        </div>
+
+        <div class="field">
+          <label>Image du plat : choisis une vignette comique OU téléverse une vraie photo</label>
+          <div class="preset-picker" id="presetPicker"></div>
+
+          <div style="margin-top:12px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <label for="dishPhotoFile" class="btn btn-glass btn-sm" style="margin:0; cursor:pointer;">📷 Téléverser une vraie photo</label>
+            <input type="file" id="dishPhotoFile" accept="image/*" style="display:none;" />
+            <button type="button" class="btn btn-danger-ghost btn-sm" id="btnClearPhoto" style="display:none;">Retirer la photo</button>
+            <span id="photoStatusMsg" style="font-size:0.78rem; color:var(--text-dim);">Compression automatique pour la rapidité</span>
+          </div>
+          <div class="photo-preview-box" id="dishPhotoPreview" style="display:none;">
+            <img id="dishPhotoPreviewImg" alt="Aperçu du plat" />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-glass btn-sm" data-close="modalDish">Annuler</button>
+          <button type="submit" class="btn btn-gold">💾 Enregistrer le plat</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 3: ADD / EDIT ALLERGY ================= -->
+  <div class="modal-backdrop" id="modalAllergy" role="dialog" aria-modal="true" aria-labelledby="allergyModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="allergyModalTitle">🛡️ Fiche Allergie &amp; Sécurité</h2>
+          <p class="section-sub">Aide toute la famille à cuisiner en toute sécurité pour chacun.</p>
+        </div>
+        <button type="button" class="modal-close" data-close="modalAllergy" aria-label="Fermer">&times;</button>
+      </div>
+
+      <form id="formAllergy" class="form-grid">
+        <input type="hidden" id="allergyId" />
+
+        <div class="form-row-2">
+          <div class="field">
+            <label for="allergyPerson">Personne concernée *</label>
+            <input type="text" id="allergyPerson" required placeholder="Ex: James (fils de Marie-Ève)" />
+          </div>
+          <div class="field">
+            <label for="allergySeverity">Niveau de vigilance</label>
+            <select id="allergySeverity">
+              <option value="Haute vigilance ⚠️">Haute vigilance ⚠️ (ÉpiPen / sévère)</option>
+              <option value="Vigilance modérée 🟠">Vigilance modérée 🟠</option>
+              <option value="Intolérance / Préférence ℹ️">Intolérance / Préférence ℹ️</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Allergènes à éviter *</label>
+          <div class="allergen-check-grid" id="allergyAllergenChecks"></div>
+          <div class="custom-alg-row">
+            <input type="text" id="allergyCustomInput" placeholder="Autre allergène précis (ex: Fraises, Cannelle...)" />
+            <button type="button" class="btn btn-glass btn-sm" id="btnAddAllergyCustom">+ Ajouter</button>
+          </div>
+          <div class="allergen-tags" id="allergyCustomList" style="margin-top:8px;"></div>
+        </div>
+
+        <div class="field">
+          <label for="allergyNote">Précisions importantes (traces, contamination croisée, etc.)</label>
+          <textarea id="allergyNote" rows="2" placeholder="Ex: Attention aux traces de noix dans les desserts du commerce!"></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-glass btn-sm" data-close="modalAllergy">Annuler</button>
+          <button type="submit" class="btn btn-emerald" style="background:var(--emerald); color:#052E16;">🛡️ Enregistrer la fiche</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 4: GOOGLE SHEETS SYNC ================= -->
+  <div class="modal-backdrop" id="modalSync" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="syncModalTitle">☁️ Synchronisation Google Sheets</h2>
+          <p class="section-sub">Connecte le potluck à votre feuille partagée en temps réel.</p>
+        </div>
+        <button type="button" class="modal-close" data-close="modalSync" aria-label="Fermer">&times;</button>
+      </div>
+
+      <form id="formSync" class="form-grid">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a class="btn btn-glass btn-sm" id="syncSheetLink" target="_blank" rel="noopener noreferrer">📊 Ouvrir Google Sheet ↗</a>
+          <a class="btn btn-glass btn-sm" id="syncDriveLink" target="_blank" rel="noopener noreferrer">📁 Dossier Drive ↗</a>
+        </div>
+
+        <div class="field">
+          <label for="inputApiUrl">URL Google Apps Script (Web App)</label>
+          <input type="url" id="inputApiUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+          <p style="font-size:0.78rem; color:var(--text-dim); margin:6px 0 0;">
+            Sans URL, tout fonctionne parfaitement en mode local (navigateur). Avec une URL Apps Script, les ajouts se synchronisent avec toute la famille!
+          </p>
+        </div>
+
+        <div id="syncStatusBox" style="font-size:0.84rem; padding:10px 12px; border-radius:12px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1);"></div>
+
+        <div class="modal-footer" style="justify-content:space-between;">
+          <button type="button" class="btn btn-danger-ghost btn-sm" id="btnClearApiUrl">Mode local</button>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-glass btn-sm" id="btnSyncCsv">⬇️ CSV</button>
+            <button type="submit" class="btn btn-gold btn-sm">💾 Enregistrer &amp; Sync</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= FRIENDLY CONFIRMATION MODAL ================= -->
+  <div class="modal-backdrop" id="modalConfirm" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 class="modal-title" id="confirmTitle">Psst! Petite vérification 😉</h2>
+        <button type="button" class="modal-close" data-close="modalConfirm" aria-label="Fermer">&times;</button>
+      </div>
+      <p id="confirmMessage" style="margin:0 0 18px; color:var(--text-muted); font-size:0.96rem;"></p>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-glass btn-sm" data-close="modalConfirm">Oups, non merci</button>
+        <button type="button" class="btn btn-festive btn-sm" id="btnConfirmProceed">Oui, continuer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LIGHTBOX ================= -->
+  <div class="lightbox-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-label="Visionneuse photo">
+    <button type="button" class="lightbox-close" id="lbClose" aria-label="Fermer la photo">&times;</button>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-nav lightbox-prev" id="lbPrev" aria-label="Photo précédente">‹</button>
+      <img class="lightbox-img" id="lbImg" alt="" />
+      <button type="button" class="lightbox-nav lightbox-next" id="lbNext" aria-label="Photo suivante">›</button>
+      <div class="lightbox-caption" id="lbCaption"></div>
+    </div>
+  </div>
+
+  <!-- TOAST STACK -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="../shared/potluck-core.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const Core = window.PotluckCore;
+      if (!Core) {
+        console.error('PotluckCore introuvable!');
+        return;
+      }
+
+      // ================= STATE =================
+      let state = Core.loadState();
+      let currentUser = Core.getCurrentUser();
+      let activeCategory = 'ALL';
+      let onlySafeForJames = false;
+      let searchQuery = '';
+      let lastIdeaIndex = -1;
+
+      // Form temporary states
+      let dishSelectedAllergens = new Set();
+      let dishCustomAllergens = [];
+      let dishSelectedPhoto = 'preset:host';
+      let allergySelectedAllergens = new Set();
+      let allergyCustomAllergens = [];
+
+      // Confirm callback
+      let pendingConfirmAction = null;
+
+      // Lightbox state
+      let lightboxItems = [];
+      let lightboxIndex = 0;
+
+      const $ = id => document.getElementById(id);
+
+      // ================= TOASTS =================
+      function showToast(msg) {
+        const stack = $('toastStack');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        stack.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(8px)';
+          el.style.transition = 'all 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 3200);
+      }
+
+      // ================= CONFETTI ENGINE =================
+      const confettiCanvas = $('confettiCanvas');
+      const confettiCtx = confettiCanvas.getContext('2d');
+      let confettiParticles = [];
+      let confettiAnimating = false;
+
+      function resizeConfetti() {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeConfetti);
+      resizeConfetti();
+
+      function launchConfetti(count) {
+        const total = count || 120;
+        const colors = ['#F5CB5C', '#FFE394', '#FF5E7E', '#34D399', '#FFFFFF', '#F59E0B', '#A78BFA'];
+        for (let i = 0; i < total; i++) {
+          const fromLeft = Math.random() < 0.5;
+          confettiParticles.push({
+            x: Math.random() * confettiCanvas.width,
+            y: -15 - Math.random() * 140,
+            vx: (Math.random() - 0.5) * 6 + (fromLeft ? 1.2 : -1.2),
+            vy: 2.5 + Math.random() * 5.2,
+            size: 6 + Math.random() * 7,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.22,
+            shape: Math.random() < 0.25 ? 'circle' : 'rect',
+            alpha: 1
+          });
+        }
+        if (!confettiAnimating) {
+          confettiAnimating = true;
+          requestAnimationFrame(tickConfetti);
+        }
+      }
+
+      function tickConfetti() {
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        for (let i = confettiParticles.length - 1; i >= 0; i--) {
+          const p = confettiParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.06; // gravity
+          p.vx *= 0.994;
+          p.rot += p.vrot;
+          if (p.y > confettiCanvas.height - 90) {
+            p.alpha -= 0.025;
+          }
+          if (p.alpha <= 0 || p.y > confettiCanvas.height + 30) {
+            confettiParticles.splice(i, 1);
+            continue;
+          }
+          confettiCtx.save();
+          confettiCtx.globalAlpha = Math.max(0, p.alpha);
+          confettiCtx.translate(p.x, p.y);
+          confettiCtx.rotate(p.rot);
+          confettiCtx.fillStyle = p.color;
+          if (p.shape === 'circle') {
+            confettiCtx.beginPath();
+            confettiCtx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2);
+            confettiCtx.fill();
+          } else {
+            confettiCtx.fillRect(-p.size / 2, -p.size * 0.35, p.size, p.size * 0.7);
+          }
+          confettiCtx.restore();
+        }
+        if (confettiParticles.length > 0) {
+          requestAnimationFrame(tickConfetti);
+        } else {
+          confettiAnimating = false;
+          confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        }
+      }
+
+      // ================= COUNTDOWN =================
+      let celebratedMidnight = false;
+      function updateCountdown() {
+        const cd = Core.formatCountdown();
+        $('cdDays').textContent = String(cd.days).padStart(2, '0');
+        $('cdHours').textContent = String(cd.hours).padStart(2, '0');
+        $('cdMins').textContent = String(cd.mins).padStart(2, '0');
+        $('cdSecs').textContent = String(cd.secs).padStart(2, '0');
+        if (cd.done) {
+          $('countdownStatus').textContent = '🎉 BONNE ANNÉE 2027!!';
+          if (!celebratedMidnight) {
+            celebratedMidnight = true;
+            launchConfetti(180);
+          }
+        } else {
+          $('countdownStatus').textContent = 'Direction 2027! 🥂';
+        }
+      }
+
+      // ================= MODALS HELPERS =================
+      function openModal(id) {
+        const el = $(id);
+        if (el) el.classList.add('open');
+      }
+
+      function closeModal(id) {
+        const el = $(id);
+        if (el) el.classList.remove('open');
+      }
+
+      function askFriendlyConfirm(title, message, onConfirm) {
+        $('confirmTitle').textContent = title;
+        $('confirmMessage').textContent = message;
+        pendingConfirmAction = onConfirm;
+        openModal('modalConfirm');
+      }
+
+      // ================= USER PROFILE =================
+      function getInitials(name) {
+        if (!name) return '?';
+        const parts = name.trim().split(/\s+/);
+        return parts.length >= 2
+          ? (parts[0][0] + parts[1][0]).toUpperCase()
+          : name.slice(0, 2).toUpperCase();
+      }
+
+      function selectUser(name, silent) {
+        const clean = String(name || '').trim();
+        if (!clean) return;
+        currentUser = clean;
+        Core.setCurrentUser(clean);
+        if (!state.guests.some(g => g.toLowerCase() === clean.toLowerCase())) {
+          state.guests.push(clean);
+          Core.saveState(state);
+          Core.syncPush('add_guest', { guest: clean });
+        }
+        renderUserHeader();
+        renderVipRibbon();
+        renderDishes();
+        if (!silent) {
+          const first = clean.split(' ')[0];
+          showToast(`🥂 Allô ${first}! Bienvenue au Gala Minuit!`);
+        }
+      }
+
+      function renderUserHeader() {
+        $('userAvatar').textContent = getInitials(currentUser);
+        $('userNameDisplay').textContent = currentUser ? currentUser.split(' ')[0] : 'Qui es-tu?';
+        $('btnOpenSheet').href = Core.SHEET_URL;
+        $('footerSheetLink').href = Core.SHEET_URL;
+        $('syncSheetLink').href = Core.SHEET_URL;
+        $('syncDriveLink').href = Core.DRIVE_FOLDER_URL;
+
+        const apiUrl = Core.getApiUrl();
+        $('syncDot').classList.toggle('connected', Boolean(apiUrl));
+      }
+
+      function openWhoModal() {
+        const grid = $('whoGuestGrid');
+        const allGuests = Array.from(new Set([...state.guests, ...state.dishes.map(d => d.author).filter(Boolean)]));
+        grid.innerHTML = allGuests.map(g => {
+          const isSel = currentUser && currentUser.toLowerCase() === g.toLowerCase();
+          return `
+            <button type="button" class="guest-pick-btn ${isSel ? 'selected' : ''}" data-pick-guest="${Core.escapeHtml(g)}">
+              <span class="user-avatar" style="width:26px;height:26px;">${Core.escapeHtml(getInitials(g))}</span>
+              <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${Core.escapeHtml(g)}</span>
+            </button>
+          `;
+        }).join('');
+        $('inputNewGuest').value = '';
+        openModal('modalWho');
+      }
+
+      // ================= RENDER BUFFET GAUGES & DIAGNOSIS =================
+      function renderBuffetGauge() {
+        const diag = Core.getPotluckDiagnosis(state.dishes);
+        const gaugeCategories = [
+          { id: 'Entrée', label: '🧀 Entrées', target: 3, grad: 'linear-gradient(90deg, #F5CB5C, #F59E0B)' },
+          { id: 'Plat principal', label: '🍲 Plats principaux', target: 3, grad: 'linear-gradient(90deg, #FF5E7E, #F43F5E)' },
+          { id: 'Accompagnement', label: '🥗 Accompagnements', target: 3, grad: 'linear-gradient(90deg, #34D399, #10B981)' },
+          { id: 'Dessert', label: '🍰 Desserts', target: 3, grad: 'linear-gradient(90deg, #E879F9, #EC4899)' },
+          { id: 'Breuvage', label: '🥂 Boissons', target: 2, grad: 'linear-gradient(90deg, #38BDF8, #06B6D4)' }
+        ];
+
+        $('totalDishesPill').textContent = `${state.dishes.length} plat${state.dishes.length > 1 ? 's' : ''} inscrit${state.dishes.length > 1 ? 's' : ''}`;
+
+        $('buffetGauges').innerHTML = gaugeCategories.map(cat => {
+          const count = diag.counts[cat.id] || 0;
+          const pct = Math.min(100, Math.round((count / cat.target) * 100));
+          return `
+            <div class="gauge-row">
+              <div class="gauge-name">${cat.label}</div>
+              <div class="gauge-track" role="progressbar" aria-valuenow="${count}" aria-valuemin="0" aria-valuemax="${cat.target}" aria-label="${cat.label}">
+                <div class="gauge-fill" style="width:${pct}%; background:${cat.grad};"></div>
+              </div>
+              <div class="gauge-count">${count} / ${cat.target}</div>
+            </div>
+          `;
+        }).join('');
+
+        $('diagnosisList').innerHTML = diag.alerts.map(a => `<li>${Core.escapeHtml(a)}</li>`).join('');
+
+        const safeCount = state.dishes.filter(d => Core.checkDishAgainstAllergies(d, state.allergies).safeForJames).length;
+        const logisticsCount = state.dishes.filter(d => d.category === 'Accueil & Logistique').length;
+        $('buffetTotals').innerHTML = `
+          <span>🍽️ Total : <strong>${state.dishes.length}</strong></span>
+          <span>🛡️ Sûrs pour James : <strong>${safeCount}</strong></span>
+          <span>🎉 Logistique : <strong>${logisticsCount}</strong></span>
+        `;
+      }
+
+      // ================= RENDER VIP RIBBON =================
+      function renderVipRibbon() {
+        const allGuests = Array.from(new Set([...state.guests, ...state.dishes.map(d => d.author).filter(Boolean)]));
+        const ribbon = $('vipRibbon');
+
+        ribbon.innerHTML = allGuests.map(guest => {
+          const guestDishes = state.dishes.filter(d => (d.author || '').toLowerCase() === guest.toLowerCase());
+          const isMe = currentUser && currentUser.toLowerCase() === guest.toLowerCase();
+
+          let statusClass = 'status-pending';
+          let statusLabel = 'En attente';
+          if (guestDishes.length > 0) {
+            const rsvp = guestDishes[0].rsvp || '';
+            if (rsvp.includes('Hôte')) { statusClass = 'status-host'; statusLabel = 'Hôte 🏠'; }
+            else if (rsvp.includes('Ne peut pas')) { statusClass = 'status-no'; statusLabel = 'Absent 😢'; }
+            else if (rsvp.includes('Peut-être')) { statusClass = 'status-maybe'; statusLabel = 'Peut-être'; }
+            else { statusClass = 'status-yes'; statusLabel = 'Présent 🎉'; }
+          } else if (guest.toLowerCase().includes('jason')) {
+            statusClass = 'status-host';
+            statusLabel = 'Hôte 🏠';
+          }
+
+          const dishSummary = guestDishes.length
+            ? guestDishes.map(d => d.title).join(' • ')
+            : (guest.toLowerCase().includes('jason') ? 'Accueil VIP & ambiance du 31 🥂' : 'Pas encore de plat inscrit ✨');
+
+          return `
+            <button type="button" class="vip-card ${isMe ? 'is-me' : ''}" data-vip-select="${Core.escapeHtml(guest)}" role="listitem">
+              <div class="vip-top">
+                <span class="vip-name">${Core.escapeHtml(guest)}</span>
+                <span class="vip-status-dot ${statusClass}">${statusLabel}</span>
+              </div>
+              <div class="vip-dish">${Core.escapeHtml(dishSummary)}</div>
+              <div class="vip-hint">${isMe ? '✨ C’est toi!' : 'Cliquer pour se connecter'}</div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      // ================= RENDER ALLERGIES (ZONE JAMES) =================
+      function renderAllergies() {
+        const grid = $('allergyGrid');
+        const safeCount = state.dishes.filter(d => Core.checkDishAgainstAllergies(d, state.allergies).safeForJames).length;
+
+        const updateSafeBtn = btn => {
+          btn.classList.toggle('active', onlySafeForJames);
+          btn.textContent = onlySafeForJames
+            ? `✅ Filtre actif : Plats sûrs pour James (${safeCount})`
+            : `🛡️ Plats sûrs pour James (${safeCount}/${state.dishes.length})`;
+        };
+        updateSafeBtn($('btnToggleJamesSafeTop'));
+        updateSafeBtn($('btnToggleJamesSafe'));
+
+        if (!state.allergies.length) {
+          grid.innerHTML = `<div class="empty-state"><p>Aucune allergie enregistrée pour l’instant. Clique sur « + Ajouter une allergie » au besoin!</p></div>`;
+          return;
+        }
+
+        grid.innerHTML = state.allergies.map(alg => {
+          const isJames = (alg.person || '').toLowerCase().includes('james');
+          const tags = (alg.allergens || []).length
+            ? alg.allergens.map(a => `<span class="allergen-tag">⚠️ ${Core.escapeHtml(a)}</span>`).join('')
+            : `<span class="allergen-tag safe">Aucun allergène coché</span>`;
+
+          return `
+            <article class="allergy-card ${isJames ? 'is-james' : ''}">
+              <div class="allergy-head">
+                <div>
+                  <div class="allergy-person">${isJames ? '🛡️ ' : '👤 '}${Core.escapeHtml(alg.person)}</div>
+                  <span class="severity-pill">${Core.escapeHtml(alg.severity || 'Haute vigilance ⚠️')}</span>
+                </div>
+                <div style="display:flex; gap:6px;">
+                  <button type="button" class="btn btn-glass btn-sm" data-edit-allergy="${Core.escapeHtml(alg.id)}" title="Modifier cette fiche">✏️ Modifier</button>
+                  <button type="button" class="btn btn-danger-ghost btn-sm" data-delete-allergy="${Core.escapeHtml(alg.id)}" title="Supprimer cette fiche" aria-label="Supprimer">🗑️</button>
+                </div>
+              </div>
+              <div class="allergen-tags">${tags}</div>
+              ${alg.note ? `<p class="allergy-note">${Core.escapeHtml(alg.note)}</p>` : ''}
+            </article>
+          `;
+        }).join('');
+      }
+
+      // ================= RENDER CATEGORY FILTERS & DISHES =================
+      function renderCategoryFilters() {
+        const counts = { ALL: state.dishes.length };
+        Core.CATEGORIES.forEach(c => { counts[c.id] = 0; });
+        state.dishes.forEach(d => {
+          if (counts[d.category] !== undefined) counts[d.category]++;
+        });
+
+        const chips = [
+          `<button type="button" class="filter-chip ${activeCategory === 'ALL' ? 'active' : ''}" data-cat="ALL">✨ Tous (${counts.ALL})</button>`
+        ];
+        Core.CATEGORIES.forEach(c => {
+          chips.push(
+            `<button type="button" class="filter-chip ${activeCategory === c.id ? 'active' : ''}" data-cat="${Core.escapeHtml(c.id)}">${c.emoji} ${Core.escapeHtml(c.id)} (${counts[c.id] || 0})</button>`
+          );
+        });
+        $('categoryFilters').innerHTML = chips.join('');
+      }
+
+      function renderDishes() {
+        renderCategoryFilters();
+        const grid = $('dishesGrid');
+        const q = searchQuery.trim().toLowerCase();
+
+        const filtered = state.dishes.filter(d => {
+          if (activeCategory !== 'ALL' && d.category !== activeCategory) return false;
+          const safety = Core.checkDishAgainstAllergies(d, state.allergies);
+          if (onlySafeForJames && !safety.safeForJames) return false;
+          if (q) {
+            const hay = `${d.title} ${d.author} ${d.category} ${d.note} ${(d.allergens || []).join(' ')}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const summaryParts = [];
+        if (activeCategory !== 'ALL') summaryParts.push(`Catégorie : ${activeCategory}`);
+        if (onlySafeForJames) summaryParts.push('🛡️ Sûrs pour James');
+        if (q) summaryParts.push(`Recherche : « ${q} »`);
+        $('activeFilterSummary').textContent = summaryParts.length
+          ? `${filtered.length} résultat(s) • ${summaryParts.join(' · ')}`
+          : `${filtered.length} plat${filtered.length > 1 ? 's' : ''} au buffet`;
+
+        if (!filtered.length) {
+          grid.innerHTML = `
+            <div class="empty-state">
+              <p style="font-size:1.1rem; margin:0 0 8px;">🍽️ Aucun plat ne correspond à ce filtre!</p>
+              <p style="color:var(--text-muted); margin:0 0 16px;">C’est peut-être le moment de briller et d’ajouter ta spécialité ✨</p>
+              <button type="button" class="btn btn-gold btn-sm" id="btnEmptyAdd">+ Inscrire un plat</button>
+            </div>
+          `;
+          const emptyBtn = $('btnEmptyAdd');
+          if (emptyBtn) emptyBtn.addEventListener('click', () => openDishModal(null));
+          return;
+        }
+
+        const catEmojiMap = {};
+        Core.CATEGORIES.forEach(c => { catEmojiMap[c.id] = c.emoji; });
+
+        grid.innerHTML = filtered.map(dish => {
+          const safety = Core.checkDishAgainstAllergies(dish, state.allergies);
+          const preset = Core.getPreset(dish.photo);
+          const hasRealPhoto = dish.photo && !preset && (String(dish.photo).startsWith('data:image') || String(dish.photo).startsWith('http') || String(dish.photo).startsWith('../'));
+
+          let visualHtml = '';
+          if (hasRealPhoto) {
+            visualHtml = `
+              <div class="dish-visual has-photo" data-lightbox-src="${Core.escapeHtml(dish.photo)}" data-lightbox-caption="${Core.escapeHtml(dish.title + ' — par ' + dish.author)}">
+                <img src="${Core.escapeHtml(dish.photo)}" alt="${Core.escapeHtml(dish.title)}" loading="lazy" />
+                <div class="dish-badges-overlay">
+                  <span class="cat-pill">${catEmojiMap[dish.category] || '🍽️'} ${Core.escapeHtml(dish.category)}</span>
+                  <span class="rsvp-pill">${Core.escapeHtml(dish.rsvp || 'Oui 🎉')}</span>
+                </div>
+              </div>
+            `;
+          } else {
+            const p = preset || Core.FUNNY_PRESETS[0];
+            visualHtml = `
+              <div class="dish-visual" style="background:${p.bg};">
+                <div class="dish-badges-overlay">
+                  <span class="cat-pill">${catEmojiMap[dish.category] || '🍽️'} ${Core.escapeHtml(dish.category)}</span>
+                  <span class="rsvp-pill">${Core.escapeHtml(dish.rsvp || 'Oui 🎉')}</span>
+                </div>
+                <div class="preset-emoji">${p.emoji}</div>
+                <div class="preset-caption">${Core.escapeHtml(p.caption)}</div>
+              </div>
+            `;
+          }
+
+          let safetyHtml = '';
+          if (safety.safeForJames) {
+            const otherConflicts = safety.conflicts.filter(c => !c.person.toLowerCase().includes('james'));
+            safetyHtml = `<div class="safety-banner safe">✅ Sécuritaire pour James${otherConflicts.length ? ' (⚠️ voir autres allergies)' : ''}</div>`;
+            if (otherConflicts.length) {
+              const details = otherConflicts.map(c => `${c.person} : ${c.allergens.join(', ')}`).join(' • ');
+              safetyHtml += `<div class="safety-banner alert">⚠️ Alerte allergène — ${Core.escapeHtml(details)}</div>`;
+            }
+          } else {
+            const jamesConflict = safety.conflicts.find(c => c.person.toLowerCase().includes('james'));
+            const hits = jamesConflict ? jamesConflict.allergens.join(', ') : 'Allergène détecté';
+            safetyHtml = `<div class="safety-banner alert">⚠️ Alerte allergène pour James : ${Core.escapeHtml(hits)}</div>`;
+          }
+
+          const algTags = (dish.allergens && dish.allergens.length)
+            ? dish.allergens.map(a => `<span class="allergen-tag">${Core.escapeHtml(a)}</span>`).join('')
+            : `<span class="allergen-tag safe">Aucun allergène signalé</span>`;
+
+          const rx = dish.reactions || { miam: 0, haha: 0, feu: 0, extincteur: 0 };
+          const isMine = currentUser && dish.author && currentUser.toLowerCase() === dish.author.toLowerCase();
+
+          return `
+            <article class="dish-card">
+              ${visualHtml}
+              <div class="dish-body">
+                ${safetyHtml}
+                <h3 class="dish-title">${Core.escapeHtml(dish.title)}</h3>
+                <div class="dish-meta">
+                  <span class="dish-author">👤 ${Core.escapeHtml(dish.author)}</span>
+                  <span>🍽️ ${Core.escapeHtml(dish.servings || 'Portions à voir')}</span>
+                </div>
+                <div class="allergen-tags">${algTags}</div>
+                ${dish.note ? `<p class="dish-note">« ${Core.escapeHtml(dish.note)} »</p>` : ''}
+
+                <div class="dish-footer">
+                  <div class="reactions-bar">
+                    <button type="button" class="react-btn" data-react="${Core.escapeHtml(dish.id)}" data-rx="miam" title="Miam!">🤤 <span>${rx.miam || 0}</span></button>
+                    <button type="button" class="react-btn" data-react="${Core.escapeHtml(dish.id)}" data-rx="haha" title="Haha!">😂 <span>${rx.haha || 0}</span></button>
+                    <button type="button" class="react-btn" data-react="${Core.escapeHtml(dish.id)}" data-rx="feu" title="C'est chaud!">🔥 <span>${rx.feu || 0}</span></button>
+                    <button type="button" class="react-btn" data-react="${Core.escapeHtml(dish.id)}" data-rx="extincteur" title="Alerte SOPFEU!">🧯 <span>${rx.extincteur || 0}</span></button>
+                  </div>
+                  <div class="card-actions">
+                    <span class="card-owner-tag">${isMine ? '✨ Ton plat' : 'Mode famille ouverte'}</span>
+                    <div style="display:flex; gap:6px;">
+                      <button type="button" class="btn btn-glass btn-sm" data-edit-dish="${Core.escapeHtml(dish.id)}">✏️ Modifier</button>
+                      <button type="button" class="btn btn-danger-ghost btn-sm" data-delete-dish="${Core.escapeHtml(dish.id)}" aria-label="Supprimer ce plat">🗑️</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // ================= RENDER GALLERY =================
+      function renderGallery() {
+        $('galleryGrid').innerHTML = Core.FAMILY_PHOTOS.map((p, idx) => `
+          <button type="button" class="gallery-item" data-gallery-idx="${idx}" aria-label="Ouvrir la photo : ${Core.escapeHtml(p.caption)}">
+            <img src="${Core.escapeHtml(p.src)}" alt="${Core.escapeHtml(p.caption)}" loading="lazy" />
+            <div class="gallery-overlay">${Core.escapeHtml(p.caption)}</div>
+          </button>
+        `).join('');
+      }
+
+      // ================= LIGHTBOX =================
+      function openLightbox(items, startIndex) {
+        lightboxItems = items;
+        lightboxIndex = Math.max(0, Math.min(startIndex, items.length - 1));
+        updateLightboxView();
+        $('lightbox').classList.add('open');
+      }
+
+      function updateLightboxView() {
+        const item = lightboxItems[lightboxIndex];
+        if (!item) return;
+        $('lbImg').src = item.src;
+        $('lbImg').alt = item.caption || '';
+        $('lbCaption').textContent = item.caption || '';
+        const showNav = lightboxItems.length > 1;
+        $('lbPrev').style.display = showNav ? 'inline-flex' : 'none';
+        $('lbNext').style.display = showNav ? 'inline-flex' : 'none';
+      }
+
+      function closeLightbox() {
+        $('lightbox').classList.remove('open');
+      }
+
+      // ================= DISH MODAL LOGIC =================
+      function populateStaticSelects() {
+        $('dishCategory').innerHTML = Core.CATEGORIES.map(c =>
+          `<option value="${Core.escapeHtml(c.id)}">${c.emoji} ${Core.escapeHtml(c.label)}</option>`
+        ).join('');
+        $('dishRsvp').innerHTML = Core.RSVP_OPTIONS.map(r =>
+          `<option value="${Core.escapeHtml(r)}">${Core.escapeHtml(r)}</option>`
+        ).join('');
+      }
+
+      function renderDishAllergenControls() {
+        $('dishAllergenChecks').innerHTML = Core.COMMON_ALLERGENS.map(a => {
+          const sel = dishSelectedAllergens.has(a.id);
+          return `<button type="button" class="alg-toggle ${sel ? 'selected' : ''}" data-dish-alg="${Core.escapeHtml(a.id)}">${a.emoji} ${Core.escapeHtml(a.label)}</button>`;
+        }).join('');
+
+        $('dishCustomAlgList').innerHTML = dishCustomAllergens.map((a, idx) =>
+          `<span class="allergen-tag">${Core.escapeHtml(a)} <button type="button" data-rm-dish-alg="${idx}" style="background:none;border:none;color:inherit;cursor:pointer;font-weight:800;margin-left:4px;">&times;</button></span>`
+        ).join('');
+      }
+
+      function renderPresetPicker() {
+        $('presetPicker').innerHTML = Core.FUNNY_PRESETS.map(p => {
+          const sel = dishSelectedPhoto === p.id;
+          return `
+            <button type="button" class="preset-option ${sel ? 'selected' : ''}" data-preset-id="${Core.escapeHtml(p.id)}" style="background:${p.bg};">
+              <span>${p.emoji}</span>
+              ${Core.escapeHtml(p.label)}
+            </button>
+          `;
+        }).join('');
+
+        const isCustomPhoto = dishSelectedPhoto && !Core.getPreset(dishSelectedPhoto);
+        $('dishPhotoPreview').style.display = isCustomPhoto ? 'block' : 'none';
+        $('btnClearPhoto').style.display = isCustomPhoto ? 'inline-flex' : 'none';
+        if (isCustomPhoto) {
+          $('dishPhotoPreviewImg').src = dishSelectedPhoto;
+          $('photoStatusMsg').textContent = '✅ Photo prête et compressée!';
+        } else {
+          $('photoStatusMsg').textContent = 'Vignette comique sélectionnée (ou téléverse ta photo)';
+        }
+      }
+
+      function openDishModal(dish) {
+        const isEdit = Boolean(dish);
+        $('dishModalTitle').textContent = isEdit ? '✏️ Modifier le plat' : '🍽️ Inscrire mon plat au Gala';
+        $('dishId').value = isEdit ? dish.id : '';
+        $('dishAuthor').value = isEdit ? dish.author : (currentUser || '');
+        $('dishRsvp').value = isEdit ? (dish.rsvp || Core.RSVP_OPTIONS[0]) : Core.RSVP_OPTIONS[0];
+        $('dishTitle').value = isEdit ? dish.title : '';
+        $('dishCategory').value = isEdit ? (dish.category || 'Entrée') : 'Entrée';
+        $('dishServings').value = isEdit ? (dish.servings || '') : '8-10 personnes';
+        $('dishNote').value = isEdit ? (dish.note || '') : '';
+        $('dishCustomAllergen').value = '';
+        $('dishPhotoFile').value = '';
+
+        dishSelectedAllergens = new Set();
+        dishCustomAllergens = [];
+        const commonIds = new Set(Core.COMMON_ALLERGENS.map(a => a.id));
+        if (isEdit && Array.isArray(dish.allergens)) {
+          dish.allergens.forEach(a => {
+            if (commonIds.has(a)) dishSelectedAllergens.add(a);
+            else if (a && a.trim()) dishCustomAllergens.push(a.trim());
+          });
+        }
+
+        dishSelectedPhoto = (isEdit && dish.photo) ? dish.photo : 'preset:grandma';
+        renderDishAllergenControls();
+        renderPresetPicker();
+        openModal('modalDish');
+      }
+
+      function saveDishFromForm(e) {
+        e.preventDefault();
+        const id = $('dishId').value;
+        const author = $('dishAuthor').value.trim() || currentUser || 'Invité mystère';
+        const title = $('dishTitle').value.trim();
+        if (!title) {
+          showToast('⚠️ Entre un nom de plat (ou clique sur 🎲 Idée comique!).');
+          return;
+        }
+
+        if (!currentUser) {
+          selectUser(author, true);
+        } else if (!state.guests.some(g => g.toLowerCase() === author.toLowerCase())) {
+          state.guests.push(author);
+        }
+
+        const allergens = Array.from(new Set([...dishSelectedAllergens, ...dishCustomAllergens]));
+        const nowStr = new Date().toISOString().slice(0, 16).replace('T', ' ');
+
+        if (id) {
+          const idx = state.dishes.findIndex(d => d.id === id);
+          if (idx !== -1) {
+            state.dishes[idx] = {
+              ...state.dishes[idx],
+              author,
+              rsvp: $('dishRsvp').value,
+              category: $('dishCategory').value,
+              title,
+              servings: $('dishServings').value.trim() || 'À confirmer',
+              allergens,
+              note: $('dishNote').value.trim(),
+              photo: dishSelectedPhoto,
+              updatedAt: nowStr
+            };
+            Core.saveState(state);
+            Core.syncPush('update_dish', { dish: state.dishes[idx] });
+            showToast(`✅ « ${title} » a été mis à jour!`);
+          }
+        } else {
+          const newDish = {
+            id: Core.uid('dish'),
+            author,
+            rsvp: $('dishRsvp').value,
+            category: $('dishCategory').value,
+            title,
+            servings: $('dishServings').value.trim() || '8-10 personnes',
+            allergens,
+            note: $('dishNote').value.trim(),
+            photo: dishSelectedPhoto,
+            reactions: { miam: 1, haha: 0, feu: 0, extincteur: 0 },
+            updatedAt: nowStr
+          };
+          state.dishes.unshift(newDish);
+          Core.saveState(state);
+          Core.syncPush('add_dish', { dish: newDish });
+          launchConfetti(80);
+          showToast(`🎉 Merci ${author.split(' ')[0]}! « ${title} » est au menu!`);
+        }
+
+        closeModal('modalDish');
+        renderAll();
+      }
+
+      // ================= ALLERGY MODAL LOGIC =================
+      function renderAllergyModalControls() {
+        $('allergyAllergenChecks').innerHTML = Core.COMMON_ALLERGENS.map(a => {
+          const sel = allergySelectedAllergens.has(a.id);
+          return `<button type="button" class="alg-toggle ${sel ? 'selected' : ''}" data-alg-modal="${Core.escapeHtml(a.id)}">${a.emoji} ${Core.escapeHtml(a.label)}</button>`;
+        }).join('');
+
+        $('allergyCustomList').innerHTML = allergyCustomAllergens.map((a, idx) =>
+          `<span class="allergen-tag">${Core.escapeHtml(a)} <button type="button" data-rm-alg-modal="${idx}" style="background:none;border:none;color:inherit;cursor:pointer;font-weight:800;margin-left:4px;">&times;</button></span>`
+        ).join('');
+      }
+
+      function openAllergyModal(alg) {
+        const isEdit = Boolean(alg);
+        $('allergyModalTitle').textContent = isEdit ? `🛡️ Modifier la fiche : ${alg.person}` : '🛡️ Ajouter une allergie';
+        $('allergyId').value = isEdit ? alg.id : '';
+        $('allergyPerson').value = isEdit ? alg.person : '';
+        $('allergySeverity').value = isEdit ? (alg.severity || 'Haute vigilance ⚠️') : 'Haute vigilance ⚠️';
+        $('allergyNote').value = isEdit ? (alg.note || '') : '';
+        $('allergyCustomInput').value = '';
+
+        allergySelectedAllergens = new Set();
+        allergyCustomAllergens = [];
+        const commonIds = new Set(Core.COMMON_ALLERGENS.map(a => a.id));
+        if (isEdit && Array.isArray(alg.allergens)) {
+          alg.allergens.forEach(a => {
+            if (commonIds.has(a)) allergySelectedAllergens.add(a);
+            else if (a && a.trim()) allergyCustomAllergens.push(a.trim());
+          });
+        }
+        renderAllergyModalControls();
+        openModal('modalAllergy');
+      }
+
+      function saveAllergyFromForm(e) {
+        e.preventDefault();
+        const id = $('allergyId').value;
+        const person = $('allergyPerson').value.trim();
+        if (!person) return;
+
+        const allergens = Array.from(new Set([...allergySelectedAllergens, ...allergyCustomAllergens]));
+        if (!allergens.length) {
+          showToast('⚠️ Coche ou ajoute au moins un allergène!');
+          return;
+        }
+
+        const record = {
+          id: id || Core.uid('alg'),
+          person,
+          allergens,
+          severity: $('allergySeverity').value,
+          note: $('allergyNote').value.trim()
+        };
+
+        if (id) {
+          const idx = state.allergies.findIndex(a => a.id === id);
+          if (idx !== -1) state.allergies[idx] = record;
+          Core.syncPush('update_allergy', { allergy: record });
+          showToast(`🛡️ Fiche de ${person} mise à jour!`);
+        } else {
+          state.allergies.push(record);
+          Core.syncPush('add_allergy', { allergy: record });
+          showToast(`🛡️ Allergie ajoutée pour ${person}!`);
+        }
+
+        Core.saveState(state);
+        closeModal('modalAllergy');
+        renderAll();
+      }
+
+      // ================= SYNC MODAL =================
+      function openSyncModal() {
+        const url = Core.getApiUrl();
+        $('inputApiUrl').value = url;
+        $('syncStatusBox').innerHTML = url
+          ? `🟢 <strong>Connecté à Google Sheets</strong> — Les modifications sont poussées automatiquement.`
+          : `🟡 <strong>Mode local actif</strong> — Sauvegarde instantanée sur cet appareil. Colle une URL Apps Script pour partager en direct.`;
+        openModal('modalSync');
+      }
+
+      // ================= MASTER RENDER =================
+      function renderAll() {
+        if (state.eventInfo && state.eventInfo.motto) {
+          $('heroMotto').textContent = state.eventInfo.motto;
+        }
+        renderUserHeader();
+        renderBuffetGauge();
+        renderVipRibbon();
+        renderAllergies();
+        renderDishes();
+      }
+
+      // ================= EVENT LISTENERS =================
+      function bindEvents() {
+        // Topbar & Hero buttons
+        $('btnOpenWho').addEventListener('click', openWhoModal);
+        $('btnAddGuestFromRibbon').addEventListener('click', openWhoModal);
+        $('btnExportCsv').addEventListener('click', () => {
+          Core.exportCSV(state);
+          showToast('⬇️ Liste exportée en CSV!');
+        });
+        $('btnSyncCsv').addEventListener('click', () => {
+          Core.exportCSV(state);
+          showToast('⬇️ Liste exportée en CSV!');
+        });
+        $('btnOpenSync').addEventListener('click', openSyncModal);
+
+        $('btnHeroAddDish').addEventListener('click', () => openDishModal(null));
+        $('btnAddDishMain').addEventListener('click', () => openDishModal(null));
+        $('btnAddAllergy').addEventListener('click', () => openAllergyModal(null));
+
+        $('btnConfetti').addEventListener('click', () => {
+          launchConfetti(140);
+          showToast('🥂 Tchin-tchin! En route vers 2027!');
+        });
+
+        // James safe filter toggles
+        function toggleJamesSafe() {
+          onlySafeForJames = !onlySafeForJames;
+          renderAllergies();
+          renderDishes();
+          if (onlySafeForJames) {
+            showToast('🛡️ Filtre activé : seuls les plats sûrs pour James sont affichés!');
+            const menu = $('menu-gala');
+            if (menu) menu.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            showToast('🍽️ Tous les plats sont de retour au menu.');
+          }
+        }
+        $('btnToggleJamesSafeTop').addEventListener('click', toggleJamesSafe);
+        $('btnToggleJamesSafe').addEventListener('click', toggleJamesSafe);
+
+        // Search
+        $('dishSearch').addEventListener('input', e => {
+          searchQuery = e.target.value;
+          renderDishes();
+        });
+
+        // Reset demo
+        $('btnResetDemo').addEventListener('click', () => {
+          askFriendlyConfirm(
+            '↺ Réinitialiser les données démo?',
+            'Ceci va remettre les 4 plats d’origine et la fiche de James par défaut dans ce navigateur.',
+            () => {
+              state = Core.resetDemo();
+              activeCategory = 'ALL';
+              onlySafeForJames = false;
+              searchQuery = '';
+              $('dishSearch').value = '';
+              renderAll();
+              showToast('↺ Données démo réinitialisées!');
+            }
+          );
+        });
+
+        // Close modals via button or backdrop click
+        document.querySelectorAll('[data-close]').forEach(btn => {
+          btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close')));
+        });
+        document.querySelectorAll('.modal-backdrop').forEach(bd => {
+          bd.addEventListener('click', e => {
+            if (e.target === bd) bd.classList.remove('open');
+          });
+        });
+
+        // Friendly confirm button
+        $('btnConfirmProceed').addEventListener('click', () => {
+          closeModal('modalConfirm');
+          if (typeof pendingConfirmAction === 'function') {
+            const fn = pendingConfirmAction;
+            pendingConfirmAction = null;
+            fn();
+          }
+        });
+
+        // Modal Who: pick guest or add new
+        $('whoGuestGrid').addEventListener('click', e => {
+          const btn = e.target.closest('[data-pick-guest]');
+          if (!btn) return;
+          selectUser(btn.getAttribute('data-pick-guest'));
+          closeModal('modalWho');
+        });
+
+        $('formNewGuest').addEventListener('submit', e => {
+          e.preventDefault();
+          const name = $('inputNewGuest').value.trim();
+          if (!name) {
+            showToast('✏️ Écris ton prénom pour te joindre à la fête!');
+            return;
+          }
+          selectUser(name);
+          closeModal('modalWho');
+        });
+
+        // VIP Ribbon click to switch user in 1 click
+        $('vipRibbon').addEventListener('click', e => {
+          const card = e.target.closest('[data-vip-select]');
+          if (!card) return;
+          selectUser(card.getAttribute('data-vip-select'));
+        });
+
+        // Category filters
+        $('categoryFilters').addEventListener('click', e => {
+          const chip = e.target.closest('[data-cat]');
+          if (!chip) return;
+          activeCategory = chip.getAttribute('data-cat');
+          renderDishes();
+        });
+
+        // Allergy Grid actions (Edit / Delete)
+        $('allergyGrid').addEventListener('click', e => {
+          const editBtn = e.target.closest('[data-edit-allergy]');
+          if (editBtn) {
+            const id = editBtn.getAttribute('data-edit-allergy');
+            const alg = state.allergies.find(a => a.id === id);
+            if (alg) openAllergyModal(alg);
+            return;
+          }
+          const delBtn = e.target.closest('[data-delete-allergy]');
+          if (delBtn) {
+            const id = delBtn.getAttribute('data-delete-allergy');
+            const alg = state.allergies.find(a => a.id === id);
+            if (!alg) return;
+            askFriendlyConfirm(
+              '🛡️ Supprimer cette fiche allergie?',
+              `Tu veux vraiment retirer la fiche de sécurité de ${alg.person}?`,
+              () => {
+                state.allergies = state.allergies.filter(a => a.id !== id);
+                Core.saveState(state);
+                Core.syncPush('delete_allergy', { id });
+                renderAll();
+                showToast(`Fiche de ${alg.person} retirée.`);
+              }
+            );
+          }
+        });
+
+        // Dishes Grid actions (Reactions, Edit, Delete, Lightbox photo)
+        $('dishesGrid').addEventListener('click', e => {
+          const rxBtn = e.target.closest('[data-react]');
+          if (rxBtn) {
+            const dishId = rxBtn.getAttribute('data-react');
+            const rxKey = rxBtn.getAttribute('data-rx');
+            const dish = state.dishes.find(d => d.id === dishId);
+            if (dish) {
+              if (!dish.reactions) dish.reactions = { miam: 0, haha: 0, feu: 0, extincteur: 0 };
+              dish.reactions[rxKey] = (dish.reactions[rxKey] || 0) + 1;
+              Core.saveState(state);
+              Core.syncPush('react', { id: dishId, reaction: rxKey, reactions: dish.reactions });
+              rxBtn.querySelector('span').textContent = dish.reactions[rxKey];
+              rxBtn.classList.remove('pop');
+              void rxBtn.offsetWidth;
+              rxBtn.classList.add('pop');
+            }
+            return;
+          }
+
+          const editBtn = e.target.closest('[data-edit-dish]');
+          if (editBtn) {
+            const dishId = editBtn.getAttribute('data-edit-dish');
+            const dish = state.dishes.find(d => d.id === dishId);
+            if (!dish) return;
+            const isMine = currentUser && dish.author && currentUser.toLowerCase() === dish.author.toLowerCase();
+            if (isMine || !dish.author) {
+              openDishModal(dish);
+            } else {
+              askFriendlyConfirm(
+                'Psst! Mode famille ouverte 😉',
+                `C’est le plat de ${dish.author} (« ${dish.title} ») — tu veux vraiment le modifier?`,
+                () => openDishModal(dish)
+              );
+            }
+            return;
+          }
+
+          const delBtn = e.target.closest('[data-delete-dish]');
+          if (delBtn) {
+            const dishId = delBtn.getAttribute('data-delete-dish');
+            const dish = state.dishes.find(d => d.id === dishId);
+            if (!dish) return;
+            const isMine = currentUser && dish.author && currentUser.toLowerCase() === dish.author.toLowerCase();
+            const msg = isMine
+              ? `Veux-tu vraiment retirer ton plat « ${dish.title} » du buffet?`
+              : `Psst! C’est le plat de ${dish.author} (« ${dish.title} ») — tu veux vraiment le supprimer?`;
+            askFriendlyConfirm('🗑️ Retirer ce plat?', msg, () => {
+              state.dishes = state.dishes.filter(d => d.id !== dishId);
+              Core.saveState(state);
+              Core.syncPush('delete_dish', { id: dishId });
+              renderAll();
+              showToast(`🗑️ « ${dish.title} » a été retiré.`);
+            });
+            return;
+          }
+
+          const photoEl = e.target.closest('[data-lightbox-src]');
+          if (photoEl) {
+            openLightbox([{
+              src: photoEl.getAttribute('data-lightbox-src'),
+              caption: photoEl.getAttribute('data-lightbox-caption') || ''
+            }], 0);
+          }
+        });
+
+        // Dish Modal: Funny idea, allergens, presets, photo upload
+        $('btnFunnyIdea').addEventListener('click', () => {
+          let idx = Math.floor(Math.random() * Core.FUNNY_IDEAS.length);
+          if (idx === lastIdeaIndex && Core.FUNNY_IDEAS.length > 1) {
+            idx = (idx + 1) % Core.FUNNY_IDEAS.length;
+          }
+          lastIdeaIndex = idx;
+          const idea = Core.FUNNY_IDEAS[idx];
+          $('dishTitle').value = idea.title;
+          $('dishCategory').value = idea.category;
+          $('dishNote').value = idea.note;
+          showToast('🎲 Idée comique générée!');
+        });
+
+        $('dishAllergenChecks').addEventListener('click', e => {
+          const btn = e.target.closest('[data-dish-alg]');
+          if (!btn) return;
+          const id = btn.getAttribute('data-dish-alg');
+          if (dishSelectedAllergens.has(id)) dishSelectedAllergens.delete(id);
+          else dishSelectedAllergens.add(id);
+          renderDishAllergenControls();
+        });
+
+        $('btnAddDishCustomAlg').addEventListener('click', () => {
+          const val = $('dishCustomAllergen').value.trim();
+          if (!val) return;
+          if (!dishCustomAllergens.includes(val)) dishCustomAllergens.push(val);
+          $('dishCustomAllergen').value = '';
+          renderDishAllergenControls();
+        });
+
+        $('dishCustomAlgList').addEventListener('click', e => {
+          const btn = e.target.closest('[data-rm-dish-alg]');
+          if (!btn) return;
+          dishCustomAllergens.splice(Number(btn.getAttribute('data-rm-dish-alg')), 1);
+          renderDishAllergenControls();
+        });
+
+        $('presetPicker').addEventListener('click', e => {
+          const btn = e.target.closest('[data-preset-id]');
+          if (!btn) return;
+          dishSelectedPhoto = btn.getAttribute('data-preset-id');
+          renderPresetPicker();
+        });
+
+        $('dishPhotoFile').addEventListener('change', async e => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          $('photoStatusMsg').textContent = '⏳ Compression de la photo...';
+          try {
+            const compressed = await Core.compressImageFile(file, 640, 0.72);
+            dishSelectedPhoto = compressed;
+            renderPresetPicker();
+            showToast('📷 Super photo ajoutée!');
+          } catch (err) {
+            console.error(err);
+            $('photoStatusMsg').textContent = '❌ Impossible de lire cette image.';
+            showToast('❌ Oups, erreur avec cette photo.');
+          }
+        });
+
+        $('btnClearPhoto').addEventListener('click', () => {
+          dishSelectedPhoto = 'preset:grandma';
+          $('dishPhotoFile').value = '';
+          renderPresetPicker();
+        });
+
+        $('formDish').addEventListener('submit', saveDishFromForm);
+
+        // Allergy Modal controls
+        $('allergyAllergenChecks').addEventListener('click', e => {
+          const btn = e.target.closest('[data-alg-modal]');
+          if (!btn) return;
+          const id = btn.getAttribute('data-alg-modal');
+          if (allergySelectedAllergens.has(id)) allergySelectedAllergens.delete(id);
+          else allergySelectedAllergens.add(id);
+          renderAllergyModalControls();
+        });
+
+        $('btnAddAllergyCustom').addEventListener('click', () => {
+          const val = $('allergyCustomInput').value.trim();
+          if (!val) return;
+          if (!allergyCustomAllergens.includes(val)) allergyCustomAllergens.push(val);
+          $('allergyCustomInput').value = '';
+          renderAllergyModalControls();
+        });
+
+        $('allergyCustomList').addEventListener('click', e => {
+          const btn = e.target.closest('[data-rm-alg-modal]');
+          if (!btn) return;
+          allergyCustomAllergens.splice(Number(btn.getAttribute('data-rm-alg-modal')), 1);
+          renderAllergyModalControls();
+        });
+
+        $('formAllergy').addEventListener('submit', saveAllergyFromForm);
+
+        // Sync Modal form
+        $('formSync').addEventListener('submit', async e => {
+          e.preventDefault();
+          const url = $('inputApiUrl').value.trim();
+          Core.setApiUrl(url);
+          renderUserHeader();
+          if (url) {
+            showToast('☁️ Synchronisation avec Google Sheets en cours...');
+            const pulled = await Core.syncPull();
+            if (pulled) {
+              state = pulled;
+              renderAll();
+              showToast('✅ Données synchronisées avec Google Sheets!');
+            } else {
+              showToast('💾 URL enregistrée! (Vérifie l’accès public du script si vide)');
+            }
+          } else {
+            showToast('💾 Mode local activé.');
+          }
+          closeModal('modalSync');
+        });
+
+        $('btnClearApiUrl').addEventListener('click', () => {
+          Core.setApiUrl('');
+          $('inputApiUrl').value = '';
+          renderUserHeader();
+          openSyncModal();
+          showToast('Mode local activé.');
+        });
+
+        // Gallery & Hero Collage Lightbox
+        $('galleryGrid').addEventListener('click', e => {
+          const item = e.target.closest('[data-gallery-idx]');
+          if (!item) return;
+          openLightbox(Core.FAMILY_PHOTOS, Number(item.getAttribute('data-gallery-idx')));
+        });
+
+        document.querySelectorAll('.hero-collage [data-lightbox-src]').forEach(el => {
+          const openHeroPhoto = () => {
+            const src = el.getAttribute('data-lightbox-src');
+            const idx = Core.FAMILY_PHOTOS.findIndex(p => p.src === src);
+            if (idx !== -1) openLightbox(Core.FAMILY_PHOTOS, idx);
+            else openLightbox([{ src, caption: el.getAttribute('data-lightbox-caption') || '' }], 0);
+          };
+          el.addEventListener('click', openHeroPhoto);
+          el.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openHeroPhoto();
+            }
+          });
+        });
+
+        $('lbClose').addEventListener('click', closeLightbox);
+        $('lightbox').addEventListener('click', e => {
+          if (e.target === $('lightbox')) closeLightbox();
+        });
+        $('lbPrev').addEventListener('click', () => {
+          lightboxIndex = (lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length;
+          updateLightboxView();
+        });
+        $('lbNext').addEventListener('click', () => {
+          lightboxIndex = (lightboxIndex + 1) % lightboxItems.length;
+          updateLightboxView();
+        });
+
+        document.addEventListener('keydown', e => {
+          if ($('lightbox').classList.contains('open')) {
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft' && lightboxItems.length > 1) {
+              lightboxIndex = (lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length;
+              updateLightboxView();
+            }
+            if (e.key === 'ArrowRight' && lightboxItems.length > 1) {
+              lightboxIndex = (lightboxIndex + 1) % lightboxItems.length;
+              updateLightboxView();
+            }
+            return;
+          }
+          if (e.key === 'Escape') {
+            document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+          }
+        });
+      }
+
+      // ================= INIT =================
+      async function init() {
+        populateStaticSelects();
+        renderGallery();
+        renderAll();
+        bindEvents();
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Pull from Google Sheets if API URL configured
+        if (Core.getApiUrl()) {
+          const pulled = await Core.syncPull();
+          if (pulled) {
+            state = pulled;
+            renderAll();
+          }
+        }
+
+        // Welcome modal on first visit
+        if (!currentUser) {
+          setTimeout(openWhoModal, 320);
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

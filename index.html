@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Potluck du 31 décembre 2026 — 3 Designs pour Marie-Ève 🎄🎉</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0F172A;
+      --surface: #1E293B;
+      --card: rgba(30, 41, 59, 0.85);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #F8FAFC;
+      --muted: #CBD5E1;
+      --gold: #F5CB5C;
+      --green: #34D399;
+      --red: #FB7185;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(27, 67, 50, 0.55), transparent 45%),
+        radial-gradient(circle at 85% 10%, rgba(164, 22, 26, 0.4), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(245, 203, 92, 0.18), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      padding-bottom: 4rem;
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 1.25rem; }
+
+    /* Hero */
+    header.hero {
+      padding: 2.5rem 0 2rem;
+      text-align: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(245, 203, 92, 0.15);
+      border: 1px solid rgba(245, 203, 92, 0.4);
+      color: var(--gold);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 1.1rem;
+    }
+    h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(2rem, 4.8vw, 3.35rem);
+      line-height: 1.12;
+      margin-bottom: 0.9rem;
+      letter-spacing: -0.02em;
+    }
+    h1 span { color: var(--gold); }
+    .subtitle {
+      max-width: 720px;
+      margin: 0 auto 1.6rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    /* Family banner */
+    .hero-photo-strip {
+      display: flex;
+      justify-content: center;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      margin: 1.5rem auto 2rem;
+    }
+    .mini-polaroid {
+      background: #FFFDF9;
+      padding: 0.4rem 0.4rem 0.8rem;
+      border-radius: 8px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+      width: 155px;
+      transform: rotate(var(--rot, -2deg));
+      transition: transform 0.25s ease;
+    }
+    .mini-polaroid:hover { transform: rotate(0deg) scale(1.06); z-index: 3; }
+    .mini-polaroid img {
+      width: 100%;
+      height: 102px;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+    }
+    .mini-polaroid span {
+      display: block;
+      color: #334155;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-top: 0.35rem;
+      text-align: center;
+    }
+
+    /* Features strip */
+    .features-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 2.5rem;
+    }
+    .feat {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.95rem 1.05rem;
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+    .feat .ico { font-size: 1.45rem; line-height: 1; }
+    .feat strong { display: block; font-size: 0.92rem; margin-bottom: 0.15rem; }
+    .feat p { font-size: 0.8rem; color: var(--muted); }
+
+    /* 3 Cards Grid */
+    .section-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.6rem;
+      text-align: center;
+      margin-bottom: 0.4rem;
+    }
+    .section-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.8rem;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .design-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+    }
+    .design-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(245, 203, 92, 0.55);
+      box-shadow: 0 24px 50px rgba(0,0,0,0.5);
+    }
+
+    /* Custom mini mockups */
+    .preview-box {
+      height: 205px;
+      position: relative;
+      overflow: hidden;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .preview-box img.bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .design-card:hover .preview-box img.bg { transform: scale(1.06); }
+    .preview-overlay {
+      position: absolute;
+      inset: 0;
+    }
+    .d1 .preview-overlay {
+      background: linear-gradient(180deg, rgba(27,67,50,0.28) 0%, rgba(27,67,50,0.88) 100%);
+    }
+    .d2 .preview-overlay {
+      background: linear-gradient(180deg, rgba(9,14,33,0.35) 0%, rgba(9,14,33,0.92) 100%);
+    }
+    .d3 .preview-overlay {
+      background: linear-gradient(180deg, rgba(249,115,22,0.22) 0%, rgba(30,41,59,0.84) 100%);
+    }
+    .badge-num {
+      position: absolute;
+      top: 0.9rem;
+      left: 0.9rem;
+      z-index: 2;
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .d1 .badge-num { background: #FAF5EC; color: #1B4332; }
+    .d2 .badge-num { background: #F5CB5C; color: #090E21; }
+    .d3 .badge-num { background: #FEF08A; color: #9A3412; }
+
+    .palette-dots {
+      position: absolute;
+      top: 0.9rem;
+      right: 0.9rem;
+      z-index: 2;
+      display: flex;
+      gap: 5px;
+      background: rgba(0,0,0,0.45);
+      padding: 5px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+    .dot { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.7); }
+
+    .preview-title {
+      position: relative;
+      z-index: 2;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.45rem;
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+    .preview-sub {
+      position: relative;
+      z-index: 2;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .card-body {
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.9rem;
+    }
+    .card-desc { font-size: 0.93rem; color: var(--muted); }
+    .highlights {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.86rem;
+    }
+    .highlights li { display: flex; gap: 0.5rem; align-items: flex-start; }
+
+    .card-actions {
+      margin-top: auto;
+      padding-top: 0.6rem;
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+    }
+    .btn-open {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 0.85rem 1.1rem;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-open:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .d1 .btn-open { background: linear-gradient(135deg, #2D6A4F, #1B4332); color: #FAF5EC; border: 1px solid rgba(201,151,91,0.5); }
+    .d2 .btn-open { background: linear-gradient(135deg, #F5CB5C, #EAB308); color: #090E21; }
+    .d3 .btn-open { background: linear-gradient(135deg, #FB923C, #EA580C); color: #FFFFFF; }
+
+    .btn-vote {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.85rem 0.9rem;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    .btn-vote:hover { background: rgba(255,255,255,0.16); }
+    .btn-vote.voted { background: rgba(52, 211, 153, 0.22); border-color: var(--green); color: var(--green); }
+
+    /* Google Drive Box */
+    .drive-panel {
+      background: linear-gradient(135deg, rgba(27,67,50,0.45), rgba(30,41,59,0.85));
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      border-radius: 20px;
+      padding: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drive-panel h3 { font-size: 1.15rem; margin-bottom: 0.3rem; }
+    .drive-panel p { color: var(--muted); font-size: 0.9rem; max-width: 680px; }
+    .drive-links { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+    .btn-sheet {
+      text-decoration: none;
+      background: #10B981;
+      color: #052E16;
+      font-weight: 800;
+      padding: 0.75rem 1.15rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .btn-folder {
+      text-decoration: none;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1px solid var(--border);
+      font-weight: 700;
+      padding: 0.75rem 1.15rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .vote-toast {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(120px);
+      background: #10B981;
+      color: #052E16;
+      font-weight: 800;
+      padding: 0.85rem 1.4rem;
+      border-radius: 999px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+      transition: transform 0.3s ease;
+      z-index: 50;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .vote-toast.show { transform: translateX(-50%) translateY(0); }
+
+    footer {
+      text-align: center;
+      color: #94A3B8;
+      font-size: 0.85rem;
+      margin-top: 2.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="pill">🎄 Spécial Marie-Ève Bellavance • Soirée du 31 décembre 2026 🎉</div>
+      <h1>Choisis ton <span>Potluck du 31</span>, Marie-Ève!</h1>
+      <p class="subtitle">
+        Voici <strong>3 designs interactifs complets</strong> préparés avec les photos de famille de Noël 2026, le suivi des allergies de <strong>James 🛡️</strong>, les premiers plats du groupe Messenger (le chili d’Éric 🔥 et la salade de patate d’Ève 🥔!) et la liaison directe vers Google Drive. Teste les 3 sur ton cell ou ton ordi et dis-nous ton préféré!
+      </p>
+
+      <div class="hero-photo-strip">
+        <div class="mini-polaroid" style="--rot:-3deg">
+          <img src="assets/photos/sapin.jpg" alt="Famille au Royaume du Père Noël" />
+          <span>La gang au complet 🎅</span>
+        </div>
+        <div class="mini-polaroid" style="--rot:2deg">
+          <img src="assets/photos/noel4.jpg" alt="Les enfants devant le sapin" />
+          <span>Noël 2026 🎄</span>
+        </div>
+        <div class="mini-polaroid" style="--rot:-2deg">
+          <img src="assets/photos/noel3.jpg" alt="Famille devant le sapin" />
+          <span>Esprit du Grinch 💚</span>
+        </div>
+        <div class="mini-polaroid" style="--rot:3deg">
+          <img src="assets/photos/cover.jpg" alt="Marie-Ève et Jason" />
+          <span>Nos hôtes vedettes 🥂</span>
+        </div>
+      </div>
+
+      <div class="features-bar">
+        <div class="feat">
+          <span class="ico">👋</span>
+          <div>
+            <strong>Zéro mot de passe!</strong>
+            <p>À la 1re visite, on clique juste sur son nom dans la liste du groupe (ou on l'ajoute).</p>
+          </div>
+        </div>
+        <div class="feat">
+          <span class="ico">🛡️</span>
+          <div>
+            <strong>Zone Sécurité James</strong>
+            <p>Allergènes sur chaque plat + filtre 1-clic « Plats sûrs pour James » modifiable par Marie-Ève.</p>
+          </div>
+        </div>
+        <div class="feat">
+          <span class="ico">😂</span>
+          <div>
+            <strong>Humour & Photos</strong>
+            <p>Ajoute une vraie photo du plat ou une vignette comique + réactions 🔥😂🤤🧯 et générateur d'idées.</p>
+          </div>
+        </div>
+        <div class="feat">
+          <span class="ico">📊</span>
+          <div>
+            <strong>Relié à Google Drive</strong>
+            <p>Feuille Google Sheets déjà créée + pont Apps Script prêt pour synchroniser tout le monde en direct.</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <h2 class="section-title">Les 3 propositions à essayer maintenant</h2>
+    <p class="section-note">Astuce : les 3 designs partagent les mêmes plats — ajoute un test dans l'un, il apparaît dans les autres!</p>
+
+    <section class="cards">
+      <!-- Design 1 -->
+      <article class="design-card d1">
+        <div class="preview-box">
+          <img class="bg" src="assets/photos/sapin.jpg" alt="Aperçu Design 1" />
+          <div class="preview-overlay"></div>
+          <span class="badge-num">Option 1 • Classique & Douillet</span>
+          <div class="palette-dots">
+            <span class="dot" style="background:#FAF5EC"></span>
+            <span class="dot" style="background:#1B4332"></span>
+            <span class="dot" style="background:#A4161A"></span>
+            <span class="dot" style="background:#C9975B"></span>
+          </div>
+          <div class="preview-title">Chalet & Sapin Douillet</div>
+          <div class="preview-sub">Carnet de recettes des Fêtes & Polaroids de famille</div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">
+            Chaleureux comme un réveillon au chalet! Neige douce qui tombe, fiches de recettes collées au ruban, bande Polaroid de Noël et étiquette cuisine rassurante pour les allergies de James.
+          </p>
+          <ul class="highlights">
+            <li>❄️ Ambiance Temps des Fêtes lumineuse et ultra-lisible</li>
+            <li>📸 Photos de Noël 2026 en Polaroids cliquables</li>
+            <li>🛡️ Carnet d'allergies + filtre « Sûr pour James »</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn-open" href="design-1/index.html">Ouvrir le Design 1 →</a>
+            <button class="btn-vote" data-choice="Option 1 : Chalet & Sapin Douillet" onclick="pickFavorite(this)">❤️ Mon choix</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Design 2 -->
+      <article class="design-card d2">
+        <div class="preview-box">
+          <img class="bg" src="assets/photos/cover.jpg" alt="Aperçu Design 2" />
+          <div class="preview-overlay"></div>
+          <span class="badge-num">Option 2 • Chic & Festif</span>
+          <div class="palette-dots">
+            <span class="dot" style="background:#090E21"></span>
+            <span class="dot" style="background:#F5CB5C"></span>
+            <span class="dot" style="background:#FF5E7E"></span>
+            <span class="dot" style="background:#34D399"></span>
+          </div>
+          <div class="preview-title">Gala Minuit 2026 → 2027</div>
+          <div class="preview-sub">Compte à rebours, confettis & ruban VIP du groupe</div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">
+            Ambiance soirée du 31 pétillante! Compte à rebours en direct jusqu'à minuit (promis, on passe bien en 2027 😂), canon à confettis interactif, jauge d'équilibre du buffet et ruban VIP des invités.
+          </p>
+          <ul class="highlights">
+            <li>⏱️ Compte à rebours live + bouton confettis 🎉</li>
+            <li>📊 Jauge visuelle : manque-t-il des desserts ou des entrées?</li>
+            <li>🌟 Ruban des 17 invités du groupe Messenger</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn-open" href="design-2/index.html">Ouvrir le Design 2 →</a>
+            <button class="btn-vote" data-choice="Option 2 : Gala Minuit 2026 → 2027" onclick="pickFavorite(this)">❤️ Mon choix</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Design 3 -->
+      <article class="design-card d3">
+        <div class="preview-box">
+          <img class="bg" src="assets/photos/noel4.jpg" alt="Aperçu Design 3" />
+          <div class="preview-overlay"></div>
+          <span class="badge-num">Option 3 • Ultra-Comique</span>
+          <div class="palette-dots">
+            <span class="dot" style="background:#FFFDF5"></span>
+            <span class="dot" style="background:#FEF08A"></span>
+            <span class="dot" style="background:#F97316"></span>
+            <span class="dot" style="background:#10B981"></span>
+          </div>
+          <div class="preview-title">Le Frigo de la Famille</div>
+          <div class="preview-sub">Babillard, aimants, Post-its & Détecteur de Drame Culinaire</div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">
+            Comme la vraie porte de frigo de la famille! Photos aimantées, plats sur Post-its colorés, gros aimant impossible à rater pour James, et roulette d'idées drôles pour ceux qui ne savent pas quoi apporter.
+          </p>
+          <ul class="highlights">
+            <li>🧲 Esthétique porte de frigo joyeuse & décontractée</li>
+            <li>🩺 Détecteur de drame culinaire + roulette d'idées 🎲</li>
+            <li>📱 Pensé 100% pouce/cellulaire avec bouton rapide flottant</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn-open" href="design-3/index.html">Ouvrir le Design 3 →</a>
+            <button class="btn-vote" data-choice="Option 3 : Le Frigo de la Famille" onclick="pickFavorite(this)">❤️ Mon choix</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="drive-panel">
+      <div>
+        <h3>📊 Google Drive & Google Sheets déjà prêts!</h3>
+        <p>
+          Les plats, la fiche d'allergies de James et la liste des 17 membres du groupe <strong>Soirée 31 décembre 2026 🎉</strong> sont déjà créés dans le dossier Google Drive <code>PotLuckMarie</code>. Dès que Marie-Ève choisit son design favori, on active le lien en direct (zéro connexion requise pour la famille) et on le publie dans le groupe Messenger!
+        </p>
+      </div>
+      <div class="drive-links">
+        <a class="btn-sheet" href="https://docs.google.com/spreadsheets/d/1ucCo6Rnk6Cadyxseqx_6omBaNFkJVEoLBfdM3o29TkI/edit" target="_blank" rel="noopener">
+          📗 Ouvrir le Google Sheet
+        </a>
+        <a class="btn-folder" href="https://drive.google.com/drive/folders/1tOgc-CSU4a57CAX6qIBj75xDqmjQeggG" target="_blank" rel="noopener">
+          📁 Dossier Drive PotLuckMarie
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      Préparé avec humour et amour familial pour la gang du 31 décembre 2026 • Chez Marie-Ève & Jason 🎄🥂
+    </footer>
+  </div>
+
+  <div class="vote-toast" id="voteToast"></div>
+
+  <script>
+    function pickFavorite(btn) {
+      const choice = btn.dataset.choice;
+      document.querySelectorAll('.btn-vote').forEach(b => {
+        b.classList.remove('voted');
+        b.textContent = '❤️ Mon choix';
+      });
+      btn.classList.add('voted');
+      btn.textContent = '✅ Choisi!';
+      try { localStorage.setItem('potluck_marie_favorite_design', choice); } catch (_) {}
+      const toast = document.getElementById('voteToast');
+      toast.textContent = `🎉 Super choix! Tu peux écrire « ${choice} » à Éric sur Messenger!`;
+      toast.classList.add('show');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => toast.classList.remove('show'), 5000);
+    }
+    try {
+      const saved = localStorage.getItem('potluck_marie_favorite_design');
+      if (saved) {
+        const match = Array.from(document.querySelectorAll('.btn-vote')).find(b => b.dataset.choice === saved);
+        if (match) { match.classList.add('voted'); match.textContent = '✅ Choisi!'; }
+      }
+    } catch (_) {}
+  </script>
+</body>
+</html>
