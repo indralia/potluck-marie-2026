@@ -457,6 +457,165 @@
       display: none;
     }
 
+    /* ===== PANNEAU HÔTESSE MARIE-ÈVE (ADMIN) ===== */
+    .nav-pill.host-btn {
+      background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+      border-color: #D97706;
+      color: #78350F;
+      font-weight: 800;
+    }
+    .nav-pill.host-btn.unlocked {
+      background: linear-gradient(135deg, #1B4332, #2D6A4F);
+      border-color: #D97706;
+      color: #FEF3C7;
+    }
+
+    .admin-sheet {
+      max-width: 760px;
+      background: linear-gradient(180deg, #FFFDF8 0%, #F8FAFC 100%);
+    }
+
+    .merde-meter {
+      border-radius: 20px;
+      padding: 18px 20px;
+      border: 2.5px solid #CBD5E1;
+      margin-bottom: 16px;
+      background: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+    }
+    .merde-meter.lvl-red { background: linear-gradient(135deg, #FEF2F2, #FFF1F2); border-color: #EF4444; }
+    .merde-meter.lvl-orange { background: linear-gradient(135deg, #FFF7ED, #FEFCE8); border-color: #F97316; }
+    .merde-meter.lvl-yellow { background: linear-gradient(135deg, #FEFCE8, #F0FDF4); border-color: #EAB308; }
+    .merde-meter.lvl-green { background: linear-gradient(135deg, #ECFDF5, #F0FDF4); border-color: #10B981; }
+
+    .merde-verdict {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 800;
+      margin: 4px 0 6px;
+      line-height: 1.25;
+    }
+    .lvl-red .merde-verdict { color: #991B1B; }
+    .lvl-orange .merde-verdict { color: #9A3412; }
+    .lvl-yellow .merde-verdict { color: #854D0E; }
+    .lvl-green .merde-verdict { color: #065F46; }
+
+    .gauge-track {
+      position: relative;
+      height: 18px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #EF4444 0%, #F97316 33%, #EAB308 66%, #10B981 100%);
+      margin: 12px 0 6px;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.18);
+    }
+
+    .gauge-needle {
+      position: absolute;
+      top: -5px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 4px solid #1E293B;
+      transform: translateX(-50%);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+      transition: left 0.4s cubic-bezier(.22,1,.36,1);
+    }
+
+    .gauge-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #64748B;
+    }
+
+    .admin-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .admin-kpi {
+      background: #FFFFFF;
+      border: 2px solid #E2E8F0;
+      border-radius: 15px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .admin-kpi-val {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .admin-kpi-lbl {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .admin-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 999px;
+      padding: 2px 6px;
+    }
+    .stepper button {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: #E2E8F0;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .stepper button:hover { background: #CBD5E1; }
+
+    .admin-cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .admin-cat-row {
+      background: #FFFFFF;
+      border: 1.8px solid #E2E8F0;
+      border-radius: 13px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+    .admin-cat-row.missing { border-color: #FCA5A5; background: #FEF2F2; }
+    .admin-cat-row.ok { border-color: #86EFAC; background: #F0FDF4; }
+
     @media (max-width: 720px) {
       .fridge-freezer-door,
       .fridge-main-door {
@@ -2201,6 +2360,9 @@
           <span class="sync-dot" id="syncDot"></span>
           ⚙️ Sync
         </button>
+        <button type="button" class="nav-pill host-btn" id="btnHostAdmin" title="Espace administratrice réservé à Marie-Ève">
+          👑 Hôtesse
+        </button>
       </div>
     </div>
   </header>
@@ -2666,6 +2828,109 @@
       <div class="modal-footer" style="margin-top:0;">
         <button type="button" class="btn btn-white btn-sm" data-close="modalConfirm">Oups, non merci</button>
         <button type="button" class="btn btn-coral btn-sm" id="btnConfirmOk">Oui, vas-y!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL HÔTESSE : CONNEXION GMAIL MARIE-ÈVE ===== -->
+  <div class="modal-backdrop" id="modalHostLogin" role="dialog" aria-modal="true" aria-labelledby="hostLoginTitle">
+    <div class="modal-sheet" style="max-width:460px;">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="hostLoginTitle">👑 Espace Hôtesse — Marie-Ève</h2>
+          <p style="margin:4px 0 0;color:var(--ink-muted);font-size:0.88rem;">
+            Accès réservé exclusivement à Marie-Ève, confirmé via son adresse Gmail.
+          </p>
+        </div>
+        <button type="button" class="modal-close" data-close="modalHostLogin" aria-label="Fermer">✕</button>
+      </div>
+
+      <form id="formHostLogin" class="form-grid">
+        <div class="field">
+          <label for="hostEmailInput">📧 Courriel Gmail de Marie-Ève</label>
+          <input type="email" id="hostEmailInput" required placeholder="cfpsr.marieeve@gmail.com" autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="hostCodeInput">🔑 Code privé reçu dans Gmail</label>
+          <input type="password" id="hostCodeInput" required placeholder="Ex. : ME-123456" autocomplete="off" />
+          <p style="margin:5px 0 0;font-size:0.8rem;color:var(--ink-muted);">
+            Astuce : tu peux aussi cliquer directement sur le lien magique dans le courriel envoyé sur ton Gmail!
+          </p>
+        </div>
+        <p id="hostLoginError" style="display:none;margin:0;color:#B91C1C;font-weight:800;font-size:0.86rem;background:#FEF2F2;padding:9px 12px;border-radius:10px;border:1.5px solid #FCA5A5;"></p>
+        <div class="modal-footer" style="margin-top:4px;">
+          <button type="button" class="btn btn-white btn-sm" data-close="modalHostLogin">Fermer</button>
+          <button type="submit" class="btn btn-coral">👑 Ouvrir mon panneau</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== MODAL HÔTESSE : TABLEAU DE BORD ADMINISTRATRICE ===== -->
+  <div class="modal-backdrop" id="modalHostAdmin" role="dialog" aria-modal="true" aria-labelledby="hostAdminTitle">
+    <div class="modal-sheet admin-sheet">
+      <div class="modal-head">
+        <div>
+          <span style="display:inline-block;background:#DCFCE7;color:#166534;font-size:0.75rem;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:5px;">
+            ✅ Authentifiée Gmail : cfpsr.marieeve@gmail.com
+          </span>
+          <h2 class="modal-title" id="hostAdminTitle">👑 Poste de Commandement — Marie-Ève</h2>
+        </div>
+        <button type="button" class="modal-close" data-close="modalHostAdmin" aria-label="Fermer">✕</button>
+      </div>
+
+      <div class="merde-meter" id="merdeMeterBox">
+        <div style="font-size:0.8rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;opacity:0.8;">
+          📊 Indice officiel « On est-tu dans la merde? »
+        </div>
+        <div class="merde-verdict" id="merdeVerdict">Calcul en cours…</div>
+        <p id="merdeSub" style="margin:0;font-size:0.9rem;color:#334155;font-weight:600;"></p>
+        <div class="gauge-track">
+          <div class="gauge-needle" id="merdeNeedle" style="left:50%;"></div>
+        </div>
+        <div class="gauge-labels">
+          <span>🚨 Dans la merde!</span>
+          <span>😬 Un peu juste</span>
+          <span>👍 Corrects</span>
+          <span>🏆 Festin royal!</span>
+        </div>
+      </div>
+
+      <div class="admin-controls-bar">
+        <label style="display:inline-flex;align-items:center;gap:7px;cursor:pointer;">
+          <input type="checkbox" id="chkIncludeMaybe" checked />
+          <span>Compter les « Peut-être » dans les invités</span>
+        </label>
+        <div style="display:inline-flex;align-items:center;gap:8px;">
+          <span>Enfants / invités en plus :</span>
+          <span class="stepper">
+            <button type="button" id="btnExtraMinus">−</button>
+            <strong id="extraGuestsVal">0</strong>
+            <button type="button" id="btnExtraPlus">+</button>
+          </span>
+        </div>
+      </div>
+
+      <div class="admin-kpis" id="adminKpis"></div>
+
+      <h3 style="font-family:var(--font-display);font-size:1.05rem;margin:0 0 8px;">🍽️ Répartition de la bouffe par catégorie</h3>
+      <div class="admin-cat-grid" id="adminCatGrid"></div>
+
+      <div style="background:#FFFBEB;border:2px dashed #F59E0B;border-radius:16px;padding:13px 15px;margin-bottom:16px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+          <strong style="font-size:0.9rem;color:#92400E;">📣 Besoin de relancer le groupe sur Messenger?</strong>
+          <button type="button" class="btn btn-yellow btn-sm" id="btnCopyHostReminder">📋 Copier un rappel tout prêt</button>
+        </div>
+        <p id="adminPendingSummary" style="margin:0;font-size:0.83rem;color:#78350F;"></p>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-top:12px;border-top:2px solid #E2E8F0;">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a class="btn btn-white btn-sm" id="adminSheetLink" href="#" target="_blank" rel="noopener">📗 Google Sheet</a>
+          <a class="btn btn-white btn-sm" id="adminPhotosLink" href="#" target="_blank" rel="noopener">📸 Drive Photos</a>
+          <button type="button" class="btn btn-white btn-sm" id="btnAdminCsv">⬇️ CSV</button>
+        </div>
+        <button type="button" class="icon-btn del" id="btnHostLogout">🔒 Verrouiller l’espace Hôtesse</button>
       </div>
     </div>
   </div>
@@ -3584,9 +3849,162 @@
         });
       }
 
+      // ===== ESPACE HÔTESSE MARIE-ÈVE (AUTH GMAIL SHA-256 + RATIO BOUFFE) =====
+      const HOST_EMAIL = 'cfpsr.marieeve@gmail.com';
+      const HOST_HASH = '8be88e1517729e772612d9db5f0c9f2d38bb57d156875e5190722cf9573f86dc';
+      const HOST_SESSION_KEY = 'potluck_marie_host_auth_v1';
+      let hostIncludeMaybe = true;
+      let hostExtraGuests = 0;
+
+      function isHostUnlocked() {
+        try { return localStorage.getItem(HOST_SESSION_KEY) === HOST_HASH; } catch (_) { return false; }
+      }
+
+      async function sha256Hex(str) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      async function verifyHostCredentials(email, code) {
+        const cleanEmail = String(email || '').trim().toLowerCase();
+        const cleanCode = String(code || '').trim().toUpperCase();
+        if (cleanEmail !== HOST_EMAIL) return false;
+        const h = await sha256Hex(`${cleanEmail}|${cleanCode}|LavalleeBellavance2026`);
+        return h === HOST_HASH;
+      }
+
+      function parseServingsCount(servingsStr, category) {
+        if (category === 'Accueil & Logistique' || category === 'Breuvage') return 0;
+        const s = String(servingsStr || '').trim();
+        const range = s.match(/(\d+)\s*[-–àa]\s*(\d+)/i);
+        if (range) return Math.round((Number(range[1]) + Number(range[2])) / 2);
+        const single = s.match(/(\d+)/);
+        if (single) return Number(single[1]);
+        if (s.toLowerCase().includes('gang') || s.toLowerCase().includes('armée')) return 12;
+        return 6; // estimation par défaut pour un plat partagé
+      }
+
+      function renderHostButton() {
+        const btn = $('btnHostAdmin');
+        if (!btn) return;
+        const ok = isHostUnlocked();
+        btn.classList.toggle('unlocked', ok);
+        btn.textContent = ok ? '👑 Panneau Marie-Ève' : '👑 Hôtesse';
+      }
+
+      function renderHostAdminPanel() {
+        if (!$('modalHostAdmin')) return;
+        $('adminSheetLink').href = Core.SHEET_URL;
+        $('adminPhotosLink').href = Core.DRIVE_PHOTOS_URL;
+        $('extraGuestsVal').textContent = hostExtraGuests;
+
+        // Compter présences
+        state.guestRsvps = state.guestRsvps || {};
+        let confirmed = 0, maybe = 0, absent = 0, pendingNames = [];
+        state.guests.forEach(name => {
+          const dish = state.dishes.find(d => isSamePerson(d.author, name));
+          const rsvp = state.guestRsvps[name] || (dish && dish.rsvp) || 'En attente';
+          const cls = classifyRsvp(rsvp);
+          if (cls === 'yes') confirmed++;
+          else if (cls === 'maybe') maybe++;
+          else if (cls === 'no') absent++;
+          else pendingNames.push(name);
+        });
+
+        const expectedPeople = Math.max(1, confirmed + (hostIncludeMaybe ? maybe : 0) + hostExtraGuests);
+
+        // Compter portions de vraie bouffe
+        const foodCats = ['Entrée', 'Plat principal', 'Accompagnement', 'Dessert'];
+        let totalFoodDishes = 0;
+        let totalFoodPortions = 0;
+        const catBreakdown = Core.CATEGORIES.filter(c => c.id !== 'Accueil & Logistique').map(c => {
+          const items = state.dishes.filter(d => d.category === c.id);
+          const portions = items.reduce((sum, d) => sum + parseServingsCount(d.servings, c.id), 0);
+          if (foodCats.includes(c.id)) {
+            totalFoodDishes += items.length;
+            totalFoodPortions += portions;
+          }
+          return { ...c, count: items.length, portions };
+        });
+
+        // Ratio portions / personne (un bon potluck vise ~3+ portions cumulées entre entrée, plat, accompagnement, dessert)
+        const ratio = totalFoodPortions / expectedPeople;
+        const ratioText = ratio.toFixed(1);
+        const pctNeedle = Math.max(4, Math.min(96, Math.round((ratio / 4.2) * 100)));
+
+        let lvl = 'lvl-red', verdict = '', sub = '';
+        if (ratio < 1.5) {
+          lvl = 'lvl-red';
+          verdict = '🚨 ALERTE ROUGE : ON EST DANS LA MERDE! S’en prend plus de bouffe!';
+          sub = `Seulement ~${totalFoodPortions} portions estimées pour ${expectedPeople} personnes (${ratioText} portion/pers.). On commande des pizzas d’urgence ou on relance la gang sur Messenger! 🍕🚒`;
+        } else if (ratio < 2.5) {
+          lvl = 'lvl-orange';
+          verdict = '😬 ÇA VA ÊTRE SERRÉ… Un peu plus de bouffe ferait du bien!';
+          sub = `Environ ${totalFoodPortions} portions pour ${expectedPeople} personnes (${ratioText} portions/pers.). Encore 2 ou 3 plats (entrées / desserts) et on respire!`;
+        } else if (ratio < 3.5) {
+          lvl = 'lvl-yellow';
+          verdict = '👍 ON EST CORRECTS! Buffet respectable en vue!';
+          sub = `${totalFoodPortions} portions estimées pour ${expectedPeople} personnes (${ratioText} portions/pers.). Personne ne va repartir le ventre vide!`;
+        } else {
+          lvl = 'lvl-green';
+          verdict = '🏆 MISSION ACCOMPLIE : ON MANGE JUSQU’AU 4 JANVIER!';
+          sub = `${totalFoodPortions} portions pour ${expectedPeople} personnes (${ratioText} portions/pers.)! Tu avais raison Marie-Ève : c’est rare qu’il en manque 😂!`;
+        }
+
+        const box = $('merdeMeterBox');
+        box.className = `merde-meter ${lvl}`;
+        $('merdeVerdict').textContent = verdict;
+        $('merdeSub').textContent = sub;
+        $('merdeNeedle').style.left = pctNeedle + '%';
+
+        $('adminKpis').innerHTML = `
+          <div class="admin-kpi">
+            <div class="admin-kpi-val">${expectedPeople}</div>
+            <div class="admin-kpi-lbl">👥 Personnes prévues (${confirmed} oui${maybe ? `, ${maybe} ?` : ''})</div>
+          </div>
+          <div class="admin-kpi">
+            <div class="admin-kpi-val">${totalFoodDishes}</div>
+            <div class="admin-kpi-lbl">🥘 Plats de bouffe inscrits</div>
+          </div>
+          <div class="admin-kpi">
+            <div class="admin-kpi-val">~${totalFoodPortions}</div>
+            <div class="admin-kpi-lbl">🍽️ Portions totales estimées</div>
+          </div>
+          <div class="admin-kpi">
+            <div class="admin-kpi-val">${ratioText}x</div>
+            <div class="admin-kpi-lbl">⚖️ Ratio portions / personne</div>
+          </div>
+        `;
+
+        $('adminCatGrid').innerHTML = catBreakdown.map(c => {
+          const isMissing = c.count === 0;
+          const badge = isMissing
+            ? `<span style="color:#B91C1C;font-weight:800;">❌ Manque!</span>`
+            : `<span style="color:#166534;font-weight:800;">✅ ${c.count} (${c.id === 'Breuvage' ? 'boissons' : '~' + c.portions + ' port.'})</span>`;
+          return `
+            <div class="admin-cat-row ${isMissing ? 'missing' : 'ok'}">
+              <strong>${c.emoji} ${esc(c.id)}</strong>
+              ${badge}
+            </div>
+          `;
+        }).join('');
+
+        const missingCats = catBreakdown.filter(c => c.count === 0).map(c => c.id.toLowerCase());
+        const pendingTxt = pendingNames.length
+          ? `${pendingNames.length} invité(s) en attente de réponse (${pendingNames.slice(0, 6).join(', ')}${pendingNames.length > 6 ? '…' : ''}).`
+          : 'Tout le monde du groupe a répondu!';
+        const missTxt = missingCats.length ? ` Il manque encore : ${missingCats.join(', ')}.` : ' Toutes les catégories sont couvertes!';
+        $('adminPendingSummary').textContent = pendingTxt + missTxt;
+        $('btnCopyHostReminder').dataset.reminder =
+          `Salut la gang! Petit coup d'œil pour le potluck du 31 décembre : on a déjà ${totalFoodDishes} plats d'inscrits pour environ ${expectedPeople} personnes.` +
+          (missingCats.length ? ` Si vous ne savez pas encore quoi amener, il nous manque surtout : ${missingCats.join(', ')}.` : '') +
+          ` Vous pouvez confirmer votre présence et ajouter votre plat ici : https://indralia.github.io/potluck-marie-2026/`;
+      }
+
       // ===== FULL RENDER =====
       function renderAll() {
         renderTopbar();
+        renderHostButton();
         renderAllergies();
         renderDiagnosis();
         renderBattles();
@@ -3594,6 +4012,9 @@
         renderDishes();
         renderRsvpBoard();
         renderGallery();
+        if ($('modalHostAdmin') && $('modalHostAdmin').classList.contains('open')) {
+          renderHostAdminPanel();
+        }
       }
 
       // ===== EVENT BINDINGS =====
@@ -3962,6 +4383,69 @@
           closeModal('modalConfirm');
           if (typeof cb === 'function') cb();
         });
+
+        // Host Admin Panel events
+        $('btnHostAdmin').addEventListener('click', () => {
+          if (isHostUnlocked()) {
+            renderHostAdminPanel();
+            openModal('modalHostAdmin');
+          } else {
+            $('hostEmailInput').value = HOST_EMAIL;
+            $('hostCodeInput').value = '';
+            $('hostLoginError').style.display = 'none';
+            openModal('modalHostLogin');
+          }
+        });
+
+        $('formHostLogin').addEventListener('submit', async e => {
+          e.preventDefault();
+          const email = $('hostEmailInput').value;
+          const code = $('hostCodeInput').value;
+          const errEl = $('hostLoginError');
+          const ok = await verifyHostCredentials(email, code);
+          if (!ok) {
+            errEl.textContent = 'Accès refusé : seul le Gmail de Marie-Ève (cfpsr.marieeve@gmail.com) avec le bon code privé est autorisé.';
+            errEl.style.display = 'block';
+            return;
+          }
+          try { localStorage.setItem(HOST_SESSION_KEY, HOST_HASH); } catch (_) {}
+          Core.setCurrentUser('Marie-Ève Bellavance');
+          closeModal('modalHostLogin');
+          renderAll();
+          renderHostAdminPanel();
+          openModal('modalHostAdmin');
+          showToast('👑 Bienvenue dans ton Poste de Commandement, Marie-Ève!');
+        });
+
+        $('chkIncludeMaybe').addEventListener('change', e => {
+          hostIncludeMaybe = e.target.checked;
+          renderHostAdminPanel();
+        });
+        $('btnExtraMinus').addEventListener('click', () => {
+          hostExtraGuests = Math.max(0, hostExtraGuests - 1);
+          renderHostAdminPanel();
+        });
+        $('btnExtraPlus').addEventListener('click', () => {
+          hostExtraGuests = Math.min(40, hostExtraGuests + 1);
+          renderHostAdminPanel();
+        });
+        $('btnCopyHostReminder').addEventListener('click', () => {
+          const txt = $('btnCopyHostReminder').dataset.reminder || '';
+          if (navigator.clipboard && txt) {
+            navigator.clipboard.writeText(txt);
+            showToast('📋 Rappel copié! Tu peux le coller direct dans Messenger.');
+          }
+        });
+        $('btnAdminCsv').addEventListener('click', () => {
+          Core.exportCSV(state);
+          showToast('📊 CSV téléchargé!');
+        });
+        $('btnHostLogout').addEventListener('click', () => {
+          try { localStorage.removeItem(HOST_SESSION_KEY); } catch (_) {}
+          closeModal('modalHostAdmin');
+          renderHostButton();
+          showToast('🔒 Espace Hôtesse verrouillé.');
+        });
       }
 
       // ===== BOOT =====
@@ -3972,8 +4456,27 @@
         updateCountdown();
         setInterval(updateCountdown, 1000);
 
-        // First visit: ask "Allô! Qui es-tu?"
-        if (!Core.getCurrentUser()) {
+        // Vérification automatique du lien magique reçu par Gmail (?hotesse=CODE)
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const magicCode = params.get('hotesse');
+          if (magicCode) {
+            const ok = await verifyHostCredentials(HOST_EMAIL, magicCode);
+            // Nettoie le code de la barre d'adresse
+            window.history.replaceState({}, document.title, window.location.pathname);
+            if (ok) {
+              localStorage.setItem(HOST_SESSION_KEY, HOST_HASH);
+              Core.setCurrentUser('Marie-Ève Bellavance');
+              renderAll();
+              renderHostAdminPanel();
+              openModal('modalHostAdmin');
+              showToast('👑 Connexion Gmail confirmée! Bienvenue Marie-Ève!');
+            }
+          }
+        } catch (_) {}
+
+        // First visit: ask "Allô! Qui es-tu?" (sauf si le panneau hôtesse vient d'ouvrir)
+        if (!Core.getCurrentUser() && !$('modalHostAdmin').classList.contains('open')) {
           openUserModal();
         }
 
