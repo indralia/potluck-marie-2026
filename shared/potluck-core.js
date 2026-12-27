@@ -113,7 +113,13 @@
     { title: 'Plateau de crudités (pour se donner bonne conscience)', category: 'Accompagnement', note: 'Principalement là pour décorer à côté du chili d’Éric.' },
     { title: 'Punch des Fêtes (version avec & sans bulles)', category: 'Breuvage', note: 'Pour survivre jusqu’à minuit — et passer ENFIN en 2027!' },
     { title: 'Sucre à la crème niveau diabète joyeux', category: 'Dessert', note: 'Un carré = énergie jusqu’au 3 janvier.' },
-    { title: 'Nachos gratinés de survie', category: 'Entrée', note: 'Parfait pour éteindre l’incendie du chili muy picante 🧯.' }
+    { title: 'Nachos gratinés de survie', category: 'Entrée', note: 'Parfait pour éteindre l’incendie du chili muy picante 🧯.' },
+    { title: 'Jell-O vert aux carottes râpées (recette 1978)', category: 'Accompagnement', note: 'Personne n’a demandé ça, mais ça fait jaser toute la soirée.' },
+    { title: 'Gâteau aux fruits de 14 livres (cale-porte certifié)', category: 'Dessert', note: 'Se conserve jusqu’en 2042 sans réfrigération.' },
+    { title: 'Sandwichs pas de croûte au baloney chic', category: 'Entrée', note: 'Coupés en diagonale pour faire grand gala du 31.' },
+    { title: 'Salade de macaroni fluo mystérieuse', category: 'Accompagnement', note: 'La couleur exacte reste un secret de famille.' },
+    { title: 'Poutine réchauffée 3 fois (édition courage)', category: 'Plat principal', note: 'Le fromage fait encore couic-couic… dans notre imagination.' },
+    { title: 'Œufs farcis à la paprika de matante', category: 'Entrée', note: 'Disparaissent mystérieusement avant même que les manteaux soient enlevés.' }
   ];
 
   const BASE_PATH = /\/(album|design-\d)\//.test((typeof location !== 'undefined' && location.pathname) ? location.pathname : '') ? '../' : './';
@@ -248,6 +254,13 @@
         updatedAt: '2026-12-27 17:26'
       }
     ],
+    dramaLog: [
+      { id: 'dr-4', time: '27 déc. 17 h 26', text: '🙃 Roxanne garde le suspense complet jusqu’à la toute dernière minute.', bestOf: false },
+      { id: 'dr-3', time: '27 déc. 17 h 18', text: '🌶️🚒 Éric Lessard dégaine son « Chili muy picante » (déconseillé aux détenteurs d’hémorroïdes) — la SOPFEU est en alerte.', bestOf: true },
+      { id: 'dr-2', time: '27 déc. 17 h 18', text: '🥔🤧 Ève Tétreault inscrit la légendaire « Salade de patate!! » malgré une fin de rhume héroïque.', bestOf: true },
+      { id: 'dr-1', time: '27 déc. 17 h 16', text: '🕰️😂 Marie-Ève lance la soirée « pour fêter la fin de 2026 et le début de 2026 » — boucle temporelle familiale détectée!', bestOf: true }
+    ],
+    badIdeas: [],
     pinLock: '' // Optionnel : si Marie-Ève veut verrouiller les plats des autres
   };
 
@@ -297,6 +310,8 @@
         guestRsvps,
         allergies: Array.isArray(parsed.allergies) ? parsed.allergies : clone(DEFAULT_STATE.allergies),
         dishes,
+        dramaLog: Array.isArray(parsed.dramaLog) && parsed.dramaLog.length ? parsed.dramaLog : clone(DEFAULT_STATE.dramaLog),
+        badIdeas: Array.isArray(parsed.badIdeas) ? parsed.badIdeas : [],
         pinLock: parsed.pinLock || ''
       };
     } catch (_) {

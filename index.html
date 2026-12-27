@@ -649,6 +649,134 @@
       letter-spacing: 0.02em;
     }
 
+    /* ===== CHRONIQUE SCROLLABLE DES DRAMES + CIMETIÈRE DES MAUVAISES IDÉES ===== */
+    .drama-log-wrap {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 2px dashed rgba(249, 115, 22, 0.25);
+    }
+
+    .drama-log-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .drama-log-tabs {
+      display: inline-flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .mini-tab {
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #475569;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .mini-tab.active {
+      background: #EA580C;
+      border-color: #EA580C;
+      color: #FFFFFF;
+    }
+
+    .drama-scroll {
+      max-height: 205px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-right: 4px;
+    }
+
+    .drama-log-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      background: #FFFBF5;
+      border: 1.5px solid #FED7AA;
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 0.83rem;
+      line-height: 1.38;
+    }
+
+    .drama-log-row.is-best {
+      background: #FEFCE8;
+      border-color: #EAB308;
+    }
+
+    .drama-time {
+      display: block;
+      font-size: 0.71rem;
+      font-weight: 800;
+      color: #9A3412;
+      margin-bottom: 2px;
+    }
+
+    .star-btn {
+      border: 1.5px solid #E2E8F0;
+      background: #FFFFFF;
+      border-radius: 999px;
+      padding: 3px 7px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .star-btn.starred {
+      background: #FEF08A;
+      border-color: #CA8A04;
+    }
+
+    .bad-ideas-wrap {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 2px dashed rgba(161, 98, 7, 0.3);
+    }
+
+    .bad-ideas-scroll {
+      max-height: 165px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+      padding-right: 4px;
+    }
+
+    .bad-idea-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid #FDE68A;
+      border-radius: 11px;
+      padding: 7px 10px;
+      font-size: 0.8rem;
+    }
+
+    .bad-idea-title {
+      font-weight: 800;
+      color: #7F1D1D;
+      text-decoration: line-through;
+      text-decoration-color: rgba(185, 28, 28, 0.55);
+    }
+
+    .bad-idea-meta {
+      font-size: 0.73rem;
+      color: #78350F;
+      margin-top: 1px;
+    }
+
     @media (max-width: 720px) {
       .fridge-freezer-door,
       .fridge-main-door {
@@ -2530,6 +2658,18 @@
         <h2 class="section-kicker">🩺 Détecteur de Drame Culinaire</h2>
         <div class="drama-alerts" id="dramaAlerts"></div>
         <div class="cat-stats" id="catStats"></div>
+
+        <div class="drama-log-wrap">
+          <div class="drama-log-head">
+            <strong style="font-size:0.86rem;color:#9A3412;">📜 Chronique des drames (Best-of du 31!)</strong>
+            <div class="drama-log-tabs">
+              <button type="button" class="mini-tab active" id="tabDramaAll">Tout (<span id="dramaCountAll">0</span>)</button>
+              <button type="button" class="mini-tab" id="tabDramaBest">⭐ Best-of (<span id="dramaCountBest">0</span>)</button>
+              <button type="button" class="mini-tab" id="btnCopyBestOf" title="Copier le Best-of pour la fin du party">📋 Copier</button>
+            </div>
+          </div>
+          <div class="drama-scroll" id="dramaLogList"></div>
+        </div>
       </div>
 
       <div class="roulette-card">
@@ -2556,6 +2696,16 @@
           <button type="button" class="btn btn-white btn-sm" id="btnEditRouletteIdea" style="display:none;">
             ✏️ Personnaliser
           </button>
+          <button type="button" class="btn btn-white btn-sm" id="btnRejectRouletteIdea" style="display:none;border-color:#EF4444;color:#B91C1C;">
+            🙅 Mauvaise idée!
+          </button>
+        </div>
+
+        <div class="bad-ideas-wrap">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <strong style="font-size:0.84rem;color:#7F1D1D;">🗑️ Liste des mauvaises idées refusées (<span id="badIdeasCount">0</span>)</strong>
+          </div>
+          <div class="bad-ideas-scroll" id="badIdeasList"></div>
         </div>
       </div>
     </section>
@@ -3007,6 +3157,7 @@
       let searchQuery = '';
       let currentRouletteIdea = null;
       let lastIdeaIndex = -1;
+      let dramaFilterBestOnly = false;
 
       // Modal form working state
       let selectedDishAllergens = [];
@@ -3232,10 +3383,131 @@
             document.getElementById('babillard-plats').scrollIntoView({ behavior: 'smooth', block: 'start' });
           });
         });
+
+        renderDramaLog();
+        renderBadIdeas();
+      }
+
+      // ===== CHRONIQUE DES DRAMES (SCROLLABLE + BEST-OF) =====
+      function addDramaEntry(text, autoBest) {
+        state.dramaLog = Array.isArray(state.dramaLog) ? state.dramaLog : [];
+        const time = new Date().toLocaleString('fr-CA', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+        state.dramaLog.unshift({
+          id: Core.uid('dr'),
+          time,
+          text,
+          bestOf: !!autoBest
+        });
+        if (state.dramaLog.length > 80) state.dramaLog = state.dramaLog.slice(0, 80);
+        Core.saveState(state);
+      }
+
+      function renderDramaLog() {
+        const list = $('dramaLogList');
+        if (!list) return;
+        const all = Array.isArray(state.dramaLog) ? state.dramaLog : [];
+        const best = all.filter(x => x.bestOf);
+        if ($('dramaCountAll')) $('dramaCountAll').textContent = all.length;
+        if ($('dramaCountBest')) $('dramaCountBest').textContent = best.length;
+        if ($('tabDramaAll')) $('tabDramaAll').classList.toggle('active', !dramaFilterBestOnly);
+        if ($('tabDramaBest')) $('tabDramaBest').classList.toggle('active', dramaFilterBestOnly);
+
+        const shown = dramaFilterBestOnly ? best : all;
+        if (!shown.length) {
+          list.innerHTML = `<div style="font-size:0.82rem;color:#9A3412;padding:8px;text-align:center;">${dramaFilterBestOnly ? 'Clique sur ⭐ à côté d’un drame pour l’ajouter au Best-of!' : 'Aucun drame enregistré encore!'}</div>`;
+          return;
+        }
+        list.innerHTML = shown.map(item => `
+          <div class="drama-log-row ${item.bestOf ? 'is-best' : ''}">
+            <div>
+              <span class="drama-time">${esc(item.time)}</span>
+              <span>${esc(item.text)}</span>
+            </div>
+            <button type="button" class="star-btn ${item.bestOf ? 'starred' : ''}" data-star-drama="${esc(item.id)}" title="Marquer pour le Best-of de fin de soirée">
+              ${item.bestOf ? '⭐' : '☆'}
+            </button>
+          </div>
+        `).join('');
+
+        list.querySelectorAll('[data-star-drama]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-star-drama');
+            const entry = (state.dramaLog || []).find(x => x.id === id);
+            if (!entry) return;
+            entry.bestOf = !entry.bestOf;
+            Core.saveState(state);
+            renderDramaLog();
+            showToast(entry.bestOf ? '⭐ Ajouté au Best-of de fin de soirée!' : 'Retiré du Best-of.');
+          });
+        });
+      }
+
+      // ===== CIMETIÈRE DES MAUVAISES IDÉES (ROULETTE REFUSÉE) =====
+      const REJECT_QUIPS = [
+        'Même pas en rêve! 😂',
+        'Banni du buffet officiel!',
+        'Trop dangereux pour 2027!',
+        'On laisse ça dans les années 70!',
+        'Refusé à l’unanimité par l’estomac!',
+        'Passé son tour ben vite! 🏃'
+      ];
+
+      function recordBadIdea(idea, reason) {
+        if (!idea || !idea.title) return;
+        state.badIdeas = Array.isArray(state.badIdeas) ? state.badIdeas : [];
+        const who = Core.getCurrentUser() || 'Un invité courageux';
+        const quip = reason || REJECT_QUIPS[Math.floor(Math.random() * REJECT_QUIPS.length)];
+        state.badIdeas.unshift({
+          id: Core.uid('bad'),
+          title: idea.title,
+          category: idea.category || '',
+          rejectedBy: who,
+          quip,
+          laughs: 1,
+          time: new Date().toLocaleTimeString('fr-CA', { hour: '2-digit', minute: '2-digit' })
+        });
+        if (state.badIdeas.length > 50) state.badIdeas = state.badIdeas.slice(0, 50);
+        Core.saveState(state);
+        renderBadIdeas();
+      }
+
+      function renderBadIdeas() {
+        const list = $('badIdeasList');
+        if (!list) return;
+        const items = Array.isArray(state.badIdeas) ? state.badIdeas : [];
+        if ($('badIdeasCount')) $('badIdeasCount').textContent = items.length;
+        if (!items.length) {
+          list.innerHTML = `<div style="font-size:0.79rem;color:#78350F;padding:6px;text-align:center;">Tourne la roulette et clique « 🙅 Mauvaise idée! » pour remplir le mur de la honte culinaire! 😂</div>`;
+          return;
+        }
+        list.innerHTML = items.map(b => `
+          <div class="bad-idea-item">
+            <div>
+              <div class="bad-idea-title">${esc(b.title)}</div>
+              <div class="bad-idea-meta">Refusé par <strong>${esc(b.rejectedBy)}</strong> (${esc(b.time)}) · ${esc(b.quip)}</div>
+            </div>
+            <button type="button" class="star-btn" data-laugh-bad="${esc(b.id)}" title="Rire de cette mauvaise idée">😂 ${b.laughs || 1}</button>
+          </div>
+        `).join('');
+
+        list.querySelectorAll('[data-laugh-bad]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-laugh-bad');
+            const item = (state.badIdeas || []).find(x => x.id === id);
+            if (!item) return;
+            item.laughs = (item.laughs || 1) + 1;
+            Core.saveState(state);
+            renderBadIdeas();
+          });
+        });
       }
 
       // ===== ROULETTE D'IDÉES =====
-      function spinRoulette() {
+      function spinRoulette(skippedPrevious) {
+        // Si on relance la roulette sans prendre l'idée précédente, on la note comme idée passée!
+        if (skippedPrevious && currentRouletteIdea) {
+          recordBadIdea(currentRouletteIdea, 'A préféré relancer la roulette 👀');
+        }
         const ideas = Core.FUNNY_IDEAS;
         let idx = Math.floor(Math.random() * ideas.length);
         if (ideas.length > 1 && idx === lastIdeaIndex) {
@@ -3256,6 +3528,7 @@
 
         $('btnAddRouletteDirect').style.display = 'inline-flex';
         $('btnEditRouletteIdea').style.display = 'inline-flex';
+        if ($('btnRejectRouletteIdea')) $('btnRejectRouletteIdea').style.display = 'inline-flex';
       }
 
       async function addRouletteIdeaDirect() {
@@ -3288,6 +3561,9 @@
         state.guestRsvps = state.guestRsvps || {};
         state.guestRsvps[user] = 'Oui 🎉';
         ensureGuestInList(user);
+        addDramaEntry(`🎲 ${user} a osé accepter la roulette : « ${newDish.title} »!`, true);
+        currentRouletteIdea = null;
+        if ($('btnRejectRouletteIdea')) $('btnRejectRouletteIdea').style.display = 'none';
         Core.saveState(state);
         Core.syncPush('saveDish', { dish: newDish });
         activeCategory = 'ALL';
@@ -4166,11 +4442,46 @@
 
         $('btnAddAllergy').addEventListener('click', () => openAllergyModal(null));
 
+        // Drama log tabs & Best-of copy
+        $('tabDramaAll').addEventListener('click', () => {
+          dramaFilterBestOnly = false;
+          renderDramaLog();
+        });
+        $('tabDramaBest').addEventListener('click', () => {
+          dramaFilterBestOnly = true;
+          renderDramaLog();
+        });
+        $('btnCopyBestOf').addEventListener('click', () => {
+          const best = (state.dramaLog || []).filter(x => x.bestOf);
+          const source = best.length ? best : (state.dramaLog || []);
+          const bads = (state.badIdeas || []).slice(0, 6);
+          let txt = '🏆 BEST-OF DES DRAMES CULINAIRES — SOIRÉE DU 31 DÉCEMBRE 2026\n\n';
+          txt += source.map(x => `• [${x.time}] ${x.text}`).join('\n');
+          if (bads.length) {
+            txt += '\n\n🗑️ PALMARÈS DES MAUVAISES IDÉES REFUSÉES :\n';
+            txt += bads.map(b => `• « ${b.title} » (refusé par ${b.rejectedBy} : ${b.quip})`).join('\n');
+          }
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(txt);
+            showToast('🏆 Best-of copié! Prêt à lire ou coller à la fin du party!');
+          }
+        });
+
         // Roulette
-        $('btnSpinRoulette').addEventListener('click', spinRoulette);
+        $('btnSpinRoulette').addEventListener('click', () => spinRoulette(true));
         $('btnAddRouletteDirect').addEventListener('click', addRouletteIdeaDirect);
         $('btnEditRouletteIdea').addEventListener('click', () => {
           if (currentRouletteIdea) openDishModal(null, currentRouletteIdea);
+        });
+        $('btnRejectRouletteIdea').addEventListener('click', () => {
+          if (!currentRouletteIdea) return;
+          const refused = currentRouletteIdea;
+          const who = Core.getCurrentUser() || 'Un invité';
+          recordBadIdea(refused);
+          addDramaEntry(`🙅 ${who} a carrément rejeté « ${refused.title} » de la roulette!`, false);
+          currentRouletteIdea = null;
+          spinRoulette(false);
+          showToast(`🗑️ « ${refused.title} » envoyé au cimetière des mauvaises idées!`);
         });
 
         // Search
@@ -4310,9 +4621,19 @@
           renderAll();
           const rivals = Core.findDuplicateDishes(dishObj.title, state.dishes, dishObj.id);
           if (rivals.length) {
+            addDramaEntry(`🥊 DRAME MAJEUR : ${dishObj.author} (« ${dishObj.title} ») provoque ${rivals[0].author} en Combat des Plats!`, true);
+            renderDramaLog();
             showToast(`🥊 DING DING DING! COMBAT DES PLATS : ${dishObj.author} VS ${rivals[0].author}! La famille va voter! 🏆`);
             setTimeout(() => { const el = $('battleArena'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 250);
           } else {
+            if (existing) {
+              addDramaEntry(`🔄 ${dishObj.author} a ajusté sa recette : « ${dishObj.title} ».`, false);
+            } else if (dishObj.category === 'Dessert') {
+              addDramaEntry(`🍰 ${dishObj.author} sauve le buffet sucré avec « ${dishObj.title} »!`, true);
+            } else {
+              addDramaEntry(`🍽️ ${dishObj.author} aimante « ${dishObj.title} » (${dishObj.category}) sur le frigo!`, false);
+            }
+            renderDramaLog();
             showToast(existing ? `✏️ « ${dishObj.title} » mis à jour!` : `🧲 « ${dishObj.title} » aimanté sur le frigo!`);
           }
         });
