@@ -1,0 +1,2572 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📸 Mur de Photos du Party — 31 décembre 2026 • Chez Marie-Ève &amp; Jason</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --night-950: #0B1120;
+      --night-900: #0F172A;
+      --night-850: #15203B;
+      --night-800: #1C2A4A;
+      --night-glass: rgba(18, 28, 52, 0.82);
+      --cream: #FFFDF7;
+      --cream-warm: #FBF5E8;
+      --cream-border: #EFE5CE;
+      --ink: #1B2234;
+      --ink-soft: #4B5568;
+      --ink-muted: #727D93;
+      --gold: #F5CB5C;
+      --gold-light: #FFE28A;
+      --gold-deep: #D9A520;
+      --coral: #F97316;
+      --coral-bright: #FB923C;
+      --coral-deep: #EA580C;
+      --emerald: #34D399;
+      --rose: #FB7185;
+      --text-light: #F8FAFC;
+      --text-muted: #CBD5E1;
+      --text-dim: #94A3B8;
+      --border-light: rgba(255, 255, 255, 0.12);
+      --border-gold: rgba(245, 203, 92, 0.34);
+      --shadow-polaroid: 0 18px 40px rgba(4, 8, 20, 0.38), 0 3px 10px rgba(4, 8, 20, 0.22);
+      --shadow-card: 0 20px 50px rgba(4, 8, 20, 0.42);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--text-light);
+      background-color: var(--night-900);
+      background-image:
+        radial-gradient(ellipse 75% 45% at 12% 0%, rgba(245, 203, 92, 0.14), transparent 62%),
+        radial-gradient(ellipse 68% 46% at 90% 6%, rgba(249, 115, 22, 0.15), transparent 60%),
+        radial-gradient(ellipse 60% 50% at 50% 65%, rgba(56, 189, 248, 0.06), transparent 68%),
+        linear-gradient(180deg, #0E162B 0%, #131E3A 52%, #0C1326 100%);
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle festive bokeh / starlight background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+      background-image:
+        radial-gradient(2px 2px at 10% 15%, rgba(245, 203, 92, 0.85), transparent),
+        radial-gradient(1.5px 1.5px at 26% 32%, rgba(255, 255, 255, 0.65), transparent),
+        radial-gradient(2.5px 2.5px at 44% 11%, rgba(249, 115, 22, 0.7), transparent),
+        radial-gradient(1.5px 1.5px at 66% 24%, rgba(245, 203, 92, 0.8), transparent),
+        radial-gradient(2px 2px at 86% 18%, rgba(255, 255, 255, 0.75), transparent),
+        radial-gradient(2px 2px at 92% 58%, rgba(249, 115, 22, 0.65), transparent),
+        radial-gradient(1.5px 1.5px at 16% 74%, rgba(245, 203, 92, 0.6), transparent),
+        radial-gradient(2px 2px at 74% 82%, rgba(255, 255, 255, 0.55), transparent);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* ===== TOP NAVIGATION BAR ===== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(11, 17, 32, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      max-width: 100%;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .nav-pill:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .nav-pill.active {
+      color: #161B29;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-color: var(--gold-light);
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(245, 203, 92, 0.28);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px 5px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--text-light);
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+
+    .user-chip:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: var(--border-gold);
+    }
+
+    .user-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--coral), var(--gold));
+      color: #151B2B;
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .user-change {
+      font-size: 0.72rem;
+      color: var(--gold);
+      font-weight: 700;
+      padding-left: 4px;
+      border-left: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-drive-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--coral), var(--coral-deep));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 5px 16px rgba(249, 115, 22, 0.3);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-drive-top:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(249, 115, 22, 0.42);
+    }
+
+    /* ===== MAIN CONTAINER ===== */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 26px 18px 80px;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      text-align: center;
+      max-width: 820px;
+      margin: 6px auto 28px;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(245, 203, 92, 0.13);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+      color: #FFFDF7;
+    }
+
+    .hero h1 .accent {
+      background: linear-gradient(120deg, var(--gold) 15%, var(--coral-bright) 90%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: clamp(0.96rem, 2.2vw, 1.08rem);
+      color: var(--text-muted);
+      margin: 0 auto 20px;
+      max-width: 640px;
+    }
+
+    .hero-stats {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-light);
+    }
+
+    .stat-pill strong {
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    /* ===== UPLOAD STUDIO CARD ===== */
+    .upload-card {
+      background: linear-gradient(180deg, rgba(255, 253, 247, 0.98) 0%, rgba(251, 245, 232, 0.97) 100%);
+      color: var(--ink);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(245, 203, 92, 0.45);
+      margin-bottom: 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .upload-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--gold), var(--coral), var(--gold-light));
+    }
+
+    .upload-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .upload-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 3vw, 1.65rem);
+      font-weight: 800;
+      margin: 0 0 4px;
+      color: var(--ink);
+    }
+
+    .upload-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+
+    .upload-author-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #FFF3D6;
+      border: 1px solid #F2D388;
+      color: #7A4E00;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .upload-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* Dropzone */
+    .dropzone {
+      border: 2.5px dashed #D8C7A4;
+      border-radius: var(--radius-lg);
+      background: #FFFBF0;
+      padding: 24px 18px;
+      text-align: center;
+      transition: all 0.2s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+    }
+
+    .dropzone.drag-over {
+      border-color: var(--coral);
+      background: #FFF3E6;
+      transform: scale(1.01);
+      box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.16);
+    }
+
+    .dropzone-icon {
+      font-size: 2.5rem;
+      line-height: 1;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 4px 8px rgba(249, 115, 22, 0.2));
+    }
+
+    .dropzone-heading {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 6px;
+    }
+
+    .dropzone-hint {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      margin: 0 0 16px;
+    }
+
+    .btn-pick-photos {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--coral), var(--coral-deep));
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(249, 115, 22, 0.32);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn-pick-photos:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(249, 115, 22, 0.42);
+    }
+
+    .btn-pick-photos:active {
+      transform: translateY(0);
+    }
+
+    #fileInput {
+      display: none;
+    }
+
+    /* Pending preview strip */
+    .preview-area {
+      width: 100%;
+      margin-top: 16px;
+      display: none;
+    }
+
+    .preview-area.has-files {
+      display: block;
+    }
+
+    .preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-bottom: 10px;
+    }
+
+    .btn-clear-previews {
+      background: none;
+      border: none;
+      color: var(--coral-deep);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 6px;
+      border-radius: 6px;
+    }
+
+    .btn-clear-previews:hover {
+      background: rgba(249, 115, 22, 0.1);
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+      gap: 10px;
+    }
+
+    .preview-thumb {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+      background: #EAE2D0;
+    }
+
+    .preview-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .preview-remove {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(15, 23, 42, 0.82);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .preview-remove:hover {
+      background: #DC2626;
+    }
+
+    /* Form controls side */
+    .upload-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .btn-funny-caption {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid #E9C66B;
+      background: #FFF6DC;
+      color: #7D4E00;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: all 0.16s ease;
+    }
+
+    .btn-funny-caption:hover {
+      background: var(--gold);
+      color: #171D2D;
+      transform: translateY(-1px);
+    }
+
+    .caption-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid #DFD4BE;
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.94rem;
+      resize: vertical;
+      min-height: 76px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .caption-input:focus {
+      outline: none;
+      border-color: var(--coral);
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
+    }
+
+    .tag-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag-option {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 13px;
+      border-radius: 999px;
+      border: 1.5px solid #E2D8C3;
+      background: #fff;
+      color: var(--ink-soft);
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: all 0.16s ease;
+    }
+
+    .tag-option:hover {
+      border-color: var(--gold-deep);
+      color: var(--ink);
+    }
+
+    .tag-option.selected {
+      background: var(--night-900);
+      border-color: var(--night-900);
+      color: var(--gold-light);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
+    }
+
+    .btn-publish {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      border: none;
+      background: linear-gradient(135deg, #16213E 0%, #243662 100%);
+      color: var(--gold-light);
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
+      transition: all 0.18s ease;
+    }
+
+    .btn-publish:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, #1E2D52 0%, #2D4378 100%);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.34);
+    }
+
+    .btn-publish:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Drive high-res & video notice */
+    .drive-callout {
+      margin-top: 18px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.05), rgba(245, 203, 92, 0.16));
+      border: 1px solid #EAD7A8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .drive-callout-text {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .drive-callout-text strong {
+      color: var(--ink);
+    }
+
+    .drive-callout-icon {
+      font-size: 1.45rem;
+      flex-shrink: 0;
+    }
+
+    .btn-drive-callout {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1.5px solid #D9B764;
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .btn-drive-callout:hover {
+      background: var(--gold);
+      border-color: var(--gold-deep);
+      transform: translateY(-1px);
+    }
+
+    /* ===== FILTER BAR ===== */
+    .wall-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .wall-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #151B2B;
+      box-shadow: 0 4px 14px rgba(245, 203, 92, 0.28);
+    }
+
+    .tab-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.14);
+      color: inherit;
+    }
+
+    .tab-btn.active .tab-count {
+      background: rgba(15, 23, 42, 0.14);
+    }
+
+    .tag-filters {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag-filter-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-dim);
+      margin-right: 2px;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.16s ease;
+    }
+
+    .filter-pill:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .filter-pill.active {
+      background: rgba(249, 115, 22, 0.22);
+      border-color: var(--coral-bright);
+      color: #FFF7ED;
+      font-weight: 700;
+    }
+
+    /* ===== POLAROID PHOTO WALL ===== */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 26px 22px;
+      align-items: start;
+    }
+
+    .polaroid {
+      position: relative;
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 13px 13px 16px;
+      box-shadow: var(--shadow-polaroid);
+      border: 1px solid var(--cream-border);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease;
+      animation: cardPop 0.36s ease both;
+    }
+
+    /* Decorative washi tape on top */
+    .polaroid::before {
+      content: '';
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 74px;
+      height: 18px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, rgba(245, 203, 92, 0.65), rgba(251, 146, 60, 0.55));
+      backdrop-filter: blur(2px);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      pointer-events: none;
+    }
+
+    .polaroid:nth-child(3n+1)::before {
+      transform: translateX(-50%) rotate(2deg);
+      background: linear-gradient(90deg, rgba(245, 203, 92, 0.72), rgba(255, 226, 138, 0.65));
+    }
+
+    .polaroid:nth-child(3n+2)::before {
+      transform: translateX(-50%) rotate(-2.5deg);
+      background: linear-gradient(90deg, rgba(249, 115, 22, 0.55), rgba(245, 203, 92, 0.65));
+    }
+
+    @media (hover: hover) and (min-width: 680px) {
+      .polaroid:nth-child(odd) { transform: rotate(-0.65deg); }
+      .polaroid:nth-child(even) { transform: rotate(0.65deg); }
+      .polaroid:nth-child(4n) { transform: rotate(-0.35deg); }
+      .polaroid:hover {
+        transform: rotate(0deg) translateY(-6px) scale(1.012);
+        box-shadow: 0 26px 54px rgba(4, 8, 20, 0.5), 0 0 0 2px rgba(245, 203, 92, 0.45);
+        z-index: 5;
+      }
+    }
+
+    @keyframes cardPop {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; }
+    }
+
+    .polaroid-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #E9E2D2;
+      cursor: zoom-in;
+    }
+
+    .polaroid-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.38s ease;
+    }
+
+    .polaroid-frame:hover img {
+      transform: scale(1.045);
+    }
+
+    .photo-badge-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(6px);
+      color: #FFFDF7;
+      font-size: 0.73rem;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      pointer-events: none;
+    }
+
+    .photo-badge-noel {
+      background: linear-gradient(135deg, rgba(21, 128, 61, 0.9), rgba(185, 28, 28, 0.88));
+      border-color: rgba(245, 203, 92, 0.5);
+    }
+
+    .photo-zoom-hint {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.7);
+      color: #fff;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+
+    .polaroid-frame:hover .photo-zoom-hint {
+      opacity: 1;
+    }
+
+    .polaroid-body {
+      padding: 13px 4px 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .polaroid-caption {
+      font-family: var(--font-display);
+      font-size: 1.03rem;
+      font-weight: 600;
+      line-height: 1.38;
+      color: var(--ink);
+      margin: 0;
+      word-break: break-word;
+    }
+
+    .polaroid-caption.empty-caption {
+      font-style: italic;
+      color: var(--ink-muted);
+      font-weight: 500;
+      font-size: 0.94rem;
+    }
+
+    .polaroid-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      flex-wrap: wrap;
+    }
+
+    .meta-author {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .meta-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--coral);
+      flex-shrink: 0;
+    }
+
+    .polaroid.is-family .meta-dot {
+      background: #16A34A;
+    }
+
+    .polaroid-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed #E5DAC4;
+    }
+
+    .reactions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .react-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid #E5DAC4;
+      background: #FAF5EA;
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .react-btn:hover {
+      background: #FFF0CC;
+      border-color: var(--gold-deep);
+      transform: translateY(-1px);
+    }
+
+    .react-btn.pop {
+      animation: reactPop 0.3s ease;
+      background: #FFE8B3;
+      border-color: var(--coral);
+    }
+
+    @keyframes reactPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.22); }
+      100% { transform: scale(1); }
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .icon-action {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid #E5DAC4;
+      background: #fff;
+      color: var(--ink-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      transition: all 0.16s ease;
+    }
+
+    .icon-action:hover {
+      background: var(--night-900);
+      border-color: var(--night-900);
+      color: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .icon-action.delete:hover {
+      background: #DC2626;
+      border-color: #DC2626;
+      color: #fff;
+    }
+
+    /* ===== EMPTY STATE ===== */
+    .empty-wall {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 46px 22px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.5px dashed rgba(245, 203, 92, 0.35);
+    }
+
+    .empty-wall-emoji {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .empty-wall h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      margin: 0 0 8px;
+      color: var(--gold-light);
+    }
+
+    .empty-wall p {
+      margin: 0 auto 18px;
+      max-width: 460px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    /* ===== MODALS (IDENTITY + CONFIRM) ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(6, 10, 22, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: var(--radius-xl);
+      padding: 26px 24px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+      border: 2px solid rgba(245, 203, 92, 0.55);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid #E2D8C3;
+      background: #fff;
+      color: var(--ink-soft);
+      font-size: 1rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background: var(--night-900);
+      color: #fff;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+
+    .modal-sub {
+      margin: 0 0 18px;
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+    }
+
+    .guest-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .guest-btn {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #E3D8C2;
+      background: #fff;
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-align: left;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .guest-btn:hover {
+      border-color: var(--coral);
+      background: #FFF6EB;
+      transform: translateY(-1px);
+    }
+
+    .guest-btn.current {
+      background: var(--night-900);
+      color: var(--gold-light);
+      border-color: var(--night-900);
+    }
+
+    .custom-guest-row {
+      display: flex;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px dashed #DFD4BE;
+    }
+
+    .text-input {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1.5px solid #DFD4BE;
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--coral);
+    }
+
+    .btn-primary-sm {
+      padding: 11px 18px;
+      border-radius: 11px;
+      border: none;
+      background: linear-gradient(135deg, var(--coral), var(--coral-deep));
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .btn-primary-sm:hover {
+      filter: brightness(1.06);
+    }
+
+    /* Confirm modal */
+    .confirm-card {
+      max-width: 430px;
+      text-align: center;
+    }
+
+    .confirm-emoji {
+      font-size: 2.5rem;
+      margin-bottom: 8px;
+    }
+
+    .confirm-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .btn-cancel {
+      padding: 11px 18px;
+      border-radius: 11px;
+      border: 1.5px solid #D9CEB8;
+      background: #fff;
+      color: var(--ink-soft);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .btn-danger {
+      padding: 11px 18px;
+      border-radius: 11px;
+      border: none;
+      background: #DC2626;
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    /* ===== FULLSCREEN LIGHTBOX ===== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(6, 10, 22, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .lightbox.open {
+      display: flex;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .lb-topbar {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 4;
+    }
+
+    .lb-counter {
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .lb-top-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lb-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: background 0.16s ease;
+    }
+
+    .lb-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .lb-close {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      font-size: 1.15rem;
+    }
+
+    .lb-stage {
+      position: relative;
+      width: 100%;
+      max-width: 1040px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 38px;
+    }
+
+    .lb-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(15, 23, 42, 0.72);
+      color: #fff;
+      font-size: 1.35rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      transition: all 0.16s ease;
+    }
+
+    .lb-nav:hover {
+      background: var(--gold);
+      color: #121826;
+      border-color: var(--gold);
+    }
+
+    .lb-prev { left: 16px; }
+    .lb-next { right: 16px; }
+
+    .lb-image-wrap {
+      background: var(--cream);
+      padding: 10px 10px 14px;
+      border-radius: 14px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+      max-width: min(92vw, 900px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lb-image-wrap img {
+      max-width: 100%;
+      max-height: 66vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+      background: #141B2D;
+    }
+
+    .lb-caption-box {
+      width: 100%;
+      padding: 12px 6px 2px;
+      color: var(--ink);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .lb-caption-text {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin: 0 0 4px;
+      color: var(--ink);
+    }
+
+    .lb-caption-meta {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .lb-reactions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ===== TOAST ===== */
+    .toast-stack {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: min(92vw, 440px);
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.96);
+      color: #FFFDF7;
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: toastIn 0.25s ease;
+    }
+
+    .toast.warn {
+      border-color: var(--coral);
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      text-align: center;
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      color: var(--text-dim);
+      font-size: 0.84rem;
+    }
+
+    .footer a {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 860px) {
+      .upload-grid {
+        grid-template-columns: 1fr;
+      }
+      .dropzone {
+        min-height: 180px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner {
+        padding: 8px 12px;
+      }
+      .topbar-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .container {
+        padding: 18px 12px 70px;
+      }
+      .upload-card {
+        padding: 18px 14px;
+        border-radius: 20px;
+      }
+      .photo-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .tabs {
+        width: 100%;
+        border-radius: 16px;
+        justify-content: center;
+      }
+      .tab-btn {
+        flex: 1 1 auto;
+        justify-content: center;
+        padding: 9px 11px;
+        font-size: 0.82rem;
+      }
+      .lb-nav {
+        width: 40px;
+        height: 40px;
+        font-size: 1.15rem;
+      }
+      .lb-prev { left: 8px; }
+      .lb-next { right: 8px; }
+      .guest-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .custom-guest-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a class="nav-pill" href="../index.html">← Portail</a>
+        <a class="nav-pill" href="../design-1/index.html">1 · Chalet 🎄</a>
+        <a class="nav-pill" href="../design-2/index.html">2 · Gala Minuit 🥂</a>
+        <a class="nav-pill" href="../design-3/index.html">3 · Le Frigo 🧲</a>
+        <a class="nav-pill active" href="./index.html" aria-current="page">📸 Album</a>
+      </nav>
+      <div class="topbar-actions">
+        <button type="button" class="user-chip" id="userChipBtn" title="Changer d'invité(e)">
+          <span class="user-avatar" id="userAvatar">?</span>
+          <span id="userNameLabel">Qui es-tu?</span>
+          <span class="user-change">Changer</span>
+        </button>
+        <a class="btn-drive-top" id="driveTopLink" href="#" target="_blank" rel="noopener noreferrer">
+          ☁️ Ouvrir le Google Drive Photos
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-badge">✨ Souvenirs en direct • Chez Marie-Ève &amp; Jason (Shannon)</div>
+      <h1>📸 Mur de Photos du Party — <span class="accent">31 décembre 2026</span></h1>
+      <p class="hero-sub">
+        Prends une photo sur ton cell, ajoute une légende qui fait rire et épingle-la direct sur le mur de la famille pour célébrer le passage vers 2027!
+      </p>
+      <div class="hero-stats">
+        <span class="stat-pill">📸 <strong id="statPartyCount">0</strong> photo(s) du party</span>
+        <span class="stat-pill">🎄 <strong>6</strong> souvenirs de Noël 2026</span>
+        <span class="stat-pill" id="statCountdown">🥂 Compte à rebours 2027</span>
+      </div>
+    </section>
+
+    <!-- UPLOAD STUDIO -->
+    <section class="upload-card" aria-label="Ajouter des photos au mur">
+      <div class="upload-header">
+        <div>
+          <h2 class="upload-title">📷 Ajoute tes photos du réveillon</h2>
+          <p class="upload-desc">Ultra-simple depuis ton téléphone — compression automatique &amp; publication instantanée!</p>
+        </div>
+        <div class="upload-author-tag">
+          <span>✍️ Publié par :</span>
+          <strong id="uploadAuthorName">Invité(e)</strong>
+        </div>
+      </div>
+
+      <div class="upload-grid">
+        <!-- Dropzone & file picker -->
+        <div class="dropzone" id="dropzone">
+          <div class="dropzone-icon">📸✨</div>
+          <h3 class="dropzone-heading">Glisse tes photos ici ou clique ci-dessous</h3>
+          <p class="dropzone-hint">Plusieurs photos à la fois acceptées • JPG, PNG, HEIC/WebP</p>
+          <button type="button" class="btn-pick-photos" id="pickPhotosBtn">
+            📷 Prendre ou choisir des photos
+          </button>
+          <input type="file" id="fileInput" accept="image/*" multiple />
+
+          <!-- Selected previews -->
+          <div class="preview-area" id="previewArea">
+            <div class="preview-header">
+              <span id="previewCountLabel">0 photo prête</span>
+              <button type="button" class="btn-clear-previews" id="clearPreviewsBtn">Tout effacer</button>
+            </div>
+            <div class="preview-grid" id="previewGrid"></div>
+          </div>
+        </div>
+
+        <!-- Caption, Tag, Submit -->
+        <div class="upload-form">
+          <div>
+            <div class="field-label">
+              <label for="captionInput">💬 Légende / blague</label>
+              <button type="button" class="btn-funny-caption" id="funnyCaptionBtn">
+                🎲 Légende comique
+              </button>
+            </div>
+            <textarea
+              id="captionInput"
+              class="caption-input"
+              maxlength="220"
+              placeholder="Ex. : Éric qui surveille son chili comme un trésor national 🔥😂"
+            ></textarea>
+          </div>
+
+          <div>
+            <div class="field-label">
+              <span>🏷️ Catégorie du moment</span>
+            </div>
+            <div class="tag-selector" id="uploadTagSelector" role="radiogroup" aria-label="Choisir une catégorie">
+              <button type="button" class="tag-option selected" data-tag="🎉 Party du 31">🎉 Party du 31</button>
+              <button type="button" class="tag-option" data-tag="🍽️ Bouffe & Chefs">🍽️ Bouffe &amp; Chefs</button>
+              <button type="button" class="tag-option" data-tag="😂 Moments drôles">😂 Moments drôles</button>
+              <button type="button" class="tag-option" data-tag="🎄 Famille & Enfants">🎄 Famille &amp; Enfants</button>
+            </div>
+          </div>
+
+          <button type="button" class="btn-publish" id="publishBtn" disabled>
+            ✨ Publier sur le mur de photos
+          </button>
+        </div>
+      </div>
+
+      <!-- Google Drive high-res & video info -->
+      <div class="drive-callout">
+        <div class="drive-callout-text">
+          <span class="drive-callout-icon">🎬☁️</span>
+          <span>
+            <strong>Vidéos ou photos haute résolution originales?</strong>
+            Dépose-les en 1 clic dans le dossier partagé Google Drive de la famille pour garder la qualité 100% originale!
+          </span>
+        </div>
+        <a class="btn-drive-callout" id="driveCalloutLink" href="#" target="_blank" rel="noopener noreferrer">
+          ☁️ Déposer sur Google Drive →
+        </a>
+      </div>
+    </section>
+
+    <!-- FILTER CONTROLS -->
+    <section class="wall-controls" aria-label="Filtrer le mur de photos">
+      <div class="wall-top-row">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="all" role="tab" aria-selected="true">
+            ✨ Tout voir <span class="tab-count" id="tabCountAll">6</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="party" role="tab" aria-selected="false">
+            📸 Photos du Party <span class="tab-count" id="tabCountParty">0</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="family" role="tab" aria-selected="false">
+            🎄 Noël 2026 <span class="tab-count" id="tabCountFamily">6</span>
+          </button>
+        </div>
+
+        <div class="tag-filters" id="wallTagFilters" aria-label="Filtrer par catégorie">
+          <span class="tag-filter-label">Filtre :</span>
+          <button type="button" class="filter-pill active" data-filter-tag="ALL">Tous</button>
+          <button type="button" class="filter-pill" data-filter-tag="🎉 Party du 31">🎉 Party du 31</button>
+          <button type="button" class="filter-pill" data-filter-tag="🍽️ Bouffe & Chefs">🍽️ Bouffe &amp; Chefs</button>
+          <button type="button" class="filter-pill" data-filter-tag="😂 Moments drôles">😂 Moments drôles</button>
+          <button type="button" class="filter-pill" data-filter-tag="🎄 Famille & Enfants">🎄 Famille &amp; Enfants</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- POLAROID PHOTO WALL -->
+    <section class="photo-grid" id="photoGrid" aria-live="polite"></section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p>
+        🎄 Potluck &amp; Réveillon du 31 décembre 2026 — Chez Marie-Ève Bellavance &amp; Jason Lavallée (Shannon) •
+        <a id="driveFooterLink" href="#" target="_blank" rel="noopener noreferrer">Dossier Google Drive Photos</a> •
+        <a href="../index.html">Retour au Portail</a>
+      </p>
+    </footer>
+  </main>
+
+  <!-- IDENTITY MODAL (ZERO AUTH) -->
+  <div class="modal-backdrop" id="identityModal" role="dialog" aria-modal="true" aria-labelledby="identityTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeIdentityBtn" aria-label="Fermer">✕</button>
+      <h2 class="modal-title" id="identityTitle">👋 Allô! Qui es-tu?</h2>
+      <p class="modal-sub">
+        Aucun mot de passe — clique juste sur ton nom pour signer tes photos du party!
+      </p>
+      <div class="guest-grid" id="guestGrid"></div>
+      <form class="custom-guest-row" id="customGuestForm">
+        <input
+          type="text"
+          id="customGuestInput"
+          class="text-input"
+          placeholder="Pas dans la liste? Tape ton prénom & nom..."
+          maxlength="50"
+          autocomplete="name"
+        />
+        <button type="submit" class="btn-primary-sm">C’est moi! 🎉</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FRIENDLY CONFIRM DELETE MODAL -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-card confirm-card">
+      <div class="confirm-emoji" id="confirmEmoji">🗑️</div>
+      <h2 class="modal-title" id="confirmTitle">Retirer cette photo?</h2>
+      <p class="modal-sub" id="confirmMessage">Veux-tu vraiment retirer cette photo du mur?</p>
+      <div class="confirm-actions">
+        <button type="button" class="btn-cancel" id="confirmCancelBtn">Non, garder</button>
+        <button type="button" class="btn-danger" id="confirmOkBtn">Oui, retirer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visionneuse photo plein écran">
+    <div class="lb-topbar">
+      <div class="lb-counter" id="lbCounter">1 / 6</div>
+      <div class="lb-top-btns">
+        <a class="lb-btn" id="lbDownloadBtn" href="#" download="photo-party-2026.jpg">⬇️ Télécharger</a>
+        <button type="button" class="lb-btn lb-close" id="lbCloseBtn" aria-label="Fermer la visionneuse">✕</button>
+      </div>
+    </div>
+
+    <button type="button" class="lb-nav lb-prev" id="lbPrevBtn" aria-label="Photo précédente">‹</button>
+    <div class="lb-stage" id="lbStage">
+      <div class="lb-image-wrap">
+        <img id="lbImage" src="" alt="" />
+        <div class="lb-caption-box">
+          <div>
+            <p class="lb-caption-text" id="lbCaption"></p>
+            <p class="lb-caption-meta" id="lbMeta"></p>
+          </div>
+          <div class="lb-reactions" id="lbReactions"></div>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="lb-nav lb-next" id="lbNextBtn" aria-label="Photo suivante">›</button>
+  </div>
+
+  <!-- TOASTS -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="../shared/potluck-core.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const Core = window.PotluckCore;
+      if (!Core) {
+        console.error('PotluckCore introuvable!');
+        return;
+      }
+
+      const FAMILY_REACTIONS_KEY = 'potluck_marie_2026_family_reactions_v1';
+
+      // Application state
+      let appState = Core.loadState();
+      let partyPhotos = Core.loadPartyPhotos();
+      let currentUser = Core.getCurrentUser();
+      let activeTab = 'all';        // 'all' | 'party' | 'family'
+      let activeTagFilter = 'ALL';  // 'ALL' or one of the 4 tags
+      let selectedUploadTag = '🎉 Party du 31';
+      let pendingFiles = [];        // [{ file, previewUrl }]
+      let lastCaptionIndex = -1;
+      let isPublishing = false;
+      let currentFilteredList = [];
+      let lightboxIndex = -1;
+      let pendingDeleteId = null;
+      let touchStartX = 0;
+
+      // DOM elements
+      const driveTopLink = document.getElementById('driveTopLink');
+      const driveCalloutLink = document.getElementById('driveCalloutLink');
+      const driveFooterLink = document.getElementById('driveFooterLink');
+
+      const userChipBtn = document.getElementById('userChipBtn');
+      const userAvatar = document.getElementById('userAvatar');
+      const userNameLabel = document.getElementById('userNameLabel');
+      const uploadAuthorName = document.getElementById('uploadAuthorName');
+
+      const statPartyCount = document.getElementById('statPartyCount');
+      const statCountdown = document.getElementById('statCountdown');
+      const tabCountAll = document.getElementById('tabCountAll');
+      const tabCountParty = document.getElementById('tabCountParty');
+      const tabCountFamily = document.getElementById('tabCountFamily');
+
+      const dropzone = document.getElementById('dropzone');
+      const pickPhotosBtn = document.getElementById('pickPhotosBtn');
+      const fileInput = document.getElementById('fileInput');
+      const previewArea = document.getElementById('previewArea');
+      const previewCountLabel = document.getElementById('previewCountLabel');
+      const previewGrid = document.getElementById('previewGrid');
+      const clearPreviewsBtn = document.getElementById('clearPreviewsBtn');
+      const captionInput = document.getElementById('captionInput');
+      const funnyCaptionBtn = document.getElementById('funnyCaptionBtn');
+      const uploadTagSelector = document.getElementById('uploadTagSelector');
+      const publishBtn = document.getElementById('publishBtn');
+
+      const photoGrid = document.getElementById('photoGrid');
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const filterPills = document.querySelectorAll('.filter-pill');
+
+      const identityModal = document.getElementById('identityModal');
+      const closeIdentityBtn = document.getElementById('closeIdentityBtn');
+      const guestGrid = document.getElementById('guestGrid');
+      const customGuestForm = document.getElementById('customGuestForm');
+      const customGuestInput = document.getElementById('customGuestInput');
+
+      const confirmModal = document.getElementById('confirmModal');
+      const confirmEmoji = document.getElementById('confirmEmoji');
+      const confirmTitle = document.getElementById('confirmTitle');
+      const confirmMessage = document.getElementById('confirmMessage');
+      const confirmCancelBtn = document.getElementById('confirmCancelBtn');
+      const confirmOkBtn = document.getElementById('confirmOkBtn');
+
+      const lightbox = document.getElementById('lightbox');
+      const lbCounter = document.getElementById('lbCounter');
+      const lbDownloadBtn = document.getElementById('lbDownloadBtn');
+      const lbCloseBtn = document.getElementById('lbCloseBtn');
+      const lbPrevBtn = document.getElementById('lbPrevBtn');
+      const lbNextBtn = document.getElementById('lbNextBtn');
+      const lbStage = document.getElementById('lbStage');
+      const lbImage = document.getElementById('lbImage');
+      const lbCaption = document.getElementById('lbCaption');
+      const lbMeta = document.getElementById('lbMeta');
+      const lbReactions = document.getElementById('lbReactions');
+
+      const toastStack = document.getElementById('toastStack');
+
+      // ===== HELPERS =====
+      function showToast(message, isWarn) {
+        const el = document.createElement('div');
+        el.className = 'toast' + (isWarn ? ' warn' : '');
+        el.textContent = message;
+        toastStack.appendChild(el);
+        setTimeout(function () {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(8px)';
+          el.style.transition = 'all 0.25s ease';
+          setTimeout(function () { el.remove(); }, 260);
+        }, 3600);
+      }
+
+      function getInitials(name) {
+        if (!name) return '?';
+        const parts = name.trim().split(/\s+/);
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      }
+
+      function loadFamilyReactions() {
+        try {
+          const raw = localStorage.getItem(FAMILY_REACTIONS_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function saveFamilyReactions(map) {
+        try { localStorage.setItem(FAMILY_REACTIONS_KEY, JSON.stringify(map)); } catch (_) {}
+      }
+
+      function getFamilyGalleryItems() {
+        const savedReactions = loadFamilyReactions();
+        return Core.FAMILY_PHOTOS.map(function (photo, idx) {
+          const id = 'family-' + idx;
+          const r = savedReactions[id] || { heart: 3 + (idx % 4), haha: idx % 3, fire: 1 + (idx % 2) };
+          return {
+            id: id,
+            isFamily: true,
+            src: photo.src,
+            caption: photo.caption,
+            author: 'Famille Bellavance & Lavallée',
+            createdAt: 'Noël 2026',
+            tag: '🎄 Famille & Enfants',
+            reactions: r,
+            downloadName: 'noel-2026-' + (idx + 1) + '.jpg'
+          };
+        });
+      }
+
+      function getPartyGalleryItems() {
+        return partyPhotos.map(function (p, idx) {
+          const r = p.reactions || { heart: 0, haha: 0, fire: 0 };
+          return {
+            id: p.id,
+            isFamily: false,
+            src: p.dataUrl,
+            caption: p.caption || '',
+            author: p.author || 'Invité(e)',
+            createdAt: p.createdAt || '31 déc. 2026',
+            tag: p.tag || '🎉 Party du 31',
+            reactions: {
+              heart: r.heart || 0,
+              haha: r.haha || 0,
+              fire: r.fire || 0
+            },
+            downloadName: 'party-31-dec-2026-' + (idx + 1) + '.jpg'
+          };
+        });
+      }
+
+      function getAllUnifiedItems() {
+        return getPartyGalleryItems().concat(getFamilyGalleryItems());
+      }
+
+      function getFilteredItems() {
+        let items = [];
+        if (activeTab === 'party') {
+          items = getPartyGalleryItems();
+        } else if (activeTab === 'family') {
+          items = getFamilyGalleryItems();
+        } else {
+          items = getAllUnifiedItems();
+        }
+
+        if (activeTagFilter !== 'ALL') {
+          items = items.filter(function (item) {
+            return item.tag === activeTagFilter;
+          });
+        }
+        return items;
+      }
+
+      // ===== IDENTITY =====
+      function updateUserUI() {
+        if (currentUser) {
+          userAvatar.textContent = getInitials(currentUser);
+          userNameLabel.textContent = currentUser;
+          uploadAuthorName.textContent = currentUser;
+        } else {
+          userAvatar.textContent = '?';
+          userNameLabel.textContent = 'Qui es-tu?';
+          uploadAuthorName.textContent = 'Invité(e) — clique « Changer »';
+        }
+      }
+
+      function renderGuestList() {
+        const guests = appState.guests || [];
+        guestGrid.innerHTML = '';
+        guests.forEach(function (name) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'guest-btn' + (name === currentUser ? ' current' : '');
+          btn.innerHTML = '<span>' + (name === currentUser ? '✅' : '🙂') + '</span><span>' + Core.escapeHtml(name) + '</span>';
+          btn.addEventListener('click', function () {
+            selectUser(name);
+          });
+          guestGrid.appendChild(btn);
+        });
+      }
+
+      function selectUser(name) {
+        const trimmed = String(name || '').trim();
+        if (!trimmed) return;
+        currentUser = trimmed;
+        Core.setCurrentUser(trimmed);
+        if (!appState.guests.includes(trimmed)) {
+          appState.guests.push(trimmed);
+          Core.saveState(appState);
+          Core.syncPush('addGuest', { name: trimmed });
+        }
+        updateUserUI();
+        closeIdentityModal();
+        showToast('👋 Allô ' + trimmed + '! Prêt(e) à garnir le mur de photos!');
+      }
+
+      function openIdentityModal(allowClose) {
+        renderGuestList();
+        closeIdentityBtn.style.display = (allowClose || currentUser) ? 'inline-flex' : 'none';
+        identityModal.classList.add('open');
+      }
+
+      function closeIdentityModal() {
+        identityModal.classList.remove('open');
+      }
+
+      // ===== COUNTDOWN =====
+      function updateCountdown() {
+        const c = Core.formatCountdown();
+        if (c.done) {
+          statCountdown.innerHTML = '🥂 <strong>Bonne année 2027!</strong> 🎉';
+        } else if (c.days > 0) {
+          statCountdown.innerHTML = '⏳ <strong>' + c.days + 'j ' + c.hours + 'h</strong> avant 2027';
+        } else {
+          statCountdown.innerHTML = '⏳ <strong>' + c.hours + 'h ' + c.mins + 'm ' + c.secs + 's</strong> avant 2027!';
+        }
+      }
+
+      // ===== UPLOAD & PREVIEWS =====
+      function addFilesToQueue(fileList) {
+        const incoming = Array.from(fileList || []).filter(function (f) {
+          return f && f.type && f.type.startsWith('image/');
+        });
+        if (!incoming.length) {
+          showToast('⚠️ Sélectionne des fichiers images (JPG, PNG, etc.). Pour les vidéos, utilise Google Drive!', true);
+          return;
+        }
+        incoming.forEach(function (file) {
+          const previewUrl = URL.createObjectURL(file);
+          pendingFiles.push({ file: file, previewUrl: previewUrl });
+        });
+        renderPendingPreviews();
+      }
+
+      function clearPendingFiles() {
+        pendingFiles.forEach(function (entry) {
+          try { URL.revokeObjectURL(entry.previewUrl); } catch (_) {}
+        });
+        pendingFiles = [];
+        fileInput.value = '';
+        renderPendingPreviews();
+      }
+
+      function removePendingAt(idx) {
+        const removed = pendingFiles.splice(idx, 1)[0];
+        if (removed) {
+          try { URL.revokeObjectURL(removed.previewUrl); } catch (_) {}
+        }
+        renderPendingPreviews();
+      }
+
+      function renderPendingPreviews() {
+        const count = pendingFiles.length;
+        previewArea.classList.toggle('has-files', count > 0);
+        publishBtn.disabled = count === 0 || isPublishing;
+
+        if (count === 0) {
+          previewCountLabel.textContent = '0 photo prête';
+          previewGrid.innerHTML = '';
+          publishBtn.textContent = '✨ Publier sur le mur de photos';
+          return;
+        }
+
+        previewCountLabel.textContent = count === 1
+          ? '1 photo prête à publier'
+          : count + ' photos prêtes à publier';
+
+        publishBtn.textContent = count === 1
+          ? '✨ Publier ma photo sur le mur'
+          : '✨ Publier mes ' + count + ' photos sur le mur';
+
+        previewGrid.innerHTML = '';
+        pendingFiles.forEach(function (entry, idx) {
+          const wrap = document.createElement('div');
+          wrap.className = 'preview-thumb';
+
+          const img = document.createElement('img');
+          img.src = entry.previewUrl;
+          img.alt = 'Aperçu ' + (idx + 1);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'preview-remove';
+          btn.textContent = '×';
+          btn.setAttribute('aria-label', 'Retirer cette photo');
+          btn.addEventListener('click', function () {
+            removePendingAt(idx);
+          });
+
+          wrap.appendChild(img);
+          wrap.appendChild(btn);
+          previewGrid.appendChild(wrap);
+        });
+      }
+
+      async function publishPendingPhotos() {
+        if (!pendingFiles.length || isPublishing) return;
+
+        if (!currentUser) {
+          openIdentityModal(true);
+          showToast('👋 Choisis d’abord ton nom pour signer ta photo!');
+          return;
+        }
+
+        isPublishing = true;
+        publishBtn.disabled = true;
+
+        const caption = captionInput.value.trim();
+        const total = pendingFiles.length;
+        let publishedCount = 0;
+        let quotaHit = false;
+
+        try {
+          for (let i = 0; i < total; i++) {
+            publishBtn.textContent = '⏳ Compression & publication (' + (i + 1) + '/' + total + ')...';
+            const dataUrl = await Core.compressImageFile(pendingFiles[i].file, 960, 0.78);
+            const res = Core.addPartyPhoto({
+              author: currentUser,
+              caption: caption,
+              dataUrl: dataUrl,
+              tag: selectedUploadTag
+            });
+            partyPhotos = res.photos;
+            if (!res.saved) {
+              quotaHit = true;
+              break;
+            }
+            publishedCount++;
+          }
+        } catch (err) {
+          console.error('Erreur compression/publication photo:', err);
+          showToast('😕 Oups, impossible de traiter une des photos. Essaie un autre format ou Google Drive!', true);
+        } finally {
+          isPublishing = false;
+        }
+
+        clearPendingFiles();
+        captionInput.value = '';
+        if (activeTab === 'family') {
+          setActiveTab('all');
+        }
+        if (activeTagFilter !== 'ALL' && activeTagFilter !== selectedUploadTag) {
+          setActiveTagFilter('ALL');
+        }
+        renderWall();
+
+        if (quotaHit) {
+          showToast('⚠️ Mémoire du navigateur pleine! Dépose tes prochaines photos dans le Google Drive Photos ☁️', true);
+        } else if (publishedCount === 1) {
+          showToast('📸 Photo épinglée sur le mur! Merci ' + currentUser + ' 🎉');
+        } else if (publishedCount > 1) {
+          showToast('📸 ' + publishedCount + ' photos épinglées sur le mur! Merci ' + currentUser + ' 🎉');
+        }
+      }
+
+      // ===== REACTIONS =====
+      function handleReaction(item, key, buttonEl) {
+        if (item.isFamily) {
+          const map = loadFamilyReactions();
+          const cur = map[item.id] || Object.assign({}, item.reactions);
+          cur[key] = (cur[key] || 0) + 1;
+          map[item.id] = cur;
+          saveFamilyReactions(map);
+        } else {
+          partyPhotos = Core.reactPartyPhoto(item.id, key);
+        }
+
+        if (buttonEl) {
+          buttonEl.classList.remove('pop');
+          void buttonEl.offsetWidth;
+          buttonEl.classList.add('pop');
+        }
+
+        renderWall();
+        if (lightbox.classList.contains('open') && lightboxIndex >= 0) {
+          renderLightboxContent();
+        }
+      }
+
+      // ===== DELETE WITH FRIENDLY CONFIRM =====
+      function requestDeletePhoto(item) {
+        pendingDeleteId = item.id;
+        const isOwn = currentUser && item.author && currentUser.toLowerCase() === item.author.toLowerCase();
+        if (isOwn) {
+          confirmEmoji.textContent = '🗑️';
+          confirmTitle.textContent = 'Retirer ta photo?';
+          confirmMessage.textContent = 'Veux-tu vraiment retirer cette photo du mur du party?';
+        } else {
+          confirmEmoji.textContent = '👀';
+          confirmTitle.textContent = 'Psst! Une seconde…';
+          confirmMessage.textContent = 'C’est la photo de ' + item.author + ' — tu veux vraiment la retirer du mur?';
+        }
+        confirmModal.classList.add('open');
+      }
+
+      function closeConfirmModal() {
+        pendingDeleteId = null;
+        confirmModal.classList.remove('open');
+      }
+
+      function confirmDeleteNow() {
+        if (!pendingDeleteId) return;
+        const deletedId = pendingDeleteId;
+        partyPhotos = Core.deletePartyPhoto(deletedId);
+        Core.syncPush('deletePhoto', { id: deletedId });
+        closeConfirmModal();
+        renderWall();
+        showToast('🗑️ Photo retirée du mur.');
+      }
+
+      // ===== RENDER WALL =====
+      function updateCounters() {
+        const pCount = partyPhotos.length;
+        const fCount = Core.FAMILY_PHOTOS.length;
+        statPartyCount.textContent = String(pCount);
+        tabCountParty.textContent = String(pCount);
+        tabCountFamily.textContent = String(fCount);
+        tabCountAll.textContent = String(pCount + fCount);
+      }
+
+      function renderWall() {
+        updateCounters();
+        currentFilteredList = getFilteredItems();
+        photoGrid.innerHTML = '';
+
+        if (!currentFilteredList.length) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-wall';
+          if (activeTab === 'party' && partyPhotos.length === 0) {
+            empty.innerHTML =
+              '<span class="empty-wall-emoji">📸🥂</span>' +
+              '<h3>Le mur du 31 attend sa toute première photo!</h3>' +
+              '<p>Prends un selfie avec la gang, le chili d’Éric ou la table de desserts — ça prend 3 secondes sur ton cell!</p>' +
+              '<button type="button" class="btn-pick-photos" id="emptyUploadBtn">📷 Ajouter la première photo</button>';
+            photoGrid.appendChild(empty);
+            const btn = document.getElementById('emptyUploadBtn');
+            if (btn) {
+              btn.addEventListener('click', function () {
+                fileInput.click();
+              });
+            }
+          } else {
+            empty.innerHTML =
+              '<span class="empty-wall-emoji">🔍🎄</span>' +
+              '<h3>Aucune photo dans cette catégorie pour l’instant</h3>' +
+              '<p>Essaie un autre filtre ou publie la première photo dans « ' + Core.escapeHtml(activeTagFilter) + ' »!</p>' +
+              '<button type="button" class="btn-primary-sm" id="resetFilterBtn">Afficher toutes les photos</button>';
+            photoGrid.appendChild(empty);
+            const resetBtn = document.getElementById('resetFilterBtn');
+            if (resetBtn) {
+              resetBtn.addEventListener('click', function () {
+                setActiveTab('all');
+                setActiveTagFilter('ALL');
+                renderWall();
+              });
+            }
+          }
+          return;
+        }
+
+        currentFilteredList.forEach(function (item, idx) {
+          const card = document.createElement('article');
+          card.className = 'polaroid' + (item.isFamily ? ' is-family' : '');
+
+          const badgeClass = item.isFamily ? 'photo-badge-tag photo-badge-noel' : 'photo-badge-tag';
+          const badgeLabel = item.isFamily ? '🎄 Noël 2026' : item.tag;
+          const captionHtml = item.caption
+            ? '<p class="polaroid-caption">' + Core.escapeHtml(item.caption) + '</p>'
+            : '<p class="polaroid-caption empty-caption">Instantané du réveillon ✨</p>';
+
+          card.innerHTML =
+            '<div class="polaroid-frame" role="button" tabindex="0" aria-label="Agrandir la photo">' +
+              '<img src="' + Core.escapeHtml(item.src) + '" alt="' + Core.escapeHtml(item.caption || 'Photo du party') + '" loading="lazy" />' +
+              '<span class="' + badgeClass + '">' + Core.escapeHtml(badgeLabel) + '</span>' +
+              '<span class="photo-zoom-hint" aria-hidden="true">🔍</span>' +
+            '</div>' +
+            '<div class="polaroid-body">' +
+              captionHtml +
+              '<div class="polaroid-meta">' +
+                '<span class="meta-author"><span class="meta-dot"></span>' + Core.escapeHtml(item.author) + '</span>' +
+                '<span>' + Core.escapeHtml(item.createdAt) + '</span>' +
+              '</div>' +
+              '<div class="polaroid-footer">' +
+                '<div class="reactions">' +
+                  '<button type="button" class="react-btn" data-react="heart" aria-label="Aimer">❤️ <span>' + item.reactions.heart + '</span></button>' +
+                  '<button type="button" class="react-btn" data-react="haha" aria-label="Drôle">😂 <span>' + item.reactions.haha + '</span></button>' +
+                  '<button type="button" class="react-btn" data-react="fire" aria-label="En feu">🔥 <span>' + item.reactions.fire + '</span></button>' +
+                '</div>' +
+                '<div class="card-actions">' +
+                  '<a class="icon-action" href="' + Core.escapeHtml(item.src) + '" download="' + Core.escapeHtml(item.downloadName) + '" title="Télécharger la photo" aria-label="Télécharger la photo">⬇️</a>' +
+                  (item.isFamily ? '' : '<button type="button" class="icon-action delete" title="Retirer du mur" aria-label="Supprimer cette photo">🗑️</button>') +
+                '</div>' +
+              '</div>' +
+            '</div>';
+
+          // Open lightbox on image click or Enter key
+          const frame = card.querySelector('.polaroid-frame');
+          frame.addEventListener('click', function () { openLightbox(idx); });
+          frame.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openLightbox(idx);
+            }
+          });
+
+          // Reactions
+          card.querySelectorAll('.react-btn').forEach(function (rBtn) {
+            rBtn.addEventListener('click', function () {
+              const key = rBtn.getAttribute('data-react');
+              handleReaction(item, key, rBtn);
+            });
+          });
+
+          // Delete button (party photos only)
+          const delBtn = card.querySelector('.icon-action.delete');
+          if (delBtn) {
+            delBtn.addEventListener('click', function () {
+              requestDeletePhoto(item);
+            });
+          }
+
+          photoGrid.appendChild(card);
+        });
+      }
+
+      function setActiveTab(tab) {
+        activeTab = tab;
+        tabButtons.forEach(function (btn) {
+          const isMatch = btn.getAttribute('data-tab') === tab;
+          btn.classList.toggle('active', isMatch);
+          btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+      }
+
+      function setActiveTagFilter(tag) {
+        activeTagFilter = tag;
+        filterPills.forEach(function (pill) {
+          pill.classList.toggle('active', pill.getAttribute('data-filter-tag') === tag);
+        });
+      }
+
+      // ===== LIGHTBOX =====
+      function openLightbox(index) {
+        if (!currentFilteredList.length) return;
+        lightboxIndex = Math.max(0, Math.min(index, currentFilteredList.length - 1));
+        renderLightboxContent();
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+        lightboxIndex = -1;
+      }
+
+      function stepLightbox(delta) {
+        if (!currentFilteredList.length) return;
+        lightboxIndex = (lightboxIndex + delta + currentFilteredList.length) % currentFilteredList.length;
+        renderLightboxContent();
+      }
+
+      function renderLightboxContent() {
+        const item = currentFilteredList[lightboxIndex];
+        if (!item) return;
+
+        lbCounter.textContent = (lightboxIndex + 1) + ' / ' + currentFilteredList.length;
+        lbImage.src = item.src;
+        lbImage.alt = item.caption || 'Photo du party';
+        lbCaption.textContent = item.caption || 'Instantané du réveillon ✨';
+        lbMeta.textContent = item.author + ' • ' + item.createdAt + ' • ' + (item.isFamily ? '🎄 Noël 2026' : item.tag);
+        lbDownloadBtn.href = item.src;
+        lbDownloadBtn.setAttribute('download', item.downloadName);
+
+        const showNav = currentFilteredList.length > 1;
+        lbPrevBtn.style.display = showNav ? 'inline-flex' : 'none';
+        lbNextBtn.style.display = showNav ? 'inline-flex' : 'none';
+
+        lbReactions.innerHTML = '';
+        [
+          { key: 'heart', emoji: '❤️' },
+          { key: 'haha', emoji: '😂' },
+          { key: 'fire', emoji: '🔥' }
+        ].forEach(function (r) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'react-btn';
+          btn.innerHTML = r.emoji + ' <span>' + (item.reactions[r.key] || 0) + '</span>';
+          btn.addEventListener('click', function () {
+            handleReaction(item, r.key, btn);
+          });
+          lbReactions.appendChild(btn);
+        });
+      }
+
+      // ===== EVENTS =====
+      driveTopLink.href = Core.DRIVE_PHOTOS_URL;
+      driveCalloutLink.href = Core.DRIVE_PHOTOS_URL;
+      driveFooterLink.href = Core.DRIVE_PHOTOS_URL;
+
+      userChipBtn.addEventListener('click', function () { openIdentityModal(true); });
+      closeIdentityBtn.addEventListener('click', closeIdentityModal);
+      identityModal.addEventListener('click', function (e) {
+        if (e.target === identityModal && currentUser) closeIdentityModal();
+      });
+
+      customGuestForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const val = customGuestInput.value.trim();
+        if (!val) return;
+        customGuestInput.value = '';
+        selectUser(val);
+      });
+
+      confirmCancelBtn.addEventListener('click', closeConfirmModal);
+      confirmOkBtn.addEventListener('click', confirmDeleteNow);
+      confirmModal.addEventListener('click', function (e) {
+        if (e.target === confirmModal) closeConfirmModal();
+      });
+
+      pickPhotosBtn.addEventListener('click', function () {
+        fileInput.click();
+      });
+
+      fileInput.addEventListener('change', function (e) {
+        addFilesToQueue(e.target.files);
+        fileInput.value = '';
+      });
+
+      clearPreviewsBtn.addEventListener('click', clearPendingFiles);
+
+      ['dragenter', 'dragover'].forEach(function (evName) {
+        dropzone.addEventListener(evName, function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          dropzone.classList.add('drag-over');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach(function (evName) {
+        dropzone.addEventListener(evName, function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          dropzone.classList.remove('drag-over');
+        });
+      });
+
+      dropzone.addEventListener('drop', function (e) {
+        if (e.dataTransfer && e.dataTransfer.files) {
+          addFilesToQueue(e.dataTransfer.files);
+        }
+      });
+
+      funnyCaptionBtn.addEventListener('click', function () {
+        const captions = Core.FUNNY_PHOTO_CAPTIONS || [];
+        if (!captions.length) return;
+        let idx = Math.floor(Math.random() * captions.length);
+        if (captions.length > 1 && idx === lastCaptionIndex) {
+          idx = (idx + 1) % captions.length;
+        }
+        lastCaptionIndex = idx;
+        captionInput.value = captions[idx];
+        captionInput.focus();
+      });
+
+      uploadTagSelector.querySelectorAll('.tag-option').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedUploadTag = btn.getAttribute('data-tag');
+          uploadTagSelector.querySelectorAll('.tag-option').forEach(function (b) {
+            b.classList.toggle('selected', b === btn);
+          });
+        });
+      });
+
+      publishBtn.addEventListener('click', publishPendingPhotos);
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setActiveTab(btn.getAttribute('data-tab'));
+          renderWall();
+        });
+      });
+
+      filterPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          setActiveTagFilter(pill.getAttribute('data-filter-tag'));
+          renderWall();
+        });
+      });
+
+      // Lightbox events
+      lbCloseBtn.addEventListener('click', closeLightbox);
+      lbPrevBtn.addEventListener('click', function () { stepLightbox(-1); });
+      lbNextBtn.addEventListener('click', function () { stepLightbox(1); });
+
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox || e.target === lbStage) {
+          closeLightbox();
+        }
+      });
+
+      lightbox.addEventListener('touchstart', function (e) {
+        if (e.changedTouches && e.changedTouches[0]) {
+          touchStartX = e.changedTouches[0].clientX;
+        }
+      }, { passive: true });
+
+      lightbox.addEventListener('touchend', function (e) {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 48) {
+          stepLightbox(dx > 0 ? -1 : 1);
+        }
+      }, { passive: true });
+
+      document.addEventListener('keydown', function (e) {
+        if (lightbox.classList.contains('open')) {
+          if (e.key === 'Escape') closeLightbox();
+          else if (e.key === 'ArrowLeft') stepLightbox(-1);
+          else if (e.key === 'ArrowRight') stepLightbox(1);
+        } else if (confirmModal.classList.contains('open') && e.key === 'Escape') {
+          closeConfirmModal();
+        } else if (identityModal.classList.contains('open') && e.key === 'Escape' && currentUser) {
+          closeIdentityModal();
+        }
+      });
+
+      // ===== INIT =====
+      updateUserUI();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      renderWall();
+
+      if (!currentUser) {
+        openIdentityModal(false);
+      }
+
+      // Optional remote guest sync if configured
+      if (Core.getApiUrl()) {
+        Core.syncPull().then(function (merged) {
+          if (merged) {
+            appState = merged;
+            if (identityModal.classList.contains('open')) {
+              renderGuestList();
+            }
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

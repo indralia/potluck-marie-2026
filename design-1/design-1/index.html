@@ -1,0 +1,3709 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Potluck du 31 décembre 2026 — Chez Marie-Ève &amp; Jason 🎄</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-parchment: #FAF5EC;
+      --bg-paper: #FFFDF9;
+      --bg-paper-warm: #F5ECDC;
+      --pine: #1B4332;
+      --pine-deep: #122E22;
+      --pine-soft: #2D6A4F;
+      --pine-tint: #E9F3EC;
+      --cranberry: #A4161A;
+      --cranberry-hover: #871115;
+      --cranberry-tint: #FDECEC;
+      --gold: #C9975B;
+      --gold-light: #EBD5B3;
+      --gold-tint: #FDF4E3;
+      --amber-border: #D99B43;
+      --cocoa: #2B2118;
+      --cocoa-muted: #5F5043;
+      --cocoa-soft: #857464;
+      --border-warm: #E5D9C5;
+      --shadow-sm: 0 2px 8px rgba(43, 33, 24, 0.06);
+      --shadow-md: 0 8px 24px rgba(43, 33, 24, 0.10);
+      --shadow-lg: 0 18px 44px rgba(27, 67, 50, 0.18);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--cocoa);
+      background-color: var(--bg-parchment);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(201, 151, 91, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 88% 22%, rgba(27, 67, 50, 0.07) 0%, transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(164, 22, 26, 0.05) 0%, transparent 45%);
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle paper texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.25;
+      background-image: radial-gradient(rgba(43, 33, 24, 0.08) 0.6px, transparent 0.6px);
+      background-size: 18px 18px;
+    }
+
+    /* Gentle Snowflakes Canvas */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.7;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #snow-canvas { display: none; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Focus styles */
+    :focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    /* Top Utility Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 245, 236, 0.93);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-warm);
+      box-shadow: 0 2px 12px rgba(43, 33, 24, 0.05);
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+
+    .topbar-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--cocoa-muted);
+      background: var(--bg-paper);
+      border: 1px solid var(--border-warm);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--gold);
+      color: var(--pine);
+      background: #FFF;
+      transform: translateY(-1px);
+    }
+
+    .nav-pill.active {
+      background: var(--pine);
+      color: #FFFDF9;
+      border-color: var(--pine);
+      box-shadow: 0 2px 8px rgba(27, 67, 50, 0.25);
+    }
+
+    .nav-pill.portal-link {
+      background: transparent;
+      border-color: transparent;
+      color: var(--pine);
+      padding-left: 6px;
+    }
+
+    .nav-pill.portal-link:hover {
+      background: var(--pine-tint);
+      border-color: transparent;
+    }
+
+    .design-switcher {
+      display: inline-flex;
+      background: var(--bg-paper-warm);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border-warm);
+      gap: 2px;
+    }
+
+    .design-switcher .nav-pill {
+      border: none;
+      background: transparent;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+    }
+
+    .design-switcher .nav-pill.active {
+      background: var(--pine);
+      color: #FFFDF9;
+    }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 6px 4px 12px;
+      border-radius: 999px;
+      background: var(--pine-tint);
+      border: 1px solid rgba(27, 67, 50, 0.2);
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--pine-deep);
+    }
+
+    .user-switch-btn {
+      background: #FFFDF9;
+      border: 1px solid rgba(27, 67, 50, 0.2);
+      color: var(--pine);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+
+    .user-switch-btn:hover {
+      background: var(--pine);
+      color: #FFFDF9;
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #B8ABA0;
+      display: inline-block;
+    }
+
+    .sync-dot.live {
+      background: #16A34A;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22);
+    }
+
+    /* Main Container */
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 16px 72px;
+    }
+
+    /* Hero Holiday Postcard */
+    .postcard-wrap {
+      background: var(--bg-paper);
+      padding: 12px;
+      border-radius: 28px;
+      border: 1px solid var(--border-warm);
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 26px;
+      position: relative;
+    }
+
+    .postcard-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border-radius: 23px;
+      border: 1px dashed rgba(201, 151, 91, 0.48);
+      pointer-events: none;
+    }
+
+    .hero {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      min-height: 390px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 32px 32px 28px;
+      background-color: var(--pine-deep);
+      color: #FFFDF9;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('../assets/photos/sapin.jpg');
+      background-size: cover;
+      background-position: center 30%;
+      transform: scale(1.02);
+      filter: saturate(1.06);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(18, 46, 34, 0.45) 0%, rgba(27, 43, 34, 0.62) 45%, rgba(28, 20, 14, 0.90) 100%),
+        radial-gradient(circle at 80% 18%, rgba(201, 151, 91, 0.26) 0%, transparent 50%);
+    }
+
+    .postcard-stamp {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      z-index: 2;
+      background: rgba(255, 253, 249, 0.94);
+      color: var(--pine-deep);
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 2px dashed var(--gold);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+      transform: rotate(3.5deg);
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .postcard-stamp .stamp-top {
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cranberry);
+    }
+
+    .postcard-stamp .stamp-main {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--pine);
+    }
+
+    .postcard-stamp .stamp-sub {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--cocoa-muted);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 253, 249, 0.16);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(235, 213, 179, 0.45);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #FDECC8;
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 4.3vw, 3.15rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin: 0 0 10px;
+      color: #FFFDF9;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.42);
+      letter-spacing: -0.015em;
+    }
+
+    .hero h1 span.accent-gold {
+      color: #F4D19B;
+      font-style: italic;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.98rem, 1.8vw, 1.12rem);
+      color: #F7EFE2;
+      margin: 0 0 10px;
+      max-width: 660px;
+      font-weight: 600;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-motto {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.94rem;
+      color: #F2D7A8;
+      margin: 0 0 20px;
+      opacity: 0.96;
+    }
+
+    .hero-bottom-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: 2px solid transparent;
+      text-decoration: none;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-cranberry {
+      background: var(--cranberry);
+      color: #FFFDF9;
+      box-shadow: 0 6px 18px rgba(164, 22, 26, 0.35);
+    }
+
+    .btn-cranberry:hover {
+      background: var(--cranberry-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(164, 22, 26, 0.42);
+    }
+
+    .btn-pine {
+      background: var(--pine);
+      color: #FFFDF9;
+      box-shadow: 0 5px 15px rgba(27, 67, 50, 0.25);
+    }
+
+    .btn-pine:hover {
+      background: var(--pine-deep);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: var(--gold-tint);
+      color: var(--cocoa);
+      border-color: var(--gold);
+    }
+
+    .btn-gold:hover {
+      background: #F7E5C4;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost-light {
+      background: rgba(255, 253, 249, 0.14);
+      color: #FFFDF9;
+      border-color: rgba(255, 253, 249, 0.38);
+      backdrop-filter: blur(6px);
+    }
+
+    .btn-ghost-light:hover {
+      background: rgba(255, 253, 249, 0.24);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--bg-paper);
+      color: var(--cocoa);
+      border-color: var(--border-warm);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--pine);
+      color: var(--pine);
+      background: var(--pine-tint);
+    }
+
+    .btn-sm {
+      padding: 6px 13px;
+      font-size: 0.82rem;
+    }
+
+    .btn-danger-outline {
+      background: var(--bg-paper);
+      color: var(--cranberry);
+      border-color: rgba(164, 22, 26, 0.3);
+    }
+
+    .btn-danger-outline:hover {
+      background: var(--cranberry-tint);
+      border-color: var(--cranberry);
+    }
+
+    /* Countdown Widget */
+    .countdown-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(18, 46, 34, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(201, 151, 91, 0.45);
+      padding: 8px 14px;
+      border-radius: 16px;
+    }
+
+    .countdown-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #F4D19B;
+      max-width: 78px;
+      line-height: 1.2;
+    }
+
+    .countdown-units {
+      display: flex;
+      gap: 6px;
+    }
+
+    .cd-unit {
+      background: rgba(255, 253, 249, 0.12);
+      border: 1px solid rgba(255, 253, 249, 0.16);
+      border-radius: 10px;
+      padding: 4px 8px;
+      min-width: 44px;
+      text-align: center;
+    }
+
+    .cd-num {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #FFFDF9;
+      line-height: 1.1;
+    }
+
+    .cd-lbl {
+      display: block;
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      color: #EBD5B3;
+      font-weight: 700;
+    }
+
+    /* Section Headers */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      font-weight: 800;
+      color: var(--pine-deep);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-sub {
+      margin: 4px 0 0;
+      font-size: 0.92rem;
+      color: var(--cocoa-muted);
+    }
+
+    /* Allergy & James Safety Kitchen Label Card */
+    .allergy-zone {
+      background: linear-gradient(135deg, #FFFBF0 0%, #FDF3DF 100%);
+      border: 2px solid var(--amber-border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(201, 151, 91, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .allergy-zone::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border-radius: 18px;
+      border: 1.5px dashed rgba(217, 155, 67, 0.45);
+      pointer-events: none;
+    }
+
+    .allergy-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .allergy-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .shield-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--pine);
+      color: #FFFDF9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(27, 67, 50, 0.25);
+    }
+
+    .allergy-title-wrap h2 {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 800;
+      margin: 0;
+      color: var(--cocoa);
+    }
+
+    .allergy-title-wrap p {
+      margin: 2px 0 0;
+      font-size: 0.88rem;
+      color: var(--cocoa-muted);
+      font-weight: 600;
+    }
+
+    .allergy-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* James Safe Toggle Switch */
+    .james-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      background: #FFFDF9;
+      border: 2px solid var(--pine);
+      border-radius: 999px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--pine-deep);
+      transition: all 0.2s ease;
+    }
+
+    .james-toggle.active {
+      background: var(--pine);
+      color: #FFFDF9;
+      box-shadow: 0 4px 14px rgba(27, 67, 50, 0.3);
+    }
+
+    .james-toggle input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .toggle-track {
+      width: 38px;
+      height: 22px;
+      border-radius: 999px;
+      background: #D5C8B5;
+      position: relative;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .toggle-track::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #FFFDF9;
+      transition: transform 0.2s ease;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    .james-toggle.active .toggle-track {
+      background: #52B788;
+    }
+
+    .james-toggle.active .toggle-track::after {
+      transform: translateX(16px);
+    }
+
+    .allergy-cards {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .allergy-card {
+      background: var(--bg-paper);
+      border: 1.5px solid #E5CE9F;
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .allergy-card.is-james {
+      border-left: 5px solid var(--cranberry);
+    }
+
+    .allergy-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .allergy-person {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--cocoa);
+    }
+
+    .severity-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--cranberry-tint);
+      color: var(--cranberry);
+      border: 1px solid rgba(164, 22, 26, 0.22);
+      white-space: nowrap;
+    }
+
+    .allergen-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .allergen-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #FEF2E4;
+      color: #8A3B08;
+      border: 1px solid #F0C48D;
+    }
+
+    .allergy-note {
+      font-size: 0.84rem;
+      color: var(--cocoa-muted);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .allergy-card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    /* Diagnosis & Stats Strip */
+    .dashboard-strip {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .diagnosis-card {
+      background: var(--pine);
+      color: #FFFDF9;
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .diagnosis-card::after {
+      content: '🎄';
+      position: absolute;
+      right: 14px;
+      bottom: -8px;
+      font-size: 4.5rem;
+      opacity: 0.10;
+      pointer-events: none;
+    }
+
+    .diagnosis-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #F4D19B;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .diagnosis-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .diagnosis-list li {
+      background: rgba(255, 253, 249, 0.10);
+      border: 1px solid rgba(255, 253, 249, 0.14);
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-tile {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .stat-tile.safe-tile {
+      background: var(--pine-tint);
+      border-color: rgba(27, 67, 50, 0.24);
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--pine);
+      line-height: 1;
+    }
+
+    .stat-lbl {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--cocoa-muted);
+      line-height: 1.25;
+    }
+
+    /* Filter Toolbar */
+    .filter-panel {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .filter-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 260px;
+      max-width: 440px;
+    }
+
+    .search-box span {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 40px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-warm);
+      background: var(--bg-parchment);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--cocoa);
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--pine);
+      background: #FFF;
+    }
+
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-warm);
+      background: var(--bg-parchment);
+      color: var(--cocoa);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .cat-pill:hover {
+      border-color: var(--gold);
+      background: #FFFDF9;
+    }
+
+    .cat-pill.active {
+      background: var(--pine);
+      color: #FFFDF9;
+      border-color: var(--pine);
+      box-shadow: 0 3px 10px rgba(27, 67, 50, 0.22);
+    }
+
+    .cat-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(43, 33, 24, 0.09);
+      color: inherit;
+    }
+
+    .cat-pill.active .cat-count {
+      background: rgba(255, 253, 249, 0.24);
+    }
+
+    .active-filter-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: var(--pine-tint);
+      color: var(--pine-deep);
+      font-size: 0.86rem;
+      font-weight: 700;
+      border: 1px solid rgba(27, 67, 50, 0.2);
+    }
+
+    /* Pinned Recipe Cards Grid */
+    .dishes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 26px 22px;
+      margin-bottom: 52px;
+    }
+
+    .recipe-card {
+      position: relative;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-warm);
+      border-radius: 18px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      margin-top: 8px;
+    }
+
+    .recipe-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 32px rgba(43, 33, 24, 0.14);
+    }
+
+    /* Decorative Masking Tape */
+    .recipe-tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      width: 92px;
+      height: 22px;
+      background: rgba(235, 213, 179, 0.78);
+      border-left: 1px dashed rgba(201, 151, 91, 0.55);
+      border-right: 1px dashed rgba(201, 151, 91, 0.55);
+      box-shadow: 0 2px 5px rgba(43, 33, 24, 0.10);
+      transform: translateX(-50%) rotate(-2.2deg);
+      z-index: 3;
+      pointer-events: none;
+      backdrop-filter: blur(2px);
+    }
+
+    .recipe-card:nth-child(even) .recipe-tape {
+      transform: translateX(-50%) rotate(2.4deg);
+      background: rgba(215, 232, 220, 0.78);
+      border-color: rgba(27, 67, 50, 0.25);
+    }
+
+    .recipe-card:nth-child(3n) .recipe-tape {
+      transform: translateX(-50%) rotate(-1.3deg);
+      background: rgba(246, 215, 215, 0.75);
+      border-color: rgba(164, 22, 26, 0.22);
+    }
+
+    .recipe-media {
+      position: relative;
+      height: 175px;
+      border-radius: 17px 17px 0 0;
+      overflow: hidden;
+      background: var(--bg-paper-warm);
+    }
+
+    .recipe-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+      transition: transform 0.35s ease;
+    }
+
+    .recipe-card:hover .recipe-media img {
+      transform: scale(1.04);
+    }
+
+    .preset-visual {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+      color: #FFFDF9;
+      position: relative;
+    }
+
+    .preset-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+      background-size: 16px 16px;
+      opacity: 0.55;
+    }
+
+    .preset-emojis {
+      position: relative;
+      font-size: 2.8rem;
+      line-height: 1.1;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.24));
+      margin-bottom: 8px;
+    }
+
+    .preset-caption {
+      position: relative;
+      background: rgba(18, 18, 18, 0.34);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .recipe-cat-ribbon {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      background: rgba(255, 253, 249, 0.94);
+      color: var(--pine-deep);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+    }
+
+    .recipe-mine-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      background: var(--gold);
+      color: #FFFDF9;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .recipe-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .safety-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 0.79rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .safety-banner.safe {
+      background: var(--pine-tint);
+      color: var(--pine-deep);
+      border: 1px solid rgba(27, 67, 50, 0.2);
+    }
+
+    .safety-banner.alert {
+      background: var(--cranberry-tint);
+      color: var(--cranberry);
+      border: 1px solid rgba(164, 22, 26, 0.28);
+    }
+
+    .recipe-title {
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--cocoa);
+      margin: 0;
+      line-height: 1.22;
+    }
+
+    .recipe-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      font-size: 0.83rem;
+      color: var(--cocoa-muted);
+      font-weight: 700;
+    }
+
+    .author-name {
+      color: var(--pine);
+      font-weight: 800;
+    }
+
+    .rsvp-badge {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-paper-warm);
+      color: var(--cocoa);
+      border: 1px solid var(--border-warm);
+    }
+
+    .recipe-note {
+      background: #FAF6EE;
+      border-left: 3px solid var(--gold);
+      border-radius: 0 10px 10px 0;
+      padding: 9px 12px;
+      font-size: 0.87rem;
+      font-style: italic;
+      color: var(--cocoa);
+      margin: 0;
+    }
+
+    .recipe-allergens {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .recipe-allergen-pill {
+      font-size: 0.73rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #FFF2E0;
+      color: #8F430C;
+      border: 1px solid #EBC494;
+    }
+
+    .recipe-allergen-pill.none {
+      background: #F4F1EA;
+      color: var(--cocoa-soft);
+      border-color: var(--border-warm);
+      font-weight: 700;
+    }
+
+    .recipe-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-warm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .reactions-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .react-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-warm);
+      background: var(--bg-parchment);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--cocoa);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .react-btn:hover {
+      border-color: var(--gold);
+      background: #FFF;
+      transform: translateY(-1px);
+    }
+
+    .react-btn.reacted {
+      background: var(--gold-tint);
+      border-color: var(--gold);
+      color: var(--pine-deep);
+    }
+
+    .react-btn.pop {
+      animation: reactPop 0.32s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+
+    @keyframes reactPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.22); }
+      100% { transform: scale(1); }
+    }
+
+    .card-actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-updated {
+      font-size: 0.72rem;
+      color: var(--cocoa-soft);
+      font-weight: 600;
+    }
+
+    .card-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--bg-paper);
+      border: 2px dashed var(--border-warm);
+      border-radius: var(--radius-lg);
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .empty-state .empty-emoji {
+      font-size: 2.8rem;
+      margin-bottom: 8px;
+    }
+
+    .empty-state h3 {
+      font-family: var(--font-display);
+      margin: 0 0 6px;
+      color: var(--pine);
+    }
+
+    .empty-state p {
+      color: var(--cocoa-muted);
+      margin: 0 0 16px;
+    }
+
+    /* Polaroids Souvenirs Section */
+    .polaroid-section {
+      background: linear-gradient(180deg, rgba(27, 67, 50, 0.05) 0%, rgba(201, 151, 91, 0.09) 100%);
+      border: 1px solid var(--border-warm);
+      border-radius: 28px;
+      padding: 28px 24px 32px;
+      margin-bottom: 36px;
+      position: relative;
+    }
+
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 24px 20px;
+      margin-top: 18px;
+    }
+
+    .polaroid-card {
+      background: #FFFDF9;
+      padding: 11px 11px 16px;
+      border-radius: 6px;
+      box-shadow: 0 8px 22px rgba(43, 33, 24, 0.14);
+      border: 1px solid rgba(43, 33, 24, 0.08);
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+      position: relative;
+      text-align: left;
+      font-family: inherit;
+    }
+
+    .polaroid-card:nth-child(odd) { transform: rotate(-1.8deg); }
+    .polaroid-card:nth-child(even) { transform: rotate(1.7deg); }
+    .polaroid-card:nth-child(3n) { transform: rotate(-0.9deg); }
+
+    .polaroid-card:hover {
+      transform: rotate(0deg) translateY(-6px) scale(1.02);
+      box-shadow: 0 16px 32px rgba(43, 33, 24, 0.20);
+      z-index: 4;
+    }
+
+    .polaroid-pin {
+      position: absolute;
+      top: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #E04B4F, var(--cranberry));
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.32);
+      z-index: 2;
+    }
+
+    .polaroid-card:nth-child(even) .polaroid-pin {
+      background: radial-gradient(circle at 35% 35%, #3A8C66, var(--pine));
+    }
+
+    .polaroid-img-wrap {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-radius: 3px;
+      background: #E9E0D0;
+      margin-bottom: 10px;
+    }
+
+    .polaroid-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .polaroid-caption {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.86rem;
+      color: var(--cocoa);
+      line-height: 1.35;
+      text-align: center;
+      margin: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      color: var(--cocoa-muted);
+      font-size: 0.86rem;
+      padding: 12px 16px 24px;
+      border-top: 1px dashed var(--border-warm);
+    }
+
+    .site-footer strong {
+      color: var(--pine);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(27, 22, 17, 0.62);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.18s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-warm);
+      border-radius: 24px;
+      width: 100%;
+      max-width: 600px;
+      max-height: calc(100vh - 32px);
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(18, 16, 12, 0.35);
+      animation: modalUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+
+    .modal.modal-sm {
+      max-width: 440px;
+    }
+
+    @keyframes modalUp {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      padding: 20px 24px 14px;
+      border-bottom: 1px solid var(--border-warm);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      background: var(--bg-paper);
+      z-index: 5;
+      border-radius: 24px 24px 0 0;
+    }
+
+    .modal-header h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin: 0;
+      color: var(--pine-deep);
+    }
+
+    .modal-header p {
+      margin: 3px 0 0;
+      font-size: 0.87rem;
+      color: var(--cocoa-muted);
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-warm);
+      background: var(--bg-parchment);
+      color: var(--cocoa);
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+
+    .modal-close:hover {
+      background: var(--cranberry-tint);
+      color: var(--cranberry);
+      border-color: var(--cranberry);
+    }
+
+    .modal-body {
+      padding: 20px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-warm);
+    }
+
+    /* Guest Picker Grid */
+    .guest-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 8px;
+      max-height: 270px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+
+    .guest-chip {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border-warm);
+      background: var(--bg-parchment);
+      color: var(--cocoa);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .guest-chip:hover {
+      border-color: var(--pine);
+      background: var(--pine-tint);
+      color: var(--pine-deep);
+      transform: translateY(-1px);
+    }
+
+    .guest-chip.selected {
+      background: var(--pine);
+      color: #FFFDF9;
+      border-color: var(--pine);
+    }
+
+    .new-guest-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .new-guest-row input {
+      flex: 1 1 200px;
+    }
+
+    /* Form Controls */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--pine-deep);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .input, select.input, textarea.input {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-warm);
+      background: #FFF;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--cocoa);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .input:focus {
+      outline: none;
+      border-color: var(--pine);
+      box-shadow: 0 0 0 3px rgba(27, 67, 50, 0.12);
+    }
+
+    textarea.input {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .title-with-idea {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .title-with-idea input {
+      flex: 1;
+    }
+
+    /* Allergen Checkboxes */
+    .allergen-check-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .alg-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-warm);
+      background: var(--bg-parchment);
+      font-size: 0.81rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+
+    .alg-toggle input {
+      display: none;
+    }
+
+    .alg-toggle.checked {
+      background: var(--cranberry-tint);
+      border-color: var(--cranberry);
+      color: var(--cranberry);
+    }
+
+    .custom-alg-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .custom-alg-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .custom-alg-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--cranberry-tint);
+      color: var(--cranberry);
+      border: 1px solid rgba(164, 22, 26, 0.3);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .custom-alg-pill button {
+      border: none;
+      background: none;
+      color: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 0.9rem;
+    }
+
+    /* Photo / Preset Picker */
+    .photo-tabs {
+      display: inline-flex;
+      background: var(--bg-paper-warm);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border-warm);
+      gap: 4px;
+      align-self: flex-start;
+    }
+
+    .photo-tab-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 13px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--cocoa-muted);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .photo-tab-btn.active {
+      background: var(--pine);
+      color: #FFFDF9;
+    }
+
+    .preset-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+      gap: 8px;
+    }
+
+    .preset-option {
+      border: 2.5px solid transparent;
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      color: #FFFDF9;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      font-family: inherit;
+      position: relative;
+    }
+
+    .preset-option:hover {
+      transform: translateY(-2px);
+    }
+
+    .preset-option.selected {
+      border-color: var(--cocoa);
+      box-shadow: 0 0 0 3px var(--gold);
+    }
+
+    .preset-option .po-emoji {
+      display: block;
+      font-size: 1.45rem;
+      margin-bottom: 4px;
+    }
+
+    .preset-option .po-lbl {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      line-height: 1.2;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .upload-box {
+      border: 2px dashed var(--gold);
+      border-radius: 14px;
+      padding: 16px;
+      background: var(--bg-parchment);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .upload-preview {
+      max-width: 100%;
+      max-height: 190px;
+      border-radius: 12px;
+      object-fit: cover;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-james-preview {
+      padding: 9px 13px;
+      border-radius: 12px;
+      font-size: 0.83rem;
+      font-weight: 800;
+    }
+
+    /* Lightbox */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(15, 12, 10, 0.90);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 920px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .lightbox-frame {
+      background: #FFFDF9;
+      padding: 12px 12px 18px;
+      border-radius: 10px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      max-width: 100%;
+    }
+
+    .lightbox-frame img {
+      display: block;
+      max-width: min(86vw, 820px);
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+
+    .lightbox-caption {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--cocoa);
+      text-align: center;
+      margin: 12px 6px 0;
+    }
+
+    .lightbox-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lb-btn {
+      background: rgba(255, 253, 249, 0.16);
+      color: #FFFDF9;
+      border: 1px solid rgba(255, 253, 249, 0.35);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+
+    .lb-btn:hover {
+      background: rgba(255, 253, 249, 0.28);
+    }
+
+    /* Settings Info Box */
+    .settings-box {
+      background: var(--bg-parchment);
+      border: 1px solid var(--border-warm);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .settings-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    /* Toast */
+    .toast-stack {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 140;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--pine-deep);
+      color: #FFFDF9;
+      border: 1px solid rgba(201, 151, 91, 0.55);
+      padding: 11px 18px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+      animation: toastIn 0.24s ease;
+      max-width: 340px;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 900px) {
+      .dashboard-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .topbar-inner {
+        padding: 8px 12px;
+        gap: 6px;
+      }
+
+      .hero {
+        min-height: 360px;
+        padding: 88px 18px 22px;
+      }
+
+      .postcard-wrap {
+        padding: 8px;
+        border-radius: 22px;
+      }
+
+      .postcard-stamp {
+        top: 12px;
+        right: 12px;
+        padding: 6px 9px;
+      }
+
+      .countdown-box {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .hero-actions {
+        width: 100%;
+      }
+
+      .hero-actions .btn {
+        flex: 1 1 auto;
+      }
+
+      .allergy-zone {
+        padding: 16px 14px;
+      }
+
+      .allergy-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .dishes-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .title-with-idea {
+        flex-direction: column;
+      }
+
+      .polaroid-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px 12px;
+      }
+
+      .polaroid-section {
+        padding: 20px 14px 24px;
+      }
+
+      .modal-header, .modal-body {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .toast-stack {
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Compact Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-group">
+        <a href="../index.html" class="nav-pill portal-link" title="Retour au portail des thèmes">← Portail</a>
+        <nav class="design-switcher" aria-label="Changer de style visuel">
+          <a href="../design-1/index.html" class="nav-pill active" aria-current="page">1 · Chalet 🎄</a>
+          <a href="../design-2/index.html" class="nav-pill">2 · Gala Minuit 🥂</a>
+          <a href="../design-3/index.html" class="nav-pill">3 · Le Frigo 🧲</a>
+          <a href="../album/index.html" class="nav-pill">📸 Album</a>
+        </nav>
+      </div>
+
+      <div class="topbar-group">
+        <div class="user-pill" id="currentUserPill">
+          <span id="currentUserLabel">👤 Invité(e)</span>
+          <button type="button" class="user-switch-btn" id="btnSwitchUser">Changer</button>
+        </div>
+
+        <a id="topSheetLink" href="#" target="_blank" rel="noopener" class="nav-pill" title="Ouvrir le Google Sheet">
+          📊 Sheet
+        </a>
+        <button type="button" class="nav-pill" id="btnOpenSettings" title="Synchronisation Google Sheets et paramètres">
+          <span class="sync-dot" id="topSyncDot"></span> Sync
+        </button>
+        <button type="button" class="nav-pill" id="btnTopCsv" title="Télécharger la liste en CSV">
+          📥 CSV
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Postcard Banner -->
+    <section class="postcard-wrap" aria-label="Invitation au Potluck">
+      <div class="hero">
+        <div class="hero-bg" role="img" aria-label="La famille au Royaume du Père Noël devant le sapin"></div>
+        <div class="hero-overlay"></div>
+
+        <div class="postcard-stamp" aria-hidden="true">
+          <div class="stamp-top">Shannon, QC</div>
+          <div class="stamp-main">31 DÉC.</div>
+          <div class="stamp-sub">2026 → 2027</div>
+        </div>
+
+        <div class="hero-content">
+          <div class="hero-kicker">🎄 Carnet des Fêtes • Chez Marie-Ève &amp; Jason</div>
+          <h1>Potluck du 31 décembre 2026 <span class="accent-gold">— Chez Marie-Ève &amp; Jason</span></h1>
+          <p class="hero-subtitle" id="heroSubtitle">
+            Pour fêter la fin de 2026 et le début de 2027 (promis Marie-Ève, on ne recommence pas « le début de 2026 » 😂!)
+          </p>
+          <p class="hero-motto" id="heroMotto">
+            « Si vous oubliez ce n’est pas grave, c’est rare qu’il en manque 😂! » — Marie-Ève
+          </p>
+
+          <div class="hero-bottom-row">
+            <div class="hero-actions">
+              <button type="button" class="btn btn-cranberry" id="btnHeroAddDish">🍲 J’apporte un plat!</button>
+              <a href="#zone-allergies" class="btn btn-ghost-light">🛡️ Zone Sécurité James</a>
+            </div>
+
+            <div class="countdown-box" aria-live="polite" title="Décompte vers 2027">
+              <span class="countdown-label" id="countdownTitle">Avant 2027 🎉</span>
+              <div class="countdown-units" id="countdownUnits">
+                <div class="cd-unit"><span class="cd-num" id="cdDays">0</span><span class="cd-lbl">jrs</span></div>
+                <div class="cd-unit"><span class="cd-num" id="cdHours">0</span><span class="cd-lbl">hrs</span></div>
+                <div class="cd-unit"><span class="cd-num" id="cdMins">0</span><span class="cd-lbl">min</span></div>
+                <div class="cd-unit"><span class="cd-num" id="cdSecs">0</span><span class="cd-lbl">sec</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Allergies & James Safety Zone -->
+    <section class="allergy-zone" id="zone-allergies" aria-labelledby="allergyHeading">
+      <div class="allergy-top">
+        <div class="allergy-title-wrap">
+          <div class="shield-badge" aria-hidden="true">🛡️</div>
+          <div>
+            <h2 id="allergyHeading">Allergies &amp; Zone Sécurité James</h2>
+            <p>Un petit coup d’œil avant de cuisiner pour que tout le monde se régale en toute sécurité!</p>
+          </div>
+        </div>
+
+        <div class="allergy-controls">
+          <label class="james-toggle" id="jamesToggleLabel">
+            <input type="checkbox" id="toggleSafeJames" />
+            <span class="toggle-track" aria-hidden="true"></span>
+            <span>🛡️ Plats sûrs pour James</span>
+          </label>
+          <button type="button" class="btn btn-gold btn-sm" id="btnAddAllergy">+ Ajouter une allergie</button>
+        </div>
+      </div>
+
+      <div class="allergy-cards" id="allergyCardsContainer"></div>
+    </section>
+
+    <!-- Buffet Diagnosis & Quick Stats -->
+    <section class="dashboard-strip" aria-label="État du buffet">
+      <div class="diagnosis-card">
+        <div class="diagnosis-kicker">🩺 Diagnostic officiel du buffet</div>
+        <ul class="diagnosis-list" id="diagnosisList"></ul>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-tile">
+          <span class="stat-num" id="statDishes">0</span>
+          <span class="stat-lbl">Plats inscrits 🍲</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-num" id="statGuests">0</span>
+          <span class="stat-lbl">Participants actifs 🎉</span>
+        </div>
+        <div class="stat-tile safe-tile">
+          <span class="stat-num" id="statSafeJames">0</span>
+          <span class="stat-lbl">Sûrs pour James 🛡️</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dishes Section -->
+    <section id="buffet-section" aria-labelledby="buffetHeading">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="buffetHeading">📖 Nos fiches de plats épinglées</h2>
+          <p class="section-sub">Clique sur un plat pour réagir, ajouter le tien ou ajuster les détails.</p>
+        </div>
+        <button type="button" class="btn btn-pine" id="btnAddDishMain">+ Ajouter un plat</button>
+      </div>
+
+      <div class="filter-panel">
+        <div class="filter-top-row">
+          <div class="search-box">
+            <span aria-hidden="true">🔍</span>
+            <input type="search" id="searchInput" placeholder="Chercher un plat, un cousin, un allergène..." aria-label="Rechercher un plat" />
+          </div>
+          <div style="font-size:0.84rem;font-weight:700;color:var(--cocoa-muted);" id="resultsCountLabel"></div>
+        </div>
+
+        <div class="category-pills" id="categoryPills" role="tablist" aria-label="Filtrer par catégorie"></div>
+
+        <div class="active-filter-banner" id="jamesFilterNotice" style="display:none;">
+          <span>🛡️ Filtre actif : affichage uniquement des plats <strong>sécuritaires pour James</strong>.</span>
+          <button type="button" class="btn btn-outline btn-sm" id="btnClearJamesFilter">Tout afficher</button>
+        </div>
+      </div>
+
+      <div class="dishes-grid" id="dishesGrid"></div>
+    </section>
+
+    <!-- Polaroids Gallery -->
+    <section class="polaroid-section" aria-labelledby="polaroidHeading">
+      <div class="section-head" style="margin-bottom:4px;">
+        <div>
+          <h2 class="section-title" id="polaroidHeading">📸 Souvenirs de Noël 2026</h2>
+          <p class="section-sub">Clique sur un Polaroid pour l’agrandir — la belle gang prête pour le 31!</p>
+        </div>
+      </div>
+      <div class="polaroid-grid" id="polaroidGrid"></div>
+    </section>
+
+    <footer class="site-footer">
+      Fait avec chaleur et un brin de folie pour la soirée du <strong>31 décembre 2026 chez Marie-Ève &amp; Jason</strong> 🎄🥂<br />
+      Aucune inscription compliquée — sauvegarde automatique sur ton appareil &amp; pont Google Sheets prêt à l’emploi.
+    </footer>
+  </main>
+
+  <!-- MODAL 1: Welcome / Who Are You -->
+  <div class="modal-backdrop" id="modalWelcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 id="welcomeTitle">Allô! Qui es-tu? 🎄</h3>
+          <p>Zéro mot de passe! Clique sur ton nom ou ajoute-toi en un clic pour participer au Potluck.</p>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseWelcome" aria-label="Fermer">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="guestFilterInput">Choisis ton nom dans la famille &amp; les amis :</label>
+          <input type="search" id="guestFilterInput" class="input" placeholder="🔎 Filtrer un prénom..." />
+        </div>
+        <div class="guest-grid" id="guestPickerGrid"></div>
+
+        <div style="border-top:1px dashed var(--border-warm);padding-top:14px;">
+          <div class="field">
+            <label for="newGuestInput">Ton nom n’est pas encore là? Ajoute-toi ici :</label>
+            <div class="new-guest-row">
+              <input type="text" id="newGuestInput" class="input" placeholder="Ex. Oncle Mario, Sophie..." maxlength="50" />
+              <button type="button" class="btn btn-cranberry btn-sm" id="btnAddNewGuest">C’est moi! 🎉</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Add / Edit Dish -->
+  <div class="modal-backdrop" id="modalDish" role="dialog" aria-modal="true" aria-labelledby="dishModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 id="dishModalTitle">🍲 J’apporte un plat!</h3>
+          <p>Décris ta création culinaire (ou ton achat secret au IGA, on ne juge pas 🤫).</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modalDish" aria-label="Fermer">&times;</button>
+      </div>
+      <form class="modal-body" id="dishForm">
+        <input type="hidden" id="dishId" />
+
+        <div class="form-row">
+          <div class="field">
+            <label for="dishAuthor">Qui apporte ce plat?</label>
+            <input type="text" id="dishAuthor" class="input" list="guestsDatalist" required placeholder="Ton nom" />
+            <datalist id="guestsDatalist"></datalist>
+          </div>
+          <div class="field">
+            <label for="dishRsvp">Ta présence (RSVP)</label>
+            <select id="dishRsvp" class="input"></select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="dishTitle">
+            <span>Nom du plat *</span>
+            <span style="font-weight:600;color:var(--cocoa-soft);font-size:0.78rem;">En panne d’inspiration?</span>
+          </label>
+          <div class="title-with-idea">
+            <input type="text" id="dishTitle" class="input" required placeholder="Ex. Tourtière du Lac, Trempette chaude..." />
+            <button type="button" class="btn btn-gold btn-sm" id="btnFunnyIdea" style="white-space:nowrap;">🎲 Idée comique</button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="dishCategory">Catégorie</label>
+            <select id="dishCategory" class="input"></select>
+          </div>
+          <div class="field">
+            <label for="dishServings">Portions estimées</label>
+            <input type="text" id="dishServings" class="input" placeholder="Ex. 8-10 personnes, 24 bouchées..." />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Image ou vignette humoristique</label>
+          <div class="photo-tabs" role="tablist">
+            <button type="button" class="photo-tab-btn active" id="tabPreset" data-photo-tab="preset">🎨 Vignette comique</button>
+            <button type="button" class="photo-tab-btn" id="tabUpload" data-photo-tab="upload">📸 Ma vraie photo</button>
+          </div>
+
+          <div id="panelPreset">
+            <div class="preset-picker-grid" id="presetPickerGrid"></div>
+          </div>
+
+          <div id="panelUpload" style="display:none;">
+            <div class="upload-box">
+              <img id="uploadPreviewImg" class="upload-preview" alt="Aperçu de la photo" style="display:none;" />
+              <div style="font-size:0.84rem;color:var(--cocoa-muted);font-weight:700;" id="uploadHintText">
+                Choisis une photo de ton plat (elle est compressée automatiquement pour rester super rapide!)
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+                <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                  📷 Choisir une photo
+                  <input type="file" id="dishPhotoFile" accept="image/*" style="display:none;" />
+                </label>
+                <button type="button" class="btn btn-danger-outline btn-sm" id="btnClearPhoto" style="display:none;">Retirer</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Allergènes présents dans ce plat (coche si applicable)</label>
+          <div class="allergen-check-grid" id="dishAllergenChecks"></div>
+          <div class="custom-alg-row">
+            <input type="text" id="dishCustomAlgInput" class="input" placeholder="Autre allergène? Ex. Kiwi, Coriandre..." />
+            <button type="button" class="btn btn-outline btn-sm" id="btnAddDishCustomAlg">+ Ajouter</button>
+          </div>
+          <div class="custom-alg-pills" id="dishCustomAlgPills"></div>
+          <div class="form-james-preview" id="dishJamesPreview"></div>
+        </div>
+
+        <div class="field">
+          <label for="dishNote">Note, ingrédient spécial ou blague du chef</label>
+          <textarea id="dishNote" class="input" placeholder="Ex. Fait avec amour et 2 livres de beurre, ou avertissement de niveau d’épice..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="modalDish">Annuler</button>
+          <button type="submit" class="btn btn-cranberry" id="btnSubmitDish">Enregistrer le plat 🎄</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Add / Edit Allergy -->
+  <div class="modal-backdrop" id="modalAllergy" role="dialog" aria-modal="true" aria-labelledby="allergyModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 id="allergyModalTitle">🛡️ Fiche d’allergie</h3>
+          <p>Les plats contenant ces allergènes afficheront une alerte automatique bien visible.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modalAllergy" aria-label="Fermer">&times;</button>
+      </div>
+      <form class="modal-body" id="allergyForm">
+        <input type="hidden" id="allergyId" />
+
+        <div class="form-row">
+          <div class="field">
+            <label for="allergyPerson">Nom de la personne *</label>
+            <input type="text" id="allergyPerson" class="input" required placeholder="Ex. James (fils de Marie-Ève)" />
+          </div>
+          <div class="field">
+            <label for="allergySeverity">Niveau d’attention</label>
+            <select id="allergySeverity" class="input">
+              <option value="Haute vigilance ⚠️">Haute vigilance ⚠️</option>
+              <option value="Allergie modérée 🟠">Allergie modérée 🟠</option>
+              <option value="Intolérance / Préférence 🟡">Intolérance / Préférence 🟡</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Allergènes à surveiller</label>
+          <div class="allergen-check-grid" id="allergyCheckGrid"></div>
+          <div class="custom-alg-row">
+            <input type="text" id="allergyCustomInput" class="input" placeholder="Autre allergène? Ex. Fraises, Céleri..." />
+            <button type="button" class="btn btn-outline btn-sm" id="btnAddAllergyCustom">+ Ajouter</button>
+          </div>
+          <div class="custom-alg-pills" id="allergyCustomPills"></div>
+        </div>
+
+        <div class="field">
+          <label for="allergyNote">Précisions importantes (ex. contamination croisée, EpiPen, etc.)</label>
+          <textarea id="allergyNote" class="input" placeholder="Ajoute ici les consignes utiles pour les cuistots de la famille..."></textarea>
+        </div>
+
+        <div class="modal-footer" style="justify-content:space-between;">
+          <button type="button" class="btn btn-danger-outline btn-sm" id="btnDeleteAllergy" style="display:none;">🗑️ Supprimer</button>
+          <div style="display:flex;gap:10px;margin-left:auto;">
+            <button type="button" class="btn btn-outline" data-close-modal="modalAllergy">Annuler</button>
+            <button type="submit" class="btn btn-pine">Enregistrer la fiche 🛡️</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: Google Sheets & Sync Settings -->
+  <div class="modal-backdrop" id="modalSettings" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 id="settingsModalTitle">📊 Google Sheets &amp; Sync temps réel</h3>
+          <p>Consulte le chiffrier familial ou branche ton URL Google Apps Script pour partager en direct.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modalSettings" aria-label="Fermer">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="settings-box">
+          <div class="settings-status" id="settingsSyncStatus">
+            <span class="sync-dot" id="settingsSyncDot"></span>
+            <span id="settingsSyncText">Mode local (sauvegardé sur cet appareil)</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <a id="modalSheetLink" href="#" target="_blank" rel="noopener" class="btn btn-pine btn-sm">📊 Ouvrir le Google Sheet</a>
+            <a id="modalDriveLink" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">📁 Dossier Google Drive</a>
+            <button type="button" class="btn btn-outline btn-sm" id="btnModalCsv">📥 Exporter en CSV</button>
+          </div>
+        </div>
+
+        <form id="apiSettingsForm" class="field">
+          <label for="apiUrlInput">URL Google Apps Script (Web App pour sync live)</label>
+          <input type="url" id="apiUrlInput" class="input" placeholder="https://script.google.com/macros/s/.../exec" />
+          <p style="margin:2px 0 6px;font-size:0.8rem;color:var(--cocoa-muted);">
+            Astuce : tu peux aussi partager le lien du site avec <code>?api=TON_URL</code> à la fin pour que toute la famille soit branchée automatiquement!
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="submit" class="btn btn-cranberry btn-sm">☁️ Enregistrer &amp; Synchroniser</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnSyncPullNow">🔄 Rafraîchir maintenant</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnClearApiUrl">Débrancher</button>
+          </div>
+        </form>
+
+        <div style="border-top:1px dashed var(--border-warm);padding-top:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+          <span style="font-size:0.82rem;color:var(--cocoa-muted);font-weight:700;">Besoin de repartir à neuf avec les exemples?</span>
+          <button type="button" class="btn btn-danger-outline btn-sm" id="btnResetDemo">♻️ Réinitialiser démo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: Friendly Family Confirmation -->
+  <div class="modal-backdrop" id="modalConfirm" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div>
+          <h3 id="confirmTitle">Psst! Petite vérification 🎄</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modalConfirm" aria-label="Fermer">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" style="margin:0;font-size:0.98rem;font-weight:700;color:var(--cocoa);line-height:1.5;"></p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="btnConfirmCancel">Oups, non merci</button>
+          <button type="button" class="btn btn-cranberry" id="btnConfirmOk">Oui, continuer!</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-label="Visionneuse de photo">
+    <div class="lightbox-inner">
+      <div class="lightbox-frame">
+        <img id="lightboxImg" src="" alt="" />
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+      </div>
+      <div class="lightbox-controls">
+        <button type="button" class="lb-btn" id="lbPrev">← Précédente</button>
+        <button type="button" class="lb-btn" id="lbClose">✕ Fermer</button>
+        <button type="button" class="lb-btn" id="lbNext">Suivante →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="../shared/potluck-core.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const Core = window.PotluckCore;
+      const MY_REACTIONS_KEY = 'potluck_marie_2026_my_reactions_d1';
+
+      let state = Core.loadState();
+      let currentUser = Core.getCurrentUser();
+      let activeCategory = 'ALL';
+      let safeJamesOnly = false;
+      let searchQuery = '';
+      let lastIdeaIdx = -1;
+
+      // Form temp states
+      let selectedPresetId = Core.FUNNY_PRESETS[0].id;
+      let uploadedPhotoData = '';
+      let activePhotoTab = 'preset';
+      let dishCustomAllergens = [];
+      let allergyCustomAllergens = [];
+
+      // Confirm callback
+      let confirmAction = null;
+
+      // Lightbox state
+      let lightboxItems = [];
+      let lightboxIndex = 0;
+
+      // Local reaction toggles (so users can react/unreact cleanly)
+      function loadMyReactions() {
+        try { return JSON.parse(localStorage.getItem(MY_REACTIONS_KEY) || '{}'); }
+        catch (_) { return {}; }
+      }
+      function saveMyReactions(map) {
+        try { localStorage.setItem(MY_REACTIONS_KEY, JSON.stringify(map)); } catch (_) {}
+      }
+      let myReactions = loadMyReactions();
+
+      // Helpers
+      const $ = id => document.getElementById(id);
+      const esc = Core.escapeHtml;
+      function norm(s) {
+        return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+      }
+      function nowStamp() {
+        const d = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+
+      // Toast
+      function showToast(msg) {
+        const stack = $('toastStack');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        stack.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(8px)';
+          el.style.transition = 'all 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 3200);
+      }
+
+      // Modal helpers
+      function openModal(id) {
+        const el = $(id);
+        if (el) {
+          el.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        }
+      }
+      function closeModal(id) {
+        const el = $(id);
+        if (el) el.classList.remove('open');
+        const anyOpen = document.querySelector('.modal-backdrop.open, .lightbox-backdrop.open');
+        if (!anyOpen) document.body.style.overflow = '';
+      }
+
+      function askConfirm(title, message, okLabel, onConfirm) {
+        $('confirmTitle').textContent = title;
+        $('confirmMessage').textContent = message;
+        $('btnConfirmOk').textContent = okLabel || 'Oui, continuer!';
+        confirmAction = onConfirm;
+        openModal('modalConfirm');
+      }
+
+      // Gentle Snowflakes Canvas
+      function initSnow() {
+        const canvas = $('snow-canvas');
+        if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const ctx = canvas.getContext('2d');
+        let w = 0, h = 0;
+        const flakes = [];
+        const COUNT = window.innerWidth < 680 ? 34 : 58;
+
+        function resize() {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        for (let i = 0; i < COUNT; i++) {
+          flakes.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: 1.4 + Math.random() * 2.8,
+            vy: 0.35 + Math.random() * 0.65,
+            vx: -0.25 + Math.random() * 0.5,
+            wobble: Math.random() * Math.PI * 2,
+            alpha: 0.28 + Math.random() * 0.45
+          });
+        }
+
+        function tick() {
+          ctx.clearRect(0, 0, w, h);
+          for (let i = 0; i < flakes.length; i++) {
+            const f = flakes[i];
+            f.wobble += 0.012;
+            f.y += f.vy;
+            f.x += f.vx + Math.sin(f.wobble) * 0.25;
+            if (f.y > h + 8) { f.y = -8; f.x = Math.random() * w; }
+            if (f.x > w + 8) f.x = -8;
+            if (f.x < -8) f.x = w + 8;
+
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 253, 249, ${f.alpha})`;
+            ctx.fill();
+            ctx.strokeStyle = `rgba(201, 151, 91, ${f.alpha * 0.35})`;
+            ctx.lineWidth = 0.6;
+            ctx.stroke();
+          }
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      // Countdown
+      function updateCountdown() {
+        const c = Core.formatCountdown();
+        if (c.done) {
+          $('countdownTitle').textContent = 'Bonne année 2027! 🥂';
+          $('cdDays').textContent = '00';
+          $('cdHours').textContent = '00';
+          $('cdMins').textContent = '00';
+          $('cdSecs').textContent = '00';
+          return;
+        }
+        $('cdDays').textContent = c.days;
+        $('cdHours').textContent = String(c.hours).padStart(2, '0');
+        $('cdMins').textContent = String(c.mins).padStart(2, '0');
+        $('cdSecs').textContent = String(c.secs).padStart(2, '0');
+      }
+
+      // Sync status indicator
+      function renderSyncIndicator() {
+        const url = Core.getApiUrl();
+        const isLive = Boolean(url);
+        $('topSyncDot').classList.toggle('live', isLive);
+        $('settingsSyncDot').classList.toggle('live', isLive);
+        $('settingsSyncText').textContent = isLive
+          ? 'Connecté au Google Sheet en temps réel ☁️'
+          : 'Mode local (sauvegardé sur cet appareil)';
+        $('apiUrlInput').value = url;
+        $('topSheetLink').href = Core.SHEET_URL;
+        $('modalSheetLink').href = Core.SHEET_URL;
+        $('modalDriveLink').href = Core.DRIVE_FOLDER_URL;
+      }
+
+      // Current User UI
+      function renderUserUI() {
+        $('currentUserLabel').textContent = currentUser ? `👤 ${currentUser}` : '👤 Invité(e)';
+        const dl = $('guestsDatalist');
+        dl.innerHTML = state.guests.map(g => `<option value="${esc(g)}"></option>`).join('');
+      }
+
+      // Guest Picker Modal render
+      function renderGuestPicker(filterText) {
+        const q = norm(filterText || '');
+        const list = state.guests.filter(g => !q || norm(g).includes(q));
+        const grid = $('guestPickerGrid');
+        if (!list.length) {
+          grid.innerHTML = `<div style="grid-column:1/-1;color:var(--cocoa-muted);font-size:0.86rem;padding:8px;">Personne trouvé avec « ${esc(filterText)} » — ajoute ton nom juste en dessous! 👇</div>`;
+          return;
+        }
+        grid.innerHTML = list.map(g => {
+          const isHost = norm(g).includes('marie-eve') || norm(g).includes('jason');
+          const isSelected = norm(g) === norm(currentUser);
+          return `
+            <button type="button" class="guest-chip ${isSelected ? 'selected' : ''}" data-pick-guest="${esc(g)}">
+              <span>${isHost ? '🏠' : '🎄'}</span>
+              <span>${esc(g)}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function selectUser(name, isNew) {
+        const clean = String(name || '').trim();
+        if (!clean) return;
+        currentUser = clean;
+        Core.setCurrentUser(clean);
+        if (!state.guests.some(g => norm(g) === norm(clean))) {
+          state.guests.push(clean);
+          Core.saveState(state);
+          Core.syncPush('addGuest', { name: clean });
+        }
+        renderUserUI();
+        renderDishes();
+        closeModal('modalWelcome');
+        showToast(isNew ? `Bienvenue dans la gang, ${clean}! 🎉` : `Allô ${clean}! Bon appétit d’avance 🎄`);
+      }
+
+      // Render Allergy Zone
+      function renderAllergies() {
+        const container = $('allergyCardsContainer');
+        if (!state.allergies.length) {
+          container.innerHTML = `
+            <div class="allergy-card" style="grid-column:1/-1;text-align:center;">
+              <p class="allergy-note">Aucune allergie inscrite pour le moment. Clique sur « + Ajouter une allergie » si besoin!</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = state.allergies.map(alg => {
+          const isJames = norm(alg.person).includes('james');
+          const tags = (alg.allergens || []).length
+            ? alg.allergens.map(a => {
+                const found = Core.COMMON_ALLERGENS.find(c => norm(c.id) === norm(a));
+                return `<span class="allergen-chip">${found ? found.emoji + ' ' : '⚠️ '}${esc(a)}</span>`;
+              }).join('')
+            : `<span class="allergen-chip" style="background:#F3EFE7;color:var(--cocoa-muted);border-color:var(--border-warm);">À préciser</span>`;
+
+          return `
+            <article class="allergy-card ${isJames ? 'is-james' : ''}">
+              <div class="allergy-card-head">
+                <div class="allergy-person">${isJames ? '⭐ ' : '👤 '}${esc(alg.person)}</div>
+                <span class="severity-pill">${esc(alg.severity || 'Vigilance ⚠️')}</span>
+              </div>
+              <div class="allergen-tags">${tags}</div>
+              ${alg.note ? `<p class="allergy-note">${esc(alg.note)}</p>` : ''}
+              <div class="allergy-card-actions">
+                <button type="button" class="btn btn-outline btn-sm" data-edit-allergy="${esc(alg.id)}">✏️ Modifier</button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // Render Diagnosis & Stats
+      function renderDashboard() {
+        const diag = Core.getPotluckDiagnosis(state.dishes);
+        $('diagnosisList').innerHTML = diag.alerts.map(a => `<li>${esc(a)}</li>`).join('');
+
+        $('statDishes').textContent = state.dishes.length;
+
+        const activeAuthors = new Set();
+        state.dishes.forEach(d => {
+          if (d.author && !norm(d.rsvp).startsWith('ne peut pas')) {
+            activeAuthors.add(norm(d.author));
+          }
+        });
+        $('statGuests').textContent = activeAuthors.size;
+
+        const safeCount = state.dishes.filter(d => Core.checkDishAgainstAllergies(d, state.allergies).safeForJames).length;
+        $('statSafeJames').textContent = safeCount;
+      }
+
+      // Render Category Filter Pills
+      function renderCategoryPills() {
+        const counts = {};
+        Core.CATEGORIES.forEach(c => { counts[c.id] = 0; });
+        state.dishes.forEach(d => {
+          if (counts[d.category] !== undefined) counts[d.category]++;
+        });
+
+        const allPill = `
+          <button type="button" class="cat-pill ${activeCategory === 'ALL' ? 'active' : ''}" data-cat="ALL" role="tab" aria-selected="${activeCategory === 'ALL'}">
+            <span>🍽️ Tout voir</span>
+            <span class="cat-count">${state.dishes.length}</span>
+          </button>
+        `;
+
+        const catHtml = Core.CATEGORIES.map(c => `
+          <button type="button" class="cat-pill ${activeCategory === c.id ? 'active' : ''}" data-cat="${esc(c.id)}" role="tab" aria-selected="${activeCategory === c.id}">
+            <span>${c.emoji} ${esc(c.label)}</span>
+            <span class="cat-count">${counts[c.id] || 0}</span>
+          </button>
+        `).join('');
+
+        $('categoryPills').innerHTML = allPill + catHtml;
+      }
+
+      // Render Dishes Grid
+      function renderDishes() {
+        const q = norm(searchQuery);
+        const filtered = state.dishes.filter(d => {
+          if (activeCategory !== 'ALL' && d.category !== activeCategory) return false;
+          const check = Core.checkDishAgainstAllergies(d, state.allergies);
+          if (safeJamesOnly && !check.safeForJames) return false;
+          if (q) {
+            const hay = norm([d.title, d.author, d.category, d.note, d.servings, (d.allergens || []).join(' ')].join(' '));
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        $('jamesFilterNotice').style.display = safeJamesOnly ? 'flex' : 'none';
+        $('jamesToggleLabel').classList.toggle('active', safeJamesOnly);
+        $('toggleSafeJames').checked = safeJamesOnly;
+
+        $('resultsCountLabel').textContent = filtered.length === state.dishes.length
+          ? `${filtered.length} plat${filtered.length > 1 ? 's' : ''} au buffet`
+          : `${filtered.length} sur ${state.dishes.length} plat${state.dishes.length > 1 ? 's' : ''} affiché${filtered.length > 1 ? 's' : ''}`;
+
+        const grid = $('dishesGrid');
+        if (!filtered.length) {
+          grid.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-emoji">❄️🍲</div>
+              <h3>Aucun plat ne correspond à ces filtres!</h3>
+              <p>Essaie un autre mot-clé, désactive un filtre ou sois le héros/l’héroïne qui ajoute ce plat au buffet!</p>
+              <button type="button" class="btn btn-cranberry" id="btnEmptyAdd">+ Ajouter un plat</button>
+            </div>
+          `;
+          const emptyBtn = $('btnEmptyAdd');
+          if (emptyBtn) emptyBtn.addEventListener('click', () => openDishModal(null));
+          return;
+        }
+
+        const catMap = {};
+        Core.CATEGORIES.forEach(c => { catMap[c.id] = c; });
+
+        grid.innerHTML = filtered.map(dish => {
+          const check = Core.checkDishAgainstAllergies(dish, state.allergies);
+          const catInfo = catMap[dish.category] || { emoji: '🍽️', label: dish.category };
+          const isMine = currentUser && norm(dish.author) === norm(currentUser);
+          const preset = Core.getPreset(dish.photo);
+
+          // Media rendering
+          let mediaHtml = '';
+          if (preset) {
+            mediaHtml = `
+              <div class="preset-visual" style="background:${preset.bg};">
+                <div class="preset-emojis">${preset.emoji}</div>
+                <div class="preset-caption">${esc(preset.caption)}</div>
+              </div>
+            `;
+          } else if (dish.photo && (dish.photo.startsWith('data:image/') || dish.photo.startsWith('http') || dish.photo.startsWith('../'))) {
+            mediaHtml = `<img src="${esc(dish.photo)}" alt="${esc(dish.title)}" data-zoom-dish="${esc(dish.id)}" loading="lazy" />`;
+          } else {
+            mediaHtml = `
+              <div class="preset-visual" style="background:linear-gradient(135deg,#1B4332,#C9975B);">
+                <div class="preset-emojis">${catInfo.emoji}✨</div>
+                <div class="preset-caption">Recette de la famille</div>
+              </div>
+            `;
+          }
+
+          // Safety badge rendering
+          let safetyHtml = '';
+          if (check.safeForAll) {
+            safetyHtml = `<div class="safety-banner safe"><span>✅</span><span>Sécuritaire pour James (et toutes les allergies listées)</span></div>`;
+          } else if (check.safeForJames) {
+            const others = check.conflicts.map(c => `${c.person} (${c.allergens.join(', ')})`).join(' • ');
+            safetyHtml = `
+              <div class="safety-banner safe"><span>✅</span><span>Sécuritaire pour James</span></div>
+              <div class="safety-banner alert"><span>⚠️</span><span>Alerte allergène : ${esc(others)}</span></div>
+            `;
+          } else {
+            const details = check.conflicts.map(c => `${c.person} : ${c.allergens.join(', ')}`).join(' • ');
+            safetyHtml = `<div class="safety-banner alert"><span>⚠️</span><span>Alerte allergène — ${esc(details)}</span></div>`;
+          }
+
+          // Allergens chips
+          const algHtml = (dish.allergens && dish.allergens.length)
+            ? dish.allergens.map(a => {
+                const found = Core.COMMON_ALLERGENS.find(c => norm(c.id) === norm(a));
+                return `<span class="recipe-allergen-pill">${found ? found.emoji + ' ' : '⚠️ '}${esc(a)}</span>`;
+              }).join('')
+            : `<span class="recipe-allergen-pill none">Aucun allergène déclaré</span>`;
+
+          const rx = dish.reactions || { miam: 0, haha: 0, feu: 0, extincteur: 0 };
+          const reactionsDef = [
+            { key: 'miam', emoji: '🤤', label: 'Miam' },
+            { key: 'haha', emoji: '😂', label: 'Drôle' },
+            { key: 'feu', emoji: '🔥', label: 'Feu' },
+            { key: 'extincteur', emoji: '🧯', label: 'Extincteur' }
+          ];
+
+          const reactionsHtml = reactionsDef.map(r => {
+            const active = Boolean(myReactions[`${dish.id}:${r.key}`]);
+            const val = Number(rx[r.key] || 0);
+            return `
+              <button type="button" class="react-btn ${active ? 'reacted' : ''}" data-react-dish="${esc(dish.id)}" data-react-key="${r.key}" title="${r.label}" aria-label="${r.label} (${val})">
+                <span>${r.emoji}</span>
+                <span>${val}</span>
+              </button>
+            `;
+          }).join('');
+
+          return `
+            <article class="recipe-card">
+              <div class="recipe-tape" aria-hidden="true"></div>
+              <div class="recipe-media">
+                ${mediaHtml}
+                <span class="recipe-cat-ribbon">${catInfo.emoji} ${esc(dish.category)}</span>
+                ${isMine ? `<span class="recipe-mine-tag">★ Mon plat</span>` : ''}
+              </div>
+              <div class="recipe-body">
+                ${safetyHtml}
+                <h3 class="recipe-title">${esc(dish.title)}</h3>
+                <div class="recipe-meta">
+                  <span class="author-name">👩‍🍳 ${esc(dish.author)}</span>
+                  ${dish.servings ? `<span>• 🍽️ ${esc(dish.servings)}</span>` : ''}
+                  ${dish.rsvp ? `<span class="rsvp-badge">${esc(dish.rsvp)}</span>` : ''}
+                </div>
+                ${dish.note ? `<p class="recipe-note">« ${esc(dish.note)} »</p>` : ''}
+                <div class="recipe-allergens">${algHtml}</div>
+
+                <div class="recipe-footer">
+                  <div class="reactions-row">${reactionsHtml}</div>
+                  <div class="card-actions-row">
+                    <span class="card-updated">${dish.updatedAt ? `Mis à jour : ${esc(dish.updatedAt)}` : ''}</span>
+                    <div class="card-btns">
+                      <button type="button" class="btn btn-outline btn-sm" data-edit-dish="${esc(dish.id)}">✏️ Modifier</button>
+                      <button type="button" class="btn btn-danger-outline btn-sm" data-delete-dish="${esc(dish.id)}" aria-label="Supprimer ce plat">🗑️</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // Render Polaroid Gallery
+      function renderPolaroids() {
+        const grid = $('polaroidGrid');
+        grid.innerHTML = Core.FAMILY_PHOTOS.map((p, idx) => `
+          <button type="button" class="polaroid-card" data-polaroid-idx="${idx}" aria-label="Agrandir : ${esc(p.caption)}">
+            <span class="polaroid-pin" aria-hidden="true"></span>
+            <div class="polaroid-img-wrap">
+              <img src="${esc(p.src)}" alt="${esc(p.caption)}" loading="lazy" />
+            </div>
+            <p class="polaroid-caption">${esc(p.caption)}</p>
+          </button>
+        `).join('');
+      }
+
+      function renderAll() {
+        renderSyncIndicator();
+        renderUserUI();
+        renderAllergies();
+        renderDashboard();
+        renderCategoryPills();
+        renderDishes();
+      }
+
+      // Lightbox
+      function openLightbox(items, startIdx) {
+        lightboxItems = items;
+        lightboxIndex = startIdx || 0;
+        updateLightboxView();
+        $('lightbox').classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function updateLightboxView() {
+        const item = lightboxItems[lightboxIndex];
+        if (!item) return;
+        $('lightboxImg').src = item.src;
+        $('lightboxImg').alt = item.caption || 'Photo';
+        $('lightboxCaption').textContent = item.caption || '';
+        const multi = lightboxItems.length > 1;
+        $('lbPrev').style.display = multi ? 'inline-block' : 'none';
+        $('lbNext').style.display = multi ? 'inline-block' : 'none';
+      }
+
+      function closeLightbox() {
+        $('lightbox').classList.remove('open');
+        if (!document.querySelector('.modal-backdrop.open')) {
+          document.body.style.overflow = '';
+        }
+      }
+
+      // Dish Form Helpers
+      function buildDishFormStaticOptions() {
+        $('dishCategory').innerHTML = Core.CATEGORIES.map(c =>
+          `<option value="${esc(c.id)}">${c.emoji} ${esc(c.label)}</option>`
+        ).join('');
+
+        $('dishRsvp').innerHTML = Core.RSVP_OPTIONS.map(r =>
+          `<option value="${esc(r)}">${esc(r)}</option>`
+        ).join('');
+
+        $('presetPickerGrid').innerHTML = Core.FUNNY_PRESETS.map(p => `
+          <button type="button" class="preset-option" style="background:${p.bg};" data-select-preset="${esc(p.id)}">
+            <span class="po-emoji">${p.emoji}</span>
+            <span class="po-lbl">${esc(p.label)}</span>
+          </button>
+        `).join('');
+
+        $('dishAllergenChecks').innerHTML = Core.COMMON_ALLERGENS.map(a => `
+          <label class="alg-toggle" data-alg-id="${esc(a.id)}">
+            <input type="checkbox" value="${esc(a.id)}" />
+            <span>${a.emoji} ${esc(a.label)}</span>
+          </label>
+        `).join('');
+
+        $('allergyCheckGrid').innerHTML = Core.COMMON_ALLERGENS.map(a => `
+          <label class="alg-toggle" data-alg-id="${esc(a.id)}">
+            <input type="checkbox" value="${esc(a.id)}" />
+            <span>${a.emoji} ${esc(a.label)}</span>
+          </label>
+        `).join('');
+      }
+
+      function setPhotoTab(tab) {
+        activePhotoTab = tab;
+        $('tabPreset').classList.toggle('active', tab === 'preset');
+        $('tabUpload').classList.toggle('active', tab === 'upload');
+        $('panelPreset').style.display = tab === 'preset' ? 'block' : 'none';
+        $('panelUpload').style.display = tab === 'upload' ? 'block' : 'none';
+      }
+
+      function updatePresetSelectionUI() {
+        document.querySelectorAll('#presetPickerGrid .preset-option').forEach(btn => {
+          btn.classList.toggle('selected', btn.dataset.selectPreset === selectedPresetId);
+        });
+      }
+
+      function updateUploadPreviewUI() {
+        const img = $('uploadPreviewImg');
+        const clearBtn = $('btnClearPhoto');
+        if (uploadedPhotoData) {
+          img.src = uploadedPhotoData;
+          img.style.display = 'block';
+          clearBtn.style.display = 'inline-flex';
+          $('uploadHintText').textContent = 'Super belle photo! Prête à être épinglée au buffet 📸';
+        } else {
+          img.src = '';
+          img.style.display = 'none';
+          clearBtn.style.display = 'none';
+          $('uploadHintText').textContent = 'Choisis une photo de ton plat (elle est compressée automatiquement pour rester super rapide!)';
+        }
+      }
+
+      function getCheckedAllergens(containerId) {
+        const res = [];
+        document.querySelectorAll(`#${containerId} input[type="checkbox"]:checked`).forEach(cb => {
+          res.push(cb.value);
+        });
+        return res;
+      }
+
+      function setCheckedAllergens(containerId, list) {
+        const commonIds = Core.COMMON_ALLERGENS.map(a => a.id);
+        const customs = [];
+        const normalizedList = (list || []).map(x => String(x).trim()).filter(Boolean);
+
+        document.querySelectorAll(`#${containerId} .alg-toggle`).forEach(lbl => {
+          const cb = lbl.querySelector('input');
+          const matched = normalizedList.some(item => norm(item) === norm(cb.value));
+          cb.checked = matched;
+          lbl.classList.toggle('checked', matched);
+        });
+
+        normalizedList.forEach(item => {
+          if (!commonIds.some(cid => norm(cid) === norm(item))) {
+            customs.push(item);
+          }
+        });
+        return customs;
+      }
+
+      function renderCustomAllergenPills(containerId, arr, removeAttr) {
+        $(containerId).innerHTML = arr.map((a, i) => `
+          <span class="custom-alg-pill">
+            <span>⚠️ ${esc(a)}</span>
+            <button type="button" ${removeAttr}="${i}" aria-label="Retirer ${esc(a)}">&times;</button>
+          </span>
+        `).join('');
+      }
+
+      function updateDishJamesPreview() {
+        const algs = [...getCheckedAllergens('dishAllergenChecks'), ...dishCustomAllergens];
+        const check = Core.checkDishAgainstAllergies({ allergens: algs }, state.allergies);
+        const box = $('dishJamesPreview');
+        if (check.safeForAll) {
+          box.className = 'form-james-preview safety-banner safe';
+          box.textContent = '✅ Ce plat sera affiché comme sécuritaire pour James (et les autres allergies listées).';
+        } else {
+          const who = check.conflicts.map(c => `${c.person} (${c.allergens.join(', ')})`).join(' • ');
+          box.className = 'form-james-preview safety-banner alert';
+          box.textContent = `⚠️ Alerte allergène automatique activée pour : ${who}. Merci de le déclarer!`;
+        }
+      }
+
+      function openDishModal(dish) {
+        const isEdit = Boolean(dish);
+        $('dishModalTitle').textContent = isEdit ? '✏️ Modifier ce plat' : '🍲 J’apporte un plat!';
+        $('btnSubmitDish').textContent = isEdit ? 'Sauvegarder les changements 🎄' : 'Ajouter au buffet 🎄';
+        $('dishId').value = isEdit ? dish.id : '';
+        $('dishAuthor').value = isEdit ? dish.author : (currentUser || '');
+        $('dishRsvp').value = isEdit ? (dish.rsvp || Core.RSVP_OPTIONS[0]) : Core.RSVP_OPTIONS[0];
+        $('dishTitle').value = isEdit ? dish.title : '';
+        $('dishCategory').value = isEdit ? dish.category : Core.CATEGORIES[0].id;
+        $('dishServings').value = isEdit ? (dish.servings || '') : '8-10 personnes';
+        $('dishNote').value = isEdit ? (dish.note || '') : '';
+
+        if (isEdit && dish.photo && dish.photo.startsWith('preset:')) {
+          selectedPresetId = dish.photo;
+          uploadedPhotoData = '';
+          setPhotoTab('preset');
+        } else if (isEdit && dish.photo) {
+          uploadedPhotoData = dish.photo;
+          selectedPresetId = Core.FUNNY_PRESETS[0].id;
+          setPhotoTab('upload');
+        } else {
+          selectedPresetId = Core.FUNNY_PRESETS[Math.floor(Math.random() * Core.FUNNY_PRESETS.length)].id;
+          uploadedPhotoData = '';
+          setPhotoTab('preset');
+        }
+        updatePresetSelectionUI();
+        updateUploadPreviewUI();
+
+        dishCustomAllergens = setCheckedAllergens('dishAllergenChecks', isEdit ? dish.allergens : []);
+        $('dishCustomAlgInput').value = '';
+        renderCustomAllergenPills('dishCustomAlgPills', dishCustomAllergens, 'data-rm-dish-alg');
+        updateDishJamesPreview();
+        openModal('modalDish');
+      }
+
+      // Allergy Modal
+      function openAllergyModal(alg) {
+        const isEdit = Boolean(alg);
+        $('allergyModalTitle').textContent = isEdit ? `✏️ Modifier la fiche de ${alg.person}` : '🛡️ Ajouter une allergie';
+        $('allergyId').value = isEdit ? alg.id : '';
+        $('allergyPerson').value = isEdit ? alg.person : '';
+        $('allergySeverity').value = isEdit ? (alg.severity || 'Haute vigilance ⚠️') : 'Haute vigilance ⚠️';
+        $('allergyNote').value = isEdit ? (alg.note || '') : '';
+        $('btnDeleteAllergy').style.display = isEdit ? 'inline-flex' : 'none';
+
+        allergyCustomAllergens = setCheckedAllergens('allergyCheckGrid', isEdit ? alg.allergens : []);
+        $('allergyCustomInput').value = '';
+        renderCustomAllergenPills('allergyCustomPills', allergyCustomAllergens, 'data-rm-alg-custom');
+        openModal('modalAllergy');
+      }
+
+      // Edit / Delete Dish with Open Family Confirmation
+      function requestEditDish(dishId) {
+        const dish = state.dishes.find(d => d.id === dishId);
+        if (!dish) return;
+        const isOther = currentUser && norm(dish.author) !== norm(currentUser);
+        if (isOther) {
+          askConfirm(
+            'Psst! Mode famille ouverte 👀',
+            `Psst! C’est le plat de ${dish.author} (« ${dish.title} ») — tu veux vraiment le modifier?`,
+            'Oui, je m’en occupe! ✏️',
+            () => openDishModal(dish)
+          );
+        } else {
+          openDishModal(dish);
+        }
+      }
+
+      function requestDeleteDish(dishId) {
+        const dish = state.dishes.find(d => d.id === dishId);
+        if (!dish) return;
+        const isOther = currentUser && norm(dish.author) !== norm(currentUser);
+        const msg = isOther
+          ? `Psst! C’est le plat de ${dish.author} (« ${dish.title} ») — tu veux vraiment le retirer du buffet?`
+          : `Tu veux vraiment retirer « ${dish.title} » du buffet?`;
+        askConfirm(
+          'Retirer ce plat du buffet? 🗑️',
+          msg,
+          'Oui, retirer',
+          () => {
+            state.dishes = state.dishes.filter(d => d.id !== dishId);
+            Core.saveState(state);
+            Core.syncPush('deleteDish', { id: dishId });
+            renderAll();
+            showToast(`« ${dish.title} » retiré du buffet.`);
+          }
+        );
+      }
+
+      // Wire up all events
+      function bindEvents() {
+        // Topbar & Hero triggers
+        $('btnSwitchUser').addEventListener('click', () => {
+          $('guestFilterInput').value = '';
+          renderGuestPicker('');
+          openModal('modalWelcome');
+        });
+        $('btnCloseWelcome').addEventListener('click', () => closeModal('modalWelcome'));
+        $('btnHeroAddDish').addEventListener('click', () => openDishModal(null));
+        $('btnAddDishMain').addEventListener('click', () => openDishModal(null));
+        $('btnAddAllergy').addEventListener('click', () => openAllergyModal(null));
+        $('btnOpenSettings').addEventListener('click', () => {
+          renderSyncIndicator();
+          openModal('modalSettings');
+        });
+        $('btnTopCsv').addEventListener('click', () => {
+          Core.exportCSV(state);
+          showToast('Fichier CSV téléchargé! 📥');
+        });
+        $('btnModalCsv').addEventListener('click', () => {
+          Core.exportCSV(state);
+          showToast('Fichier CSV téléchargé! 📥');
+        });
+
+        // James Safe Toggle
+        $('toggleSafeJames').addEventListener('change', e => {
+          safeJamesOnly = e.target.checked;
+          renderDishes();
+          if (safeJamesOnly) showToast('🛡️ Affichage des plats sécuritaires pour James!');
+        });
+        $('btnClearJamesFilter').addEventListener('click', () => {
+          safeJamesOnly = false;
+          renderDishes();
+        });
+
+        // Search & Category filter
+        $('searchInput').addEventListener('input', e => {
+          searchQuery = e.target.value;
+          renderDishes();
+        });
+
+        $('categoryPills').addEventListener('click', e => {
+          const btn = e.target.closest('[data-cat]');
+          if (!btn) return;
+          activeCategory = btn.dataset.cat;
+          renderCategoryPills();
+          renderDishes();
+        });
+
+        // Welcome Guest Picker
+        $('guestFilterInput').addEventListener('input', e => renderGuestPicker(e.target.value));
+        $('guestPickerGrid').addEventListener('click', e => {
+          const btn = e.target.closest('[data-pick-guest]');
+          if (!btn) return;
+          selectUser(btn.dataset.pickGuest, false);
+        });
+        $('btnAddNewGuest').addEventListener('click', () => {
+          const val = $('newGuestInput').value.trim();
+          if (!val) {
+            showToast('Entre ton prénom ou ton nom d’abord! 😊');
+            $('newGuestInput').focus();
+            return;
+          }
+          $('newGuestInput').value = '';
+          selectUser(val, true);
+        });
+        $('newGuestInput').addEventListener('keydown', e => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            $('btnAddNewGuest').click();
+          }
+        });
+
+        // Allergy cards delegation
+        $('allergyCardsContainer').addEventListener('click', e => {
+          const editBtn = e.target.closest('[data-edit-allergy]');
+          if (editBtn) {
+            const alg = state.allergies.find(a => a.id === editBtn.dataset.editAllergy);
+            if (alg) openAllergyModal(alg);
+          }
+        });
+
+        // Dishes grid delegation (reactions, edit, delete, zoom photo)
+        $('dishesGrid').addEventListener('click', e => {
+          const reactBtn = e.target.closest('[data-react-dish]');
+          if (reactBtn) {
+            const dishId = reactBtn.dataset.reactDish;
+            const key = reactBtn.dataset.reactKey;
+            const dish = state.dishes.find(d => d.id === dishId);
+            if (!dish) return;
+            if (!dish.reactions) dish.reactions = { miam: 0, haha: 0, feu: 0, extincteur: 0 };
+
+            const mapKey = `${dishId}:${key}`;
+            if (myReactions[mapKey]) {
+              dish.reactions[key] = Math.max(0, Number(dish.reactions[key] || 0) - 1);
+              delete myReactions[mapKey];
+            } else {
+              dish.reactions[key] = Number(dish.reactions[key] || 0) + 1;
+              myReactions[mapKey] = true;
+            }
+            saveMyReactions(myReactions);
+            Core.saveState(state);
+            Core.syncPush('upsertDish', { dish });
+
+            renderDishes();
+            // Pop animation on updated button
+            const updatedBtn = document.querySelector(`[data-react-dish="${CSS.escape(dishId)}"][data-react-key="${key}"]`);
+            if (updatedBtn) {
+              updatedBtn.classList.add('pop');
+              setTimeout(() => updatedBtn.classList.remove('pop'), 340);
+            }
+            return;
+          }
+
+          const editBtn = e.target.closest('[data-edit-dish]');
+          if (editBtn) {
+            requestEditDish(editBtn.dataset.editDish);
+            return;
+          }
+
+          const delBtn = e.target.closest('[data-delete-dish]');
+          if (delBtn) {
+            requestDeleteDish(delBtn.dataset.deleteDish);
+            return;
+          }
+
+          const zoomImg = e.target.closest('[data-zoom-dish]');
+          if (zoomImg) {
+            const dish = state.dishes.find(d => d.id === zoomImg.dataset.zoomDish);
+            if (dish && dish.photo) {
+              openLightbox([{ src: dish.photo, caption: `${dish.title} — par ${dish.author}` }], 0);
+            }
+          }
+        });
+
+        // Polaroids lightbox
+        $('polaroidGrid').addEventListener('click', e => {
+          const card = e.target.closest('[data-polaroid-idx]');
+          if (!card) return;
+          openLightbox(Core.FAMILY_PHOTOS, Number(card.dataset.polaroidIdx));
+        });
+
+        $('lbClose').addEventListener('click', closeLightbox);
+        $('lbPrev').addEventListener('click', () => {
+          lightboxIndex = (lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length;
+          updateLightboxView();
+        });
+        $('lbNext').addEventListener('click', () => {
+          lightboxIndex = (lightboxIndex + 1) % lightboxItems.length;
+          updateLightboxView();
+        });
+        $('lightbox').addEventListener('click', e => {
+          if (e.target === $('lightbox')) closeLightbox();
+        });
+
+        // Dish Modal interactions
+        $('btnFunnyIdea').addEventListener('click', () => {
+          let idx = Math.floor(Math.random() * Core.FUNNY_IDEAS.length);
+          if (idx === lastIdeaIdx) idx = (idx + 1) % Core.FUNNY_IDEAS.length;
+          lastIdeaIdx = idx;
+          const idea = Core.FUNNY_IDEAS[idx];
+          $('dishTitle').value = idea.title;
+          $('dishCategory').value = idea.category;
+          $('dishNote').value = idea.note;
+          showToast('🎲 Idée comique pigée! Ajuste-la à ta sauce!');
+        });
+
+        document.querySelectorAll('[data-photo-tab]').forEach(btn => {
+          btn.addEventListener('click', () => setPhotoTab(btn.dataset.photoTab));
+        });
+
+        $('presetPickerGrid').addEventListener('click', e => {
+          const opt = e.target.closest('[data-select-preset]');
+          if (!opt) return;
+          selectedPresetId = opt.dataset.selectPreset;
+          updatePresetSelectionUI();
+        });
+
+        $('dishPhotoFile').addEventListener('change', async e => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          try {
+            $('uploadHintText').textContent = 'Compression de la photo en cours... ⏳';
+            uploadedPhotoData = await Core.compressImageFile(file, 640, 0.72);
+            updateUploadPreviewUI();
+            showToast('Photo prête et optimisée! 📸');
+          } catch (_) {
+            showToast('Oups, impossible de lire cette image 😅');
+            updateUploadPreviewUI();
+          }
+          e.target.value = '';
+        });
+
+        $('btnClearPhoto').addEventListener('click', () => {
+          uploadedPhotoData = '';
+          updateUploadPreviewUI();
+        });
+
+        // Allergen checkbox toggle styling
+        $('dishAllergenChecks').addEventListener('change', e => {
+          const lbl = e.target.closest('.alg-toggle');
+          if (lbl) lbl.classList.toggle('checked', e.target.checked);
+          updateDishJamesPreview();
+        });
+
+        $('btnAddDishCustomAlg').addEventListener('click', () => {
+          const raw = $('dishCustomAlgInput').value.trim();
+          if (!raw) return;
+          raw.split(',').map(s => s.trim()).filter(Boolean).forEach(item => {
+            if (!dishCustomAllergens.some(x => norm(x) === norm(item))) {
+              dishCustomAllergens.push(item);
+            }
+          });
+          $('dishCustomAlgInput').value = '';
+          renderCustomAllergenPills('dishCustomAlgPills', dishCustomAllergens, 'data-rm-dish-alg');
+          updateDishJamesPreview();
+        });
+
+        $('dishCustomAlgInput').addEventListener('keydown', e => {
+          if (e.key === 'Enter') { e.preventDefault(); $('btnAddDishCustomAlg').click(); }
+        });
+
+        $('dishCustomAlgPills').addEventListener('click', e => {
+          const rm = e.target.closest('[data-rm-dish-alg]');
+          if (!rm) return;
+          dishCustomAllergens.splice(Number(rm.dataset.rmDishAlg), 1);
+          renderCustomAllergenPills('dishCustomAlgPills', dishCustomAllergens, 'data-rm-dish-alg');
+          updateDishJamesPreview();
+        });
+
+        // Dish Form submit
+        $('dishForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const author = $('dishAuthor').value.trim() || currentUser || 'Invité(e) mystère';
+          const title = $('dishTitle').value.trim();
+          if (!title) return;
+
+          // Flush any typed custom allergen not yet clicked
+          const pendingAlg = $('dishCustomAlgInput').value.trim();
+          if (pendingAlg) {
+            pendingAlg.split(',').map(s => s.trim()).filter(Boolean).forEach(item => {
+              if (!dishCustomAllergens.some(x => norm(x) === norm(item))) dishCustomAllergens.push(item);
+            });
+          }
+
+          const allAllergens = Array.from(new Set([...getCheckedAllergens('dishAllergenChecks'), ...dishCustomAllergens]));
+          const photoVal = activePhotoTab === 'upload' && uploadedPhotoData ? uploadedPhotoData : selectedPresetId;
+
+          const editId = $('dishId').value;
+          let savedDish;
+
+          if (editId) {
+            const idx = state.dishes.findIndex(d => d.id === editId);
+            if (idx !== -1) {
+              savedDish = {
+                ...state.dishes[idx],
+                author,
+                rsvp: $('dishRsvp').value,
+                category: $('dishCategory').value,
+                title,
+                servings: $('dishServings').value.trim(),
+                allergens: allAllergens,
+                note: $('dishNote').value.trim(),
+                photo: photoVal,
+                updatedAt: nowStamp()
+              };
+              state.dishes[idx] = savedDish;
+            }
+          } else {
+            savedDish = {
+              id: Core.uid('dish'),
+              author,
+              rsvp: $('dishRsvp').value,
+              category: $('dishCategory').value,
+              title,
+              servings: $('dishServings').value.trim(),
+              allergens: allAllergens,
+              note: $('dishNote').value.trim(),
+              photo: photoVal,
+              reactions: { miam: 0, haha: 0, feu: 0, extincteur: 0 },
+              updatedAt: nowStamp()
+            };
+            state.dishes.unshift(savedDish);
+          }
+
+          // Remember author in guests list
+          if (!state.guests.some(g => norm(g) === norm(author))) {
+            state.guests.push(author);
+          }
+          if (!currentUser) {
+            currentUser = author;
+            Core.setCurrentUser(author);
+          }
+
+          Core.saveState(state);
+          if (savedDish) Core.syncPush('upsertDish', { dish: savedDish });
+
+          closeModal('modalDish');
+          renderAll();
+          showToast(editId ? `Plat « ${title} » mis à jour! ✨` : `Miam! « ${title} » ajouté au buffet! 🍲`);
+        });
+
+        // Allergy Modal interactions
+        $('allergyCheckGrid').addEventListener('change', e => {
+          const lbl = e.target.closest('.alg-toggle');
+          if (lbl) lbl.classList.toggle('checked', e.target.checked);
+        });
+
+        $('btnAddAllergyCustom').addEventListener('click', () => {
+          const raw = $('allergyCustomInput').value.trim();
+          if (!raw) return;
+          raw.split(',').map(s => s.trim()).filter(Boolean).forEach(item => {
+            if (!allergyCustomAllergens.some(x => norm(x) === norm(item))) {
+              allergyCustomAllergens.push(item);
+            }
+          });
+          $('allergyCustomInput').value = '';
+          renderCustomAllergenPills('allergyCustomPills', allergyCustomAllergens, 'data-rm-alg-custom');
+        });
+
+        $('allergyCustomInput').addEventListener('keydown', e => {
+          if (e.key === 'Enter') { e.preventDefault(); $('btnAddAllergyCustom').click(); }
+        });
+
+        $('allergyCustomPills').addEventListener('click', e => {
+          const rm = e.target.closest('[data-rm-alg-custom]');
+          if (!rm) return;
+          allergyCustomAllergens.splice(Number(rm.dataset.rmAlgCustom), 1);
+          renderCustomAllergenPills('allergyCustomPills', allergyCustomAllergens, 'data-rm-alg-custom');
+        });
+
+        $('allergyForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const person = $('allergyPerson').value.trim();
+          if (!person) return;
+
+          const pending = $('allergyCustomInput').value.trim();
+          if (pending) {
+            pending.split(',').map(s => s.trim()).filter(Boolean).forEach(item => {
+              if (!allergyCustomAllergens.some(x => norm(x) === norm(item))) allergyCustomAllergens.push(item);
+            });
+          }
+
+          const allergens = Array.from(new Set([...getCheckedAllergens('allergyCheckGrid'), ...allergyCustomAllergens]));
+          const editId = $('allergyId').value;
+          let savedAlg;
+
+          if (editId) {
+            const idx = state.allergies.findIndex(a => a.id === editId);
+            if (idx !== -1) {
+              savedAlg = {
+                ...state.allergies[idx],
+                person,
+                severity: $('allergySeverity').value,
+                allergens,
+                note: $('allergyNote').value.trim()
+              };
+              state.allergies[idx] = savedAlg;
+            }
+          } else {
+            savedAlg = {
+              id: Core.uid('alg'),
+              person,
+              severity: $('allergySeverity').value,
+              allergens,
+              note: $('allergyNote').value.trim()
+            };
+            state.allergies.push(savedAlg);
+          }
+
+          Core.saveState(state);
+          if (savedAlg) Core.syncPush('upsertAllergy', { allergy: savedAlg });
+          closeModal('modalAllergy');
+          renderAll();
+          showToast(`Fiche d’allergie de ${person} enregistrée! 🛡️`);
+        });
+
+        $('btnDeleteAllergy').addEventListener('click', () => {
+          const id = $('allergyId').value;
+          const target = state.allergies.find(a => a.id === id);
+          if (!target) return;
+          closeModal('modalAllergy');
+          askConfirm(
+            'Supprimer cette fiche d’allergie? 🛡️',
+            `Tu veux vraiment retirer la fiche d’allergie de ${target.person}?`,
+            'Oui, supprimer',
+            () => {
+              state.allergies = state.allergies.filter(a => a.id !== id);
+              Core.saveState(state);
+              Core.syncPush('deleteAllergy', { id });
+              renderAll();
+              showToast(`Fiche de ${target.person} retirée.`);
+            }
+          );
+        });
+
+        // Settings & Sync
+        $('apiSettingsForm').addEventListener('submit', async e => {
+          e.preventDefault();
+          const url = $('apiUrlInput').value.trim();
+          Core.setApiUrl(url);
+          renderSyncIndicator();
+          if (url) {
+            showToast('Connexion au Google Sheet en cours... ☁️');
+            const pulled = await Core.syncPull();
+            if (pulled) {
+              state = pulled;
+              renderAll();
+              showToast('Synchronisé avec Google Sheets! ✅');
+            } else {
+              showToast('URL enregistrée! Vérifie que le script est déployé en accès public.');
+            }
+          } else {
+            showToast('Mode local activé.');
+          }
+        });
+
+        $('btnSyncPullNow').addEventListener('click', async () => {
+          if (!Core.getApiUrl()) {
+            showToast('Colle d’abord une URL Google Apps Script ci-dessus! 📋');
+            return;
+          }
+          showToast('Rafraîchissement depuis Google Sheets... 🔄');
+          const pulled = await Core.syncPull();
+          if (pulled) {
+            state = pulled;
+            renderAll();
+            showToast('Données à jour! ☁️✅');
+          } else {
+            showToast('Impossible de joindre le script pour l’instant.');
+          }
+        });
+
+        $('btnClearApiUrl').addEventListener('click', () => {
+          Core.setApiUrl('');
+          renderSyncIndicator();
+          showToast('URL de sync retirée — retour en mode local.');
+        });
+
+        $('btnResetDemo').addEventListener('click', () => {
+          closeModal('modalSettings');
+          askConfirm(
+            'Réinitialiser les données démo? ♻️',
+            'Ça va remettre les plats et allergies d’exemple du départ sur cet appareil. On y va?',
+            'Oui, réinitialiser',
+            () => {
+              state = Core.resetDemo();
+              activeCategory = 'ALL';
+              safeJamesOnly = false;
+              searchQuery = '';
+              $('searchInput').value = '';
+              renderAll();
+              showToast('Données démo réinitialisées! 🎄');
+            }
+          );
+        });
+
+        // Confirm modal actions
+        $('btnConfirmCancel').addEventListener('click', () => {
+          confirmAction = null;
+          closeModal('modalConfirm');
+        });
+        $('btnConfirmOk').addEventListener('click', () => {
+          const fn = confirmAction;
+          confirmAction = null;
+          closeModal('modalConfirm');
+          if (typeof fn === 'function') fn();
+        });
+
+        // Generic close modal buttons & backdrop click
+        document.querySelectorAll('[data-close-modal]').forEach(btn => {
+          btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+        });
+
+        document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+          backdrop.addEventListener('click', e => {
+            if (e.target === backdrop) closeModal(backdrop.id);
+          });
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape') {
+            if ($('lightbox').classList.contains('open')) {
+              closeLightbox();
+              return;
+            }
+            const openModals = Array.from(document.querySelectorAll('.modal-backdrop.open'));
+            if (openModals.length) {
+              closeModal(openModals[openModals.length - 1].id);
+            }
+          } else if ($('lightbox').classList.contains('open')) {
+            if (e.key === 'ArrowLeft') $('lbPrev').click();
+            if (e.key === 'ArrowRight') $('lbNext').click();
+          }
+        });
+      }
+
+      // Bootstrap App
+      async function init() {
+        buildDishFormStaticOptions();
+        renderPolaroids();
+        renderAll();
+        bindEvents();
+        initSnow();
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // First visit welcome modal (zero auth)
+        if (!currentUser) {
+          renderGuestPicker('');
+          setTimeout(() => openModal('modalWelcome'), 250);
+        }
+
+        // Pull from Google Sheets if API URL is set
+        if (Core.getApiUrl()) {
+          const merged = await Core.syncPull();
+          if (merged) {
+            state = merged;
+            renderAll();
+            showToast('Buffet synchronisé en direct ☁️');
+          }
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
