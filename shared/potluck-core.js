@@ -10,6 +10,7 @@
   const USER_KEY = 'potluck_marie_2026_user_v1';
   const API_URL_KEY = 'potluck_marie_2026_api_url_v1';
 
+  const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbxi9AQT1viepnfCPF9q6bHrdie9rO6lWWsflEWcnDK_5z4NcUcbAyL6OjYirfPw77Dq/exec';
   const SHEET_URL = 'https://docs.google.com/spreadsheets/d/1ucCo6Rnk6Cadyxseqx_6omBaNFkJVEoLBfdM3o29TkI/edit';
   const DRIVE_FOLDER_URL = 'https://drive.google.com/drive/folders/1tOgc-CSU4a57CAX6qIBj75xDqmjQeggG';
   const DRIVE_PHOTOS_URL = 'https://drive.google.com/drive/folders/1b3F1B3QmA90KTgwPT4TpLnkjXL3r7p4z';
@@ -115,13 +116,22 @@
     { title: 'Nachos gratinés de survie', category: 'Entrée', note: 'Parfait pour éteindre l’incendie du chili muy picante 🧯.' }
   ];
 
+  const BASE_PATH = /\/(album|design-\d)\//.test((typeof location !== 'undefined' && location.pathname) ? location.pathname : '') ? '../' : './';
+  function resolveAssetUrl(u) {
+    if (!u) return '';
+    if (String(u).startsWith('../assets/')) return BASE_PATH + String(u).slice(3);
+    if (String(u).startsWith('./assets/')) return BASE_PATH + String(u).slice(2);
+    if (String(u).startsWith('assets/')) return BASE_PATH + String(u);
+    return u;
+  }
+
   const FAMILY_PHOTOS = [
-    { src: '../assets/photos/sapin.jpg', caption: 'Toute la belle gang au Royaume du Père Noël 🎅🎄' },
-    { src: '../assets/photos/noel5.jpg', caption: 'Les sourires du temps des Fêtes — Noël 2026 ✨' },
-    { src: '../assets/photos/noel4.jpg', caption: 'Les enfants devant le sapin (énergie niveau 1000!) 🎁' },
-    { src: '../assets/photos/noel3.jpg', caption: 'La famille + le chandail du Grinch approuvé 💚' },
-    { src: '../assets/photos/noel1.jpg', caption: 'La relève au complet avec le Père Noël ❄️' },
-    { src: '../assets/photos/cover.jpg', caption: 'Nos hôtes vedettes : Marie-Ève & Jason 🥂💍' }
+    { src: BASE_PATH + 'assets/photos/sapin.jpg', caption: 'Toute la belle gang au Royaume du Père Noël 🎅🎄' },
+    { src: BASE_PATH + 'assets/photos/noel5.jpg', caption: 'Les sourires du temps des Fêtes — Noël 2026 ✨' },
+    { src: BASE_PATH + 'assets/photos/noel4.jpg', caption: 'Les enfants devant le sapin (énergie niveau 1000!) 🎁' },
+    { src: BASE_PATH + 'assets/photos/noel3.jpg', caption: 'La famille + le chandail du Grinch approuvé 💚' },
+    { src: BASE_PATH + 'assets/photos/noel1.jpg', caption: 'La relève au complet avec le Père Noël ❄️' },
+    { src: BASE_PATH + 'assets/photos/cover.jpg', caption: 'Nos hôtes vedettes : Marie-Ève & Jason 🥂💍' }
   ];
 
   const FUNNY_PHOTO_CAPTIONS = [
@@ -156,15 +166,25 @@
     'Yan Boucher'
   ];
 
+  const DEFAULT_GUEST_RSVPS = {
+    'Marie-Ève Bellavance': 'Hôte / Hôtesse 🏠',
+    'Jason Lavallée': 'Hôte / Hôtesse 🏠',
+    'James (fils de Marie-Ève)': 'Hôte / Hôtesse 🏠',
+    'Éric Lessard': 'Oui 🎉',
+    'Ève Tétreault': 'Oui (fin de rhume 🤧)',
+    'Roxanne Rondeau': 'Peut-être (dernière minute 🙃)'
+  };
+
   const DEFAULT_STATE = {
     eventInfo: {
       title: 'Soirée Potluck du 31 décembre 2026',
-      hosts: 'Chez Marie-Ève Bellavance & Jason Lavallée (Shannon)',
+      hosts: 'Chez Marie-Ève Bellavance & Jason Lavallée (Rue Cannon, Shannon)',
       dateISO: '2026-12-31T23:59:59-05:00',
       subtitle: 'Pour fêter la fin de 2026 et le début de 2027 (promis Marie-Ève, on ne recommence pas 2026 😂!)',
       motto: '« Si vous oubliez ce n’est pas grave, c’est rare qu’il en manque 😂! » — Marie-Ève'
     },
     guests: DEFAULT_GUESTS.slice(),
+    guestRsvps: { ...DEFAULT_GUEST_RSVPS },
     allergies: [
       {
         id: 'alg-james',
@@ -184,7 +204,7 @@
         servings: 'Toute la gang',
         allergens: [],
         note: 'Bienvenue à la maison pour fêter la fin de 2026 et le début de 2026 (heu… 2027 😂)!',
-        photo: 'preset:host',
+        photo: BASE_PATH + 'assets/photos/sapin.jpg',
         reactions: { miam: 4, haha: 7, feu: 1, extincteur: 0 },
         updatedAt: '2026-12-27 17:16'
       },
@@ -197,7 +217,7 @@
         servings: '8-10 personnes',
         allergens: ['Œufs', 'Moutarde'],
         note: 'Même si on a une fin de rhume :/ (promis, protocole sanitaire de la NASA!)',
-        photo: 'preset:potato',
+        photo: 'https://www.themealdb.com/images/media/meals/z458v91763817681.jpg',
         reactions: { miam: 5, haha: 3, feu: 0, extincteur: 0 },
         updatedAt: '2026-12-27 17:18'
       },
@@ -210,7 +230,7 @@
         servings: '10-12 courageux',
         allergens: ['Très épicé 🌶️'],
         note: 'Déconseillé aux détenteurs d’hémorroïdes 😂🔥 (lait froid fortement recommandé).',
-        photo: 'preset:chili',
+        photo: 'https://www.themealdb.com/images/media/meals/uuqvwu1504629254.jpg',
         reactions: { miam: 3, haha: 8, feu: 6, extincteur: 5 },
         updatedAt: '2026-12-27 17:18'
       },
@@ -223,7 +243,7 @@
         servings: 'À confirmer',
         allergens: [],
         note: 'Ça va être à la dernière minute qu’on pourra dire oui ou non 🙃 — on vous garde une assiette!',
-        photo: 'preset:surprise',
+        photo: 'https://www.themealdb.com/images/media/meals/ldnrm91576791881.jpg',
         reactions: { miam: 1, haha: 3, feu: 0, extincteur: 0 },
         updatedAt: '2026-12-27 17:26'
       }
@@ -241,9 +261,9 @@
         localStorage.setItem(API_URL_KEY, fromParam);
         return fromParam;
       }
-      return localStorage.getItem(API_URL_KEY) || '';
+      return localStorage.getItem(API_URL_KEY) || DEFAULT_API_URL;
     } catch (_) {
-      return '';
+      return DEFAULT_API_URL;
     }
   }
 
@@ -263,11 +283,20 @@
       if (!guests.some(g => normalizeStr(g).includes('james'))) {
         guests.splice(Math.min(2, guests.length), 0, 'James (fils de Marie-Ève)');
       }
+      const dishes = (Array.isArray(parsed.dishes) ? parsed.dishes : clone(DEFAULT_STATE.dishes)).map(d => ({
+        ...d,
+        photo: resolveAssetUrl(d.photo)
+      }));
+      const guestRsvps = { ...DEFAULT_GUEST_RSVPS, ...(parsed.guestRsvps || {}) };
+      dishes.forEach(d => {
+        if (d.author && d.rsvp && !guestRsvps[d.author]) guestRsvps[d.author] = d.rsvp;
+      });
       return {
         eventInfo: parsed.eventInfo || clone(DEFAULT_STATE.eventInfo),
         guests,
+        guestRsvps,
         allergies: Array.isArray(parsed.allergies) ? parsed.allergies : clone(DEFAULT_STATE.allergies),
-        dishes: Array.isArray(parsed.dishes) ? parsed.dishes : clone(DEFAULT_STATE.dishes),
+        dishes,
         pinLock: parsed.pinLock || ''
       };
     } catch (_) {
@@ -415,13 +444,22 @@
       const data = await res.json();
       if (data && data.ok) {
         const current = loadState();
+        const remoteGuests = Array.isArray(data.guests) ? data.guests : [];
+        const mergedGuests = Array.from(new Set([...remoteGuests, ...current.guests]));
         const merged = {
           ...current,
-          dishes: data.dishes && data.dishes.length ? data.dishes : current.dishes,
+          dishes: data.dishes && data.dishes.length ? data.dishes.map(d => ({ ...d, photo: resolveAssetUrl(d.photo) })) : current.dishes,
           allergies: data.allergies && data.allergies.length ? data.allergies : current.allergies,
-          guests: data.guests && data.guests.length ? Array.from(new Set([...data.guests, ...current.guests])) : current.guests
+          guests: mergedGuests,
+          guestRsvps: current.guestRsvps || { ...DEFAULT_GUEST_RSVPS }
         };
+        merged.dishes.forEach(d => {
+          if (d.author && d.rsvp) merged.guestRsvps[d.author] = d.rsvp;
+        });
         saveState(merged);
+        if (Array.isArray(data.photos)) {
+          savePartyPhotos(data.photos);
+        }
         return merged;
       }
     } catch (e) {
@@ -433,12 +471,19 @@
   async function syncPush(action, payload) {
     const url = getApiUrl();
     if (!url) return false;
+    // Normalise les noms d'actions entre tous les designs et Code.gs
+    let mappedAction = action;
+    let mappedPayload = { ...(payload || {}) };
+    if (action === 'upsertDish') mappedAction = 'saveDish';
+    if (action === 'reactDish' && mappedPayload.dish) mappedAction = 'saveDish';
+    if (action === 'upsertAllergy') mappedAction = 'saveAllergy';
+    if (action === 'addGuest' && mappedPayload.guest && !mappedPayload.name) mappedPayload.name = mappedPayload.guest;
     try {
       await fetch(url, {
         method: 'POST',
         mode: 'no-cors',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action, ...payload })
+        body: JSON.stringify({ action: mappedAction, ...mappedPayload })
       });
       return true;
     } catch (e) {
@@ -504,6 +549,7 @@
   function deletePartyPhoto(id) {
     const photos = loadPartyPhotos().filter(p => p.id !== id);
     savePartyPhotos(photos);
+    syncPush('deletePhoto', { id });
     return photos;
   }
 
@@ -514,8 +560,60 @@
       target.reactions = target.reactions || { heart: 0, haha: 0, fire: 0 };
       target.reactions[key] = (target.reactions[key] || 0) + 1;
       savePartyPhotos(photos);
+      syncPush('reactPhoto', { id, key });
     }
     return photos;
+  }
+
+  const FOOD_PHOTO_MAP = [
+    { keys: ['chili', 'chilli', 'picante', 'haricot'], en: 'chilli', fallback: 'https://www.themealdb.com/images/media/meals/uuqvwu1504629254.jpg' },
+    { keys: ['patate', 'pomme de terre', 'potato'], en: 'potato', fallback: 'https://www.themealdb.com/images/media/meals/z458v91763817681.jpg' },
+    { keys: ['salade', 'salad', 'crudite', 'legume'], en: 'salad', fallback: 'https://www.themealdb.com/images/media/meals/bqx8mc1782684286.jpg' },
+    { keys: ['fromage', 'cheese', 'trempette', 'dip', 'charcuterie', 'brie'], en: 'cheese', fallback: 'https://www.themealdb.com/images/media/meals/7i6csk1780094394.jpg' },
+    { keys: ['tourtiere', 'pate', 'tarte salee', 'pie', 'quiche'], en: 'pie', fallback: 'https://www.themealdb.com/images/media/meals/sxrpws1511555907.jpg' },
+    { keys: ['lasagne', 'pate', 'spaghetti', 'macaroni', 'pasta'], en: 'lasagne', fallback: 'https://www.themealdb.com/images/media/meals/wtsvxx1511296896.jpg' },
+    { keys: ['boulette', 'saucisse', 'viande', 'ragout', 'porc', 'boeuf'], en: 'meatball', fallback: 'https://www.themealdb.com/images/media/meals/lhqev81565090111.jpg' },
+    { keys: ['taco', 'nacho', 'fajita', 'mexicain'], en: 'taco', fallback: 'https://www.themealdb.com/images/media/meals/ypxvwv1505333929.jpg' },
+    { keys: ['poulet', 'aile', 'dinde', 'chicken'], en: 'chicken', fallback: 'https://www.themealdb.com/images/media/meals/wyxwsp1486979827.jpg' },
+    { keys: ['soupe', 'potage', 'creme', 'soup'], en: 'soup', fallback: 'https://www.themealdb.com/images/media/meals/x2fw9e1560460636.jpg' },
+    { keys: ['sandwich', 'wrap', 'pain', 'baguette'], en: 'sandwich', fallback: 'https://www.themealdb.com/images/media/meals/djdg8l1784578885.jpg' },
+    { keys: ['buche', 'noel', 'gateau', 'cake', 'sucre'], en: 'christmas', fallback: 'https://www.themealdb.com/images/media/meals/ldnrm91576791881.jpg' },
+    { keys: ['chocolat', 'brownie', 'biscuit', 'cookie', 'fudge'], en: 'brownie', fallback: 'https://www.themealdb.com/images/media/meals/yypvst1511386427.jpg' },
+    { keys: ['tarte', 'tart', 'pomme', 'dessert'], en: 'tart', fallback: 'https://www.themealdb.com/images/media/meals/ryspuw1511786688.jpg' },
+    { keys: ['punch', 'cocktail', 'boisson', 'vin', 'biere', 'jus', 'champagne', 'bulle', 'sangria'], drink: true, en: 'punch', fallback: 'https://www.thecocktaildb.com/images/media/drink/wyrsxu1441554538.jpg' }
+  ];
+
+  async function findFoodPhoto(dishTitle, category) {
+    const norm = normalizeStr(dishTitle);
+    const matched = FOOD_PHOTO_MAP.find(m => m.keys.some(k => norm.includes(k)));
+    // Essayer d'abord une recherche en direct sur TheMealDB / TheCocktailDB
+    try {
+      if (matched && matched.drink) {
+        const res = await fetch('https://www.thecocktaildb.com/api/json/v1/1/search.php?s=' + encodeURIComponent(matched.en));
+        const data = await res.json();
+        if (data && data.drinks && data.drinks.length) {
+          const pick = data.drinks[Math.floor(Math.random() * Math.min(4, data.drinks.length))];
+          if (pick && pick.strDrinkThumb) return pick.strDrinkThumb;
+        }
+      } else {
+        const query = matched ? matched.en : (norm.split(/\s+/).find(w => w.length > 3) || '');
+        if (query) {
+          const res = await fetch('https://www.themealdb.com/api/json/v1/1/search.php?s=' + encodeURIComponent(query));
+          const data = await res.json();
+          if (data && data.meals && data.meals.length) {
+            const pick = data.meals[Math.floor(Math.random() * Math.min(4, data.meals.length))];
+            if (pick && pick.strMealThumb) return pick.strMealThumb;
+          }
+        }
+      }
+    } catch (_) {}
+    if (matched) return matched.fallback;
+    // Fallback par catégorie
+    if (category === 'Dessert') return 'https://www.themealdb.com/images/media/meals/yypvst1511386427.jpg';
+    if (category === 'Breuvage') return 'https://www.thecocktaildb.com/images/media/drink/wyrsxu1441554538.jpg';
+    if (category === 'Entrée') return 'https://www.themealdb.com/images/media/meals/7i6csk1780094394.jpg';
+    if (category === 'Accompagnement') return 'https://www.themealdb.com/images/media/meals/bqx8mc1782684286.jpg';
+    return 'https://www.themealdb.com/images/media/meals/wtsvxx1511296896.jpg';
   }
 
   function resetDemo() {
@@ -525,6 +623,7 @@
   }
 
   global.PotluckCore = {
+    DEFAULT_API_URL,
     SHEET_URL,
     DRIVE_FOLDER_URL,
     DRIVE_PHOTOS_URL,
@@ -548,6 +647,7 @@
     setApiUrl,
     checkDishAgainstAllergies,
     getPotluckDiagnosis,
+    findFoodPhoto,
     compressImageFile,
     exportCSV,
     syncPull,

@@ -1,14 +1,7 @@
 /**
  * Pont Google Apps Script — Potluck 31 décembre 2026 (Chez Marie-Ève & Jason)
  * Feuille liée : https://docs.google.com/spreadsheets/d/1ucCo6Rnk6Cadyxseqx_6omBaNFkJVEoLBfdM3o29TkI/edit
- *
- * DÉPLOIEMENT EN 3 CLICS (Zéro authentification requise pour les invités) :
- * 1. Ouvrir le Google Sheet -> Extensions -> Apps Script
- * 2. Coller tout ce fichier et enregistrer
- * 3. Déployer -> Nouveau déploiement -> Application Web
- *    - Exécuter en tant que : Moi (therealericlessard@gmail.com)
- *    - Qui a accès : Tout le monde
- * 4. Copier l'URL /exec et la coller dans le paramètre ?api=URL ou dans la config de la page.
+ * Dossier Photos : https://drive.google.com/drive/folders/1b3F1B3QmA90KTgwPT4TpLnkjXL3r7p4z
  */
 
 const SPREADSHEET_ID = '1ucCo6Rnk6Cadyxseqx_6omBaNFkJVEoLBfdM3o29TkI';
@@ -42,6 +35,7 @@ function doGet(e) {
     const dishesRaw = readTable('Plats');
     const allergiesRaw = readTable('Allergies');
     const guestsRaw = readTable('Invites');
+    const photosRaw = readTable('Photos');
 
     const dishes = dishesRaw.map(r => {
       let reactions = { miam: 0, haha: 0, feu: 0, extincteur: 0 };
@@ -75,7 +69,23 @@ function doGet(e) {
 
     const guests = guestsRaw.map(r => String(r['Nom'] || '')).filter(Boolean);
 
-    return jsonOut({ ok: true, dishes, allergies, guests, ts: new Date().toISOString() });
+    const photos = photosRaw.map(r => {
+      let reactions = { heart: 1, haha: 0, fire: 0 };
+      try { if (r['ReactionsJSON']) reactions = JSON.parse(r['ReactionsJSON']); } catch (_) {}
+      return {
+        id: String(r['ID'] || ''),
+        author: String(r['Auteur'] || 'Invité(e)'),
+        caption: String(r['Legende'] || ''),
+        tag: String(r['Tag'] || '🎉 Party du 31'),
+        fileId: String(r['FileId'] || ''),
+        dataUrl: String(r['ImageUrl'] || ''),
+        driveUrl: String(r['DriveUrl'] || ''),
+        reactions,
+        createdAt: String(r['Date'] || '')
+      };
+    }).reverse();
+
+    return jsonOut({ ok: true, dishes, allergies, guests, photos, ts: new Date().toISOString() });
   } catch (err) {
     return jsonOut({ ok: false, error: String(err) });
   }
@@ -83,7 +93,7 @@ function doGet(e) {
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
-  lock.waitLock(10000);
+  lock.waitLock(15000);
   try {
     const payload = JSON.parse(e.postData.contents || '{}');
     const action = payload.action;
@@ -92,6 +102,12 @@ function doPost(e) {
     if (action === 'saveDish') {
       const sh = ss.getSheetByName('Plats');
       const d = payload.dish;
+      let photoVal = d.photo || '';
+      // Si c'est une photo uploadée en base64, on l'enregistre dans Drive pour ne pas dépasser la limite de cellule Sheets (50k chars)!
+      if (String(photoVal).indexOf('data:image') === 0 && String(photoVal).indexOf('base64,') !== -1) {
+        const saved = saveBase64ToDrive(photoVal, 'Plat_' + (d.author || 'Invite'), (d.author || '') + ' - ' + (d.title || ''));
+        if (saved) photoVal = saved.imageUrl;
+      }
       const rows = sh.getDataRange().getValues();
       const rowData = [
         d.id,
@@ -102,7 +118,7 @@ function doPost(e) {
         d.servings || '',
         (d.allergens && d.allergens.length) ? d.allergens.join(', ') : 'Aucun',
         d.note || '',
-        d.photo || '',
+        photoVal,
         JSON.stringify(d.reactions || { miam: 0, haha: 0, feu: 0, extincteur: 0 }),
         new Date().toISOString().slice(0, 16).replace('T', ' ')
       ];
@@ -116,7 +132,7 @@ function doPost(e) {
         sh.appendRow(rowData);
       }
       ensureGuest(ss, d.author, d.rsvp);
-      return jsonOut({ ok: true, id: d.id });
+      return jsonOut({ ok: true, id: d.id, photo: photoVal });
     }
 
     if (action === 'deleteDish') {
@@ -174,19 +190,63 @@ function doPost(e) {
     if (action === 'uploadPhoto') {
       const p = payload.photo || {};
       if (p.dataUrl && String(p.dataUrl).indexOf('base64,') !== -1) {
-        const parts = String(p.dataUrl).split('base64,');
-        const mimeMatch = parts[0].match(/data:([^;]+);/);
-        const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
-        const bytes = Utilities.base64Decode(parts[1]);
-        const safeAuthor = String(p.author || 'Invite').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 24);
-        const fileName = 'Party31Dec_' + safeAuthor + '_' + new Date().getTime() + '.jpg';
-        const blob = Utilities.newBlob(bytes, mime, fileName);
-        const folder = DriveApp.getFolderById(PHOTOS_FOLDER_ID);
-        const file = folder.createFile(blob);
-        if (p.caption) file.setDescription((p.author || '') + ' : ' + p.caption);
-        return jsonOut({ ok: true, fileId: file.getId(), url: file.getUrl() });
+        const saved = saveBase64ToDrive(p.dataUrl, 'Party31Dec_' + (p.author || 'Invite'), (p.author || '') + ' : ' + (p.caption || ''));
+        if (!saved) return jsonOut({ ok: false, error: 'Impossible de sauvegarder dans Drive' });
+        let sh = ss.getSheetByName('Photos');
+        if (!sh) {
+          sh = ss.insertSheet('Photos');
+          sh.appendRow(['ID', 'Auteur', 'Legende', 'Tag', 'FileId', 'ImageUrl', 'DriveUrl', 'ReactionsJSON', 'Date']);
+        }
+        sh.appendRow([
+          p.id || ('pic-' + Date.now()),
+          p.author || 'Invité(e)',
+          p.caption || '',
+          p.tag || '🎉 Party du 31',
+          saved.fileId,
+          saved.imageUrl,
+          saved.driveUrl,
+          JSON.stringify(p.reactions || { heart: 1, haha: 0, fire: 0 }),
+          p.createdAt || new Date().toISOString().slice(0, 16).replace('T', ' ')
+        ]);
+        return jsonOut({ ok: true, fileId: saved.fileId, imageUrl: saved.imageUrl, driveUrl: saved.driveUrl });
       }
       return jsonOut({ ok: false, error: 'Image vide' });
+    }
+
+    if (action === 'reactPhoto') {
+      const sh = ss.getSheetByName('Photos');
+      if (sh) {
+        const rows = sh.getDataRange().getValues();
+        for (let i = 1; i < rows.length; i++) {
+          if (String(rows[i][0]) === String(payload.id)) {
+            let rx = { heart: 1, haha: 0, fire: 0 };
+            try { if (rows[i][7]) rx = JSON.parse(rows[i][7]); } catch (_) {}
+            const k = payload.key || 'heart';
+            rx[k] = (rx[k] || 0) + 1;
+            sh.getRange(i + 1, 8).setValue(JSON.stringify(rx));
+            break;
+          }
+        }
+      }
+      return jsonOut({ ok: true });
+    }
+
+    if (action === 'deletePhoto') {
+      const sh = ss.getSheetByName('Photos');
+      if (sh) {
+        const rows = sh.getDataRange().getValues();
+        for (let i = rows.length - 1; i >= 1; i--) {
+          if (String(rows[i][0]) === String(payload.id)) {
+            const fileId = String(rows[i][4] || '');
+            if (fileId) {
+              try { DriveApp.getFileById(fileId).setTrashed(true); } catch (_) {}
+            }
+            sh.deleteRow(i + 1);
+            break;
+          }
+        }
+      }
+      return jsonOut({ ok: true });
     }
 
     return jsonOut({ ok: false, error: 'Action inconnue: ' + action });
@@ -195,6 +255,27 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+function saveBase64ToDrive(dataUrl, prefix, description) {
+  const parts = String(dataUrl).split('base64,');
+  const mimeMatch = parts[0].match(/data:([^;]+);/);
+  const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+  const ext = mime.indexOf('png') !== -1 ? 'png' : 'jpg';
+  const bytes = Utilities.base64Decode(parts[1]);
+  const safePrefix = String(prefix || 'Photo').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 32);
+  const fileName = safePrefix + '_' + new Date().getTime() + '.' + ext;
+  const blob = Utilities.newBlob(bytes, mime, fileName);
+  const folder = DriveApp.getFolderById(PHOTOS_FOLDER_ID);
+  const file = folder.createFile(blob);
+  if (description) file.setDescription(description);
+  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  const fileId = file.getId();
+  return {
+    fileId: fileId,
+    imageUrl: 'https://drive.google.com/thumbnail?id=' + fileId + '&sz=w1200',
+    driveUrl: file.getUrl()
+  };
 }
 
 function ensureGuest(ss, name, rsvp) {
