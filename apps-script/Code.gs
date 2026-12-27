@@ -12,6 +12,7 @@
  */
 
 const SPREADSHEET_ID = '1ucCo6Rnk6Cadyxseqx_6omBaNFkJVEoLBfdM3o29TkI';
+const PHOTOS_FOLDER_ID = '1b3F1B3QmA90KTgwPT4TpLnkjXL3r7p4z';
 
 function getSS() {
   return SpreadsheetApp.openById(SPREADSHEET_ID);
@@ -168,6 +169,24 @@ function doPost(e) {
     if (action === 'addGuest') {
       ensureGuest(ss, payload.name, 'En attente');
       return jsonOut({ ok: true });
+    }
+
+    if (action === 'uploadPhoto') {
+      const p = payload.photo || {};
+      if (p.dataUrl && String(p.dataUrl).indexOf('base64,') !== -1) {
+        const parts = String(p.dataUrl).split('base64,');
+        const mimeMatch = parts[0].match(/data:([^;]+);/);
+        const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+        const bytes = Utilities.base64Decode(parts[1]);
+        const safeAuthor = String(p.author || 'Invite').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 24);
+        const fileName = 'Party31Dec_' + safeAuthor + '_' + new Date().getTime() + '.jpg';
+        const blob = Utilities.newBlob(bytes, mime, fileName);
+        const folder = DriveApp.getFolderById(PHOTOS_FOLDER_ID);
+        const file = folder.createFile(blob);
+        if (p.caption) file.setDescription((p.author || '') + ' : ' + p.caption);
+        return jsonOut({ ok: true, fileId: file.getId(), url: file.getUrl() });
+      }
+      return jsonOut({ ok: false, error: 'Image vide' });
     }
 
     return jsonOut({ ok: false, error: 'Action inconnue: ' + action });

@@ -6,11 +6,13 @@
   'use strict';
 
   const STORAGE_KEY = 'potluck_marie_2026_state_v1';
+  const PHOTOS_KEY = 'potluck_marie_2026_photos_v1';
   const USER_KEY = 'potluck_marie_2026_user_v1';
   const API_URL_KEY = 'potluck_marie_2026_api_url_v1';
 
   const SHEET_URL = 'https://docs.google.com/spreadsheets/d/1ucCo6Rnk6Cadyxseqx_6omBaNFkJVEoLBfdM3o29TkI/edit';
   const DRIVE_FOLDER_URL = 'https://drive.google.com/drive/folders/1tOgc-CSU4a57CAX6qIBj75xDqmjQeggG';
+  const DRIVE_PHOTOS_URL = 'https://drive.google.com/drive/folders/1b3F1B3QmA90KTgwPT4TpLnkjXL3r7p4z';
 
   const CATEGORIES = [
     { id: 'Entrée', label: 'Entrées & Bouchées', emoji: '🧀' },
@@ -122,9 +124,21 @@
     { src: '../assets/photos/cover.jpg', caption: 'Nos hôtes vedettes : Marie-Ève & Jason 🥂💍' }
   ];
 
+  const FUNNY_PHOTO_CAPTIONS = [
+    'Pris en flagrant délit devant le buffet 😂🍽️',
+    'Avant le chili d’Éric vs après le chili d’Éric 🔥🧯',
+    'Bonne année 2027 (promis on reste pas en 2026!) 🥂🎉',
+    'Chef étoilé de Shannon en pleine action 👨‍🍳✨',
+    'Cette photo n’a jamais existé (sauf sur le Drive de la famille) 🤫📸',
+    'Équipe dessert : mission accomplie 🍰🏆',
+    'Les enfants tiennent le coup jusqu’à minuit! ⚡🎄',
+    'Souvenir officiel du réveillon chez Marie-Ève & Jason ❤️'
+  ];
+
   const DEFAULT_GUESTS = [
     'Marie-Ève Bellavance',
     'Jason Lavallée',
+    'James (fils de Marie-Ève)',
     'Éric Lessard',
     'Ève Tétreault',
     'Roxanne Rondeau',
@@ -245,9 +259,13 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return clone(DEFAULT_STATE);
       const parsed = JSON.parse(raw);
+      const guests = Array.isArray(parsed.guests) && parsed.guests.length ? parsed.guests.slice() : clone(DEFAULT_GUESTS);
+      if (!guests.some(g => normalizeStr(g).includes('james'))) {
+        guests.splice(Math.min(2, guests.length), 0, 'James (fils de Marie-Ève)');
+      }
       return {
         eventInfo: parsed.eventInfo || clone(DEFAULT_STATE.eventInfo),
-        guests: Array.isArray(parsed.guests) && parsed.guests.length ? parsed.guests : clone(DEFAULT_GUESTS),
+        guests,
         allergies: Array.isArray(parsed.allergies) ? parsed.allergies : clone(DEFAULT_STATE.allergies),
         dishes: Array.isArray(parsed.dishes) ? parsed.dishes : clone(DEFAULT_STATE.dishes),
         pinLock: parsed.pinLock || ''
@@ -305,15 +323,39 @@
       if (counts[d.category] !== undefined) counts[d.category]++;
     });
     const alerts = [];
+
+    // Commentaire dynamique sur le plat le plus récemment ajouté
+    const userAdded = dishes.filter(d => !['dish-1', 'dish-2', 'dish-3', 'dish-4'].includes(d.id));
+    if (userAdded.length > 0) {
+      const latest = userAdded[userAdded.length - 1];
+      const normTitle = normalizeStr(latest.title);
+      if (latest.category === 'Dessert') {
+        alerts.push(`🍰 Alléluia! ${latest.author} vient de sauver le party avec « ${latest.title} »! Les résolutions attendront le 2 janvier!`);
+      } else if (latest.category === 'Breuvage') {
+        alerts.push(`🥂 Santé! ${latest.author} arrive avec « ${latest.title} » — la soirée est officiellement lancée!`);
+      } else if (latest.category === 'Entrée') {
+        alerts.push(`🧀 Bien joué ${latest.author}! « ${latest.title} » va disparaître dans les 12 premières minutes.`);
+      } else if ((latest.allergens || []).some(a => normalizeStr(a).includes('epice')) || normTitle.includes('chili') || normTitle.includes('piquant')) {
+        alerts.push(`🚒 Alerte SOPFEU! ${latest.author} ajoute « ${latest.title} » — on prépare les verres de lait froid!`);
+      } else {
+        alerts.push(`👏 Nouveau plat arrivé! ${latest.author} apporte « ${latest.title} » — déjà ${dishes.length} contributions sur la table!`);
+      }
+    }
+
     if (counts['Dessert'] === 0) alerts.push('🚨 Zéro dessert inscrit! On va-tu mettre une chandelle dans le chili d’Éric?');
     if (counts['Entrée'] === 0) alerts.push('🧀 Aucune entrée pour grignoter avant souper — qui sauve l’apéro?');
     if (counts['Breuvage'] === 0) alerts.push('🥂 Pas encore de breuvages inscrits (à moins qu’on boive la neige de Shannon!).');
+    if (counts['Dessert'] >= 3) alerts.push(`🎂 ${counts['Dessert']} desserts déjà! Officiellement le réveillon le plus sucré de Shannon!`);
+    if (counts['Plat principal'] >= 3) alerts.push(`🍲 ${counts['Plat principal']} plats principaux! Apportez vos pantalons élastiques!`);
     if (counts['Plat principal'] >= 1 && counts['Dessert'] >= 1 && counts['Entrée'] >= 1) {
-      alerts.push('🏆 Table de champions! Le buffet commence à ressembler à un vrai party du 31!');
+      alerts.push('🏆 Table de champions! Le buffet commence à ressembler à un vrai festin du 31!');
     }
     const potatoCount = dishes.filter(d => normalizeStr(d.title).includes('patate')).length;
     if (potatoCount >= 2) {
       alerts.push(`🥔 Alerte familiale : déjà ${potatoCount} plats de patates! On ouvre une cantine?`);
+    }
+    if (dishes.length >= 7) {
+      alerts.push(`🎉 ${dishes.length} plats inscrits — Marie-Ève avait raison : c’est rare qu’il en manque 😂!`);
     }
     if (!alerts.length) {
       alerts.push('🎄 Bon départ! Il reste de la place pour les entrées, desserts et breuvages!');
@@ -421,6 +463,61 @@
     return { days, hours, mins, secs, done: diff === 0 };
   }
 
+  function loadPartyPhotos() {
+    try {
+      const raw = localStorage.getItem(PHOTOS_KEY);
+      if (!raw) return [];
+      const arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function savePartyPhotos(photos) {
+    try {
+      localStorage.setItem(PHOTOS_KEY, JSON.stringify(photos || []));
+      return true;
+    } catch (e) {
+      console.warn('Quota localStorage atteint pour les photos:', e);
+      return false;
+    }
+  }
+
+  function addPartyPhoto({ author, caption, dataUrl, tag }) {
+    const photos = loadPartyPhotos();
+    const item = {
+      id: 'pic-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6),
+      author: (author || 'Invité(e)').trim(),
+      caption: (caption || '').trim(),
+      dataUrl,
+      tag: tag || '🎉 Party du 31',
+      reactions: { heart: 1, haha: 0, fire: 0 },
+      createdAt: new Date().toLocaleString('fr-CA', { dateStyle: 'short', timeStyle: 'short' })
+    };
+    photos.unshift(item);
+    const saved = savePartyPhotos(photos);
+    syncPush('uploadPhoto', { photo: item });
+    return { item, saved, photos };
+  }
+
+  function deletePartyPhoto(id) {
+    const photos = loadPartyPhotos().filter(p => p.id !== id);
+    savePartyPhotos(photos);
+    return photos;
+  }
+
+  function reactPartyPhoto(id, key) {
+    const photos = loadPartyPhotos();
+    const target = photos.find(p => p.id === id);
+    if (target) {
+      target.reactions = target.reactions || { heart: 0, haha: 0, fire: 0 };
+      target.reactions[key] = (target.reactions[key] || 0) + 1;
+      savePartyPhotos(photos);
+    }
+    return photos;
+  }
+
   function resetDemo() {
     const fresh = clone(DEFAULT_STATE);
     saveState(fresh);
@@ -430,14 +527,21 @@
   global.PotluckCore = {
     SHEET_URL,
     DRIVE_FOLDER_URL,
+    DRIVE_PHOTOS_URL,
     CATEGORIES,
     COMMON_ALLERGENS,
     RSVP_OPTIONS,
     FUNNY_PRESETS,
     FUNNY_IDEAS,
     FAMILY_PHOTOS,
+    FUNNY_PHOTO_CAPTIONS,
     loadState,
     saveState,
+    loadPartyPhotos,
+    savePartyPhotos,
+    addPartyPhoto,
+    deletePartyPhoto,
+    reactPartyPhoto,
     getCurrentUser,
     setCurrentUser,
     getApiUrl,
