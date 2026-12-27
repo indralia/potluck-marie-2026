@@ -346,6 +346,65 @@
     };
   }
 
+  const BATTLE_STOPWORDS = new Set([
+    'de', 'du', 'des', 'la', 'le', 'les', 'un', 'une', 'et', 'ou', 'au', 'aux', 'en', 'avec', 'sans',
+    'pour', 'sur', 'dans', 'par', 'mon', 'ma', 'mes', 'ton', 'ta', 'tes', 'son', 'sa', 'ses', 'notre',
+    'maison', 'fait', 'faite', 'tres', 'muy', 'bien', 'bon', 'bonne', 'super', 'gros', 'grosse', 'petit',
+    'petite', 'special', 'speciale', 'noel', 'fetes', 'fete', 'soiree', 'party', 'plat', 'recette',
+    'surprise', 'derniere', 'minute', 'ambiance', 'tout', 'toute', 'gang', 'chaud', 'chaude', 'froid', 'froide'
+  ]);
+
+  function extractFoodTokens(title) {
+    return normalizeStr(title)
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .split(/\s+/)
+      .map(w => w.length > 4 && w.endsWith('s') ? w.slice(0, -1) : w)
+      .filter(w => w.length >= 4 && !BATTLE_STOPWORDS.has(w));
+  }
+
+  function findDuplicateDishes(title, dishes, excludeId) {
+    const tokens = extractFoodTokens(title);
+    if (!tokens.length) return [];
+    const tokenSet = new Set(tokens);
+    return (dishes || []).filter(d => {
+      if (excludeId && d.id === excludeId) return false;
+      const dTokens = extractFoodTokens(d.title);
+      return dTokens.some(t => tokenSet.has(t));
+    });
+  }
+
+  function detectDishBattles(dishes) {
+    const list = dishes || [];
+    const groups = new Map();
+    for (let i = 0; i < list.length; i++) {
+      const tA = extractFoodTokens(list[i].title);
+      for (let j = i + 1; j < list.length; j++) {
+        const tB = new Set(extractFoodTokens(list[j].title));
+        const shared = tA.find(t => tB.has(t));
+        if (shared) {
+          if (!groups.has(shared)) groups.set(shared, new Map());
+          groups.get(shared).set(list[i].id, list[i]);
+          groups.get(shared).set(list[j].id, list[j]);
+        }
+      }
+    }
+    const battles = [];
+    const seenPairs = new Set();
+    groups.forEach((dishMap, keyword) => {
+      const contenders = Array.from(dishMap.values());
+      const sig = contenders.map(c => c.id).sort().join('|');
+      if (contenders.length >= 2 && !seenPairs.has(sig)) {
+        seenPairs.add(sig);
+        battles.push({
+          keyword,
+          label: keyword.charAt(0).toUpperCase() + keyword.slice(1),
+          contenders
+        });
+      }
+    });
+    return battles;
+  }
+
   function getPotluckDiagnosis(dishes) {
     const counts = { 'Entrée': 0, 'Plat principal': 0, 'Accompagnement': 0, 'Dessert': 0, 'Breuvage': 0 };
     dishes.forEach(d => {
@@ -383,6 +442,11 @@
     if (potatoCount >= 2) {
       alerts.push(`🥔 Alerte familiale : déjà ${potatoCount} plats de patates! On ouvre une cantine?`);
     }
+    const battles = detectDishBattles(dishes);
+    battles.forEach(b => {
+      const names = b.contenders.map(c => c.author.split(' ')[0]).join(' VS ');
+      alerts.unshift(`🥊 COMBAT DES PLATS (${b.label}) : ${names}! La famille va devoir juger le grand gagnant! 🏆`);
+    });
     if (dishes.length >= 7) {
       alerts.push(`🎉 ${dishes.length} plats inscrits — Marie-Ève avait raison : c’est rare qu’il en manque 😂!`);
     }
@@ -647,6 +711,8 @@
     setApiUrl,
     checkDishAgainstAllergies,
     getPotluckDiagnosis,
+    findDuplicateDishes,
+    detectDishBattles,
     findFoodPhoto,
     compressImageFile,
     exportCSV,
